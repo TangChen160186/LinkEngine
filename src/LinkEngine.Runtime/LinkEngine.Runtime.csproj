@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LinkEngine.Runtime</RootNamespace>
+    <AssemblyName>LinkEngine.Runtime</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.Core\LinkEngine.Core.csproj" />
+    <ProjectReference Include="..\LinkEngine.Assets\LinkEngine.Assets.csproj" />
+    <ProjectReference Include="..\LinkEngine.Animation\LinkEngine.Animation.csproj" />
+    <ProjectReference Include="..\LinkEngine.Physics\LinkEngine.Physics.csproj" />
+    <ProjectReference Include="..\LinkEngine.Scene\LinkEngine.Scene.csproj" />
+    <ProjectReference Include="..\LinkEngine.Rendering\LinkEngine.Rendering.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LinkEngine.Editor</RootNamespace>
+    <AssemblyName>LinkEngine.Editor</AssemblyName>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.Core\LinkEngine.Core.csproj" />
+    <ProjectReference Include="..\LinkEngine.Assets\LinkEngine.Assets.csproj" />
+    <ProjectReference Include="..\LinkEngine.Animation\LinkEngine.Animation.csproj" />
+    <ProjectReference Include="..\LinkEngine.Rendering\LinkEngine.Rendering.csproj" />
+    <ProjectReference Include="..\LinkEngine.Physics\LinkEngine.Physics.csproj" />
+    <ProjectReference Include="..\LinkEngine.Scene\LinkEngine.Scene.csproj" />
+    <ProjectReference Include="..\LinkEngine.Runtime\LinkEngine.Runtime.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI\LinkEngine.UI.csproj" />
+    <PackageReference Include="OpenTK" Version="4.9.4" />
+  </ItemGroup>
+</Project>

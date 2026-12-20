@@ -1,0 +1,14 @@
+{
+  "Guid": "9c3cd4d91f9e41a08eba9d4a6efddb93",
+  "Importer": "AnimationClipImporter",
+  "ImporterVersion": 1,
+  "Settings": {
+    "$type": "native"
+  },
+  "Dependencies": [
+    "044fb8ada64d41578d5bbf305c7a81bf"
+  ],
+  "SourceHash": "ff5bf5bb5e7604034e578f3599d252a08a1eca73d238649a844d898e3fc2d653",
+  "ImportedAtUtc": "2026-12-20T11:50:58.2694313Z",
+  "CustomThumbnail": false
+}

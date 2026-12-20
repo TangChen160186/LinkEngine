@@ -1,0 +1,55 @@
+{
+  "Version": 1,
+  "Name": "StoneFloor",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.84,
+        0.86,
+        0.9
+      ],
+      "Vector4": [
+        0.84,
+        0.86,
+        0.9,
+        1
+      ],
+      "R": 0.84,
+      "G": 0.86,
+      "B": 0.9,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        0,
+        0,
+        0
+      ],
+      "Vector4": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0,
+    "roughness": 0.78,
+    "normalStrength": 1.15,
+    "occlusionStrength": 1,
+    "emissionStrength": 0,
+    "uvTiling": 4
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {
+    "albedoTex": "941f23b011b64f69a1e669fefa1da66d",
+    "normalTex": "2915a6e1006c44a69fe1cb6d186288f6"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "Name": "MuzzleFlash",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.2,
+        0.12,
+        0.03
+      ],
+      "Vector4": [
+        0.2,
+        0.12,
+        0.03,
+        1
+      ],
+      "R": 0.2,
+      "G": 0.12,
+      "B": 0.03,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        1,
+        0.68,
+        0.24
+      ],
+      "Vector4": [
+        1,
+        0.68,
+        0.24,
+        1
+      ],
+      "R": 1,
+      "G": 0.68,
+      "B": 0.24,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0,
+    "roughness": 0.4,
+    "normalStrength": 1,
+    "occlusionStrength": 1,
+    "emissionStrength": 9,
+    "uvTiling": 1
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {}
+}

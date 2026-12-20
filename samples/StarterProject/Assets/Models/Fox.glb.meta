@@ -1,0 +1,20 @@
+{
+  "Guid": "044fb8ada64d41578d5bbf305c7a81bf",
+  "Importer": "ModelImporter",
+  "ImporterVersion": 7,
+  "Settings": {
+    "$type": "model",
+    "Scale": 0.02,
+    "GenerateNormals": false,
+    "GenerateTangents": false,
+    "ImportAnimations": true,
+    "ImportMaterials": true,
+    "LoopAnimations": true,
+    "AddCollider": false,
+    "ThumbnailYawPitch": "35,20"
+  },
+  "Dependencies": [],
+  "SourceHash": "65df6966d8fe5b8c94b491a502f7e0e9d5e729717f6129f9addb0cb7ee2719d6",
+  "ImportedAtUtc": "2026-12-20T11:50:58.1989015Z",
+  "CustomThumbnail": false
+}

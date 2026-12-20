@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Regenerable import cache (rebuilt from Assets/ on first open)
+Library/
+
+# Local scratch / downloads
+_scratch/
+_downloads/

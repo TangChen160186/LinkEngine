@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "Name": "TealRubber",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.04,
+        0.5,
+        0.55
+      ],
+      "Vector4": [
+        0.04,
+        0.5,
+        0.55,
+        1
+      ],
+      "R": 0.04,
+      "G": 0.5,
+      "B": 0.55,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        0,
+        0,
+        0
+      ],
+      "Vector4": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0,
+    "roughness": 0.86,
+    "normalStrength": 1,
+    "occlusionStrength": 1,
+    "emissionStrength": 0,
+    "uvTiling": 1
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {}
+}

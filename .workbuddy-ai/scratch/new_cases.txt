@@ -1,0 +1,309 @@
+            // ---- navigation
+            case "chevron-down": Poly(6, 9, 12, 15, 18, 9); break;
+            case "chevron-up": Poly(6, 15, 12, 9, 18, 15); break;
+            case "chevron-right": Poly(9, 6, 15, 12, 9, 18); break;
+            case "chevron-left": Poly(15, 6, 9, 12, 15, 18); break;
+            // ---- transport (solid)
+            case "play": Renderer.DrawTriangle(P(8, 4), P(20, 12), P(8, 20), color); break;
+            case "pause": FillRR(7, 4.5f, 3.4f, 15, 1.3f); FillRR(13.6f, 4.5f, 3.4f, 15, 1.3f); break;
+            case "stop": FillRR(5.5f, 5.5f, 13, 13, 2.4f); break;
+            case "step": Renderer.DrawTriangle(P(5, 4.5f), P(15, 12), P(5, 19.5f), color); FillRR(17, 4.5f, 2.5f, 15, 1.1f); break;
+            // ---- basic
+            case "plus": L(5, 12, 19, 12); L(12, 5, 12, 19); break;
+            case "minus": L(5, 12, 19, 12); break;
+            case "close": L(6, 6, 18, 18); L(18, 6, 6, 18); break;
+            case "check": Poly(5, 12.5f, 10, 17.5f, 19, 7); break;
+            case "search": Circle(10.5f, 10.5f, 6.4f); L(15.4f, 15.4f, 19.6f, 19.6f); break;
+            // ---- scene tools
+            case "hand":
+                FillRR(7.2f, 10.8f, 12.2f, 9.6f, 3.4f);
+                FillRR(8.3f, 4.4f, 2.3f, 9f, 1.15f);
+                FillRR(11.2f, 3.3f, 2.3f, 10f, 1.15f);
+                FillRR(14.1f, 4f, 2.3f, 9.3f, 1.15f);
+                FillRR(16.9f, 6.6f, 2.2f, 7f, 1.1f);
+                L(8.3f, 13.2f, 5.6f, 16.4f, 2.7f);
+                break;
+            case "move":
+                L(12, 4.6f, 12, 19.4f); L(4.6f, 12, 19.4f, 12);
+                Poly(9, 7.4f, 12, 4.4f, 15, 7.4f);
+                Poly(9, 16.6f, 12, 19.6f, 15, 16.6f);
+                Poly(7.4f, 9, 4.4f, 12, 7.4f, 15);
+                Poly(16.6f, 9, 19.6f, 12, 16.6f, 15);
+                break;
+            case "rotate":
+                Arc(12, 12.4f, 7.8f, 340, 630);
+                ArrowHead(12, 4.6f, 0, 3.2f);
+                break;
+            case "refresh":
+                Arc(12, 12, 7.6f, -55, 55);
+                Arc(12, 12, 7.6f, 125, 235);
+                ArrowHead(16.36f, 18.23f, 145, 3.5f);
+                ArrowHead(7.64f, 5.77f, 325, 3.5f);
+                break;
+            case "scale":
+                L(10.8f, 13.2f, 19.4f, 4.6f);
+                Poly(14.6f, 4.6f, 19.4f, 4.6f, 19.4f, 9.4f);
+                RR(4, 14, 6.2f, 6.2f, 1.8f);
+                break;
+            case "transform":
+                RR(5, 5, 14, 14, 2.2f);
+                FillRR(3.3f, 3.3f, 3.4f, 3.4f, 1f);
+                FillRR(17.3f, 3.3f, 3.4f, 3.4f, 1f);
+                FillRR(3.3f, 17.3f, 3.4f, 3.4f, 1f);
+                FillRR(17.3f, 17.3f, 3.4f, 3.4f, 1f);
+                break;
+            case "local":
+                Circle(12, 12, 5.4f, 1.9f);
+                Dot(12, 12, 1.5f);
+                L(12, 2.8f, 12, 5.2f, 1.9f); L(12, 18.8f, 12, 21.2f, 1.9f);
+                L(2.8f, 12, 5.2f, 12, 1.9f); L(18.8f, 12, 21.2f, 12, 1.9f);
+                break;
+            case "snap":
+                L(7, 6, 7, 13); L(17, 6, 17, 13);
+                Arc(12, 13, 5, 180, 0);
+                L(4.8f, 6, 9.2f, 6, 2.2f); L(14.8f, 6, 19.2f, 6, 2.2f);
+                break;
+            // ---- scene actors & assets
+            case "camera":
+                RR(3, 6.2f, 12.6f, 12.4f, 2.6f);
+                Poly(16.6f, 10.4f, 21, 7.4f, 21, 17.4f, 16.6f, 14.4f, 16.6f, 10.4f);
+                break;
+            case "light":
+                Circle(12, 12, 4.2f);
+                for (int i = 0; i < 8; i++) { float a = i * MathF.PI / 4f; L(12 + MathF.Cos(a) * 6.4f, 12 + MathF.Sin(a) * 6.4f, 12 + MathF.Cos(a) * 8.8f, 12 + MathF.Sin(a) * 8.8f); }
+                break;
+            case "sun":
+                Dot(12, 12, 3);
+                for (int i = 0; i < 8; i++) { float a = i * MathF.PI / 4f; L(12 + MathF.Cos(a) * 6.2f, 12 + MathF.Sin(a) * 6.2f, 12 + MathF.Cos(a) * 8.8f, 12 + MathF.Sin(a) * 8.8f); }
+                break;
+            case "mesh":
+                Poly(12, 3, 19.5f, 7.4f, 19.5f, 16.6f, 12, 21, 4.5f, 16.6f, 4.5f, 7.4f, 12, 3);
+                Poly(4.5f, 7.4f, 12, 11.8f, 19.5f, 7.4f);
+                L(12, 11.8f, 12, 21);
+                break;
+            case "cube": case "boxcollider":
+                {
+                    var pTop = P(12, 3.2f); var pUR = P(19.4f, 7.4f); var pLR = P(19.4f, 16.6f); var pBot = P(12, 20.8f); var pLL = P(4.6f, 16.6f); var pUL = P(4.6f, 7.4f); var pMid = P(12, 11.6f);
+                    Renderer.DrawTriangle(pTop, pUR, pMid, A(0.24f)); Renderer.DrawTriangle(pTop, pMid, pUL, A(0.24f));
+                    Renderer.DrawTriangle(pUL, pMid, pBot, A(0.38f)); Renderer.DrawTriangle(pUL, pBot, pLL, A(0.38f));
+                    Renderer.DrawTriangle(pMid, pUR, pLR, A(0.52f)); Renderer.DrawTriangle(pMid, pLR, pBot, A(0.52f));
+                    Poly(12, 3.2f, 19.4f, 7.4f, 19.4f, 16.6f, 12, 20.8f, 4.6f, 16.6f, 4.6f, 7.4f, 12, 3.2f);
+                    Poly(4.6f, 7.4f, 12, 11.6f, 19.4f, 7.4f);
+                    L(12, 11.6f, 12, 20.8f);
+                }
+                break;
+            case "sphere": case "spherecollider":
+                Circle(12, 12, 8.3f);
+                Orbit(12, 12, 3.5f, 8.3f, 0);
+                break;
+            case "capsulecollider":
+                RR(7.2f, 3.4f, 9.6f, 17.2f, 4.8f);
+                break;
+            case "rigidbody":
+                Circle(12, 5.2f, 2.5f);
+                Poly(8.2f, 9, 15.8f, 9, 19.4f, 20.4f, 4.6f, 20.4f, 8.2f, 9);
+                break;
+            case "physics":
+                Orbit(12, 12, 9, 4, 38f, 1.8f);
+                Orbit(12, 12, 9, 4, -38f, 1.8f);
+                Dot(12, 12, 1.7f);
+                break;
+            case "gameplay":
+                Circle(12, 12, 8.4f);
+                Circle(12, 12, 4.3f);
+                Dot(12, 12, 1.5f);
+                break;
+            case "component":
+                Poly(12, 3.4f, 20.4f, 7.8f, 12, 12.2f, 3.6f, 7.8f, 12, 3.4f);
+                Poly(3.6f, 11.8f, 12, 16.2f, 20.4f, 11.8f);
+                Poly(3.6f, 15.8f, 12, 20.2f, 20.4f, 15.8f);
+                break;
+            case "gamepad":
+                RR(2.6f, 6.8f, 18.8f, 10.6f, 4.4f);
+                L(7, 10.6f, 7, 14.4f, 1.9f);
+                L(5.1f, 12.5f, 8.9f, 12.5f, 1.9f);
+                Dot(15.4f, 11.5f, 1.25f); Dot(17.8f, 13.9f, 1.25f);
+                break;
+            case "game":
+                RR(3, 5, 18, 14, 3);
+                Renderer.DrawTriangle(P(10.2f, 8.4f), P(16.2f, 12), P(10.2f, 15.6f), color);
+                break;
+            case "scene":
+                RR(3.4f, 8.2f, 17.2f, 11.6f, 2.2f);
+                Poly(3.6f, 8.2f, 6.1f, 4.4f, 20.4f, 4.4f, 17.9f, 8.2f, 3.6f, 8.2f);
+                L(9, 4.6f, 7.5f, 8, 1.8f);
+                L(14.2f, 4.6f, 12.7f, 8, 1.8f);
+                break;
+            case "texture": case "rendering":
+                RR(3, 4.4f, 18, 15.2f, 2.4f);
+                Dot(8.6f, 9.4f, 1.6f);
+                Poly(4.2f, 17.6f, 9.4f, 12.2f, 13.6f, 16.2f, 16.4f, 13.6f, 20, 17.4f);
+                break;
+            case "material":
+                Circle(12, 14, 6);
+                L(12, 3.2f, 7.0f, 10.7f);
+                L(12, 3.2f, 17.0f, 10.7f);
+                break;
+            case "shader":
+                Poly(7.4f, 4, 16.6f, 4, 20.6f, 9.2f, 12, 20.4f, 3.4f, 9.2f, 7.4f, 4);
+                L(4.2f, 9.2f, 19.8f, 9.2f, 1.8f);
+                L(7.6f, 4.4f, 10, 9.2f, 1.7f);
+                L(16.4f, 4.4f, 14, 9.2f, 1.7f);
+                break;
+            case "animator":
+                Dot(5.8f, 12, 2.6f); Dot(18, 6.4f, 2.6f); Dot(18, 17.6f, 2.6f);
+                L(8.2f, 11, 15.8f, 7.4f, 1.9f);
+                L(8.2f, 13, 15.8f, 16.6f, 1.9f);
+                break;
+            // ---- files & editing
+            case "folder":
+                Poly(3.2f, 19.2f, 3.2f, 6.6f, 8.8f, 6.6f, 10.6f, 4.2f, 17.4f, 4.2f, 20.8f, 7.4f, 20.8f, 19.2f, 3.2f, 19.2f);
+                break;
+            case "folder-open":
+                Poly(3.2f, 9.4f, 3.2f, 6.6f, 8.8f, 6.6f, 10.6f, 4.2f, 17.4f, 4.2f, 20.4f, 7.2f, 20.4f, 9.4f);
+                Poly(3.2f, 19.2f, 5.4f, 9.6f, 21.2f, 9.6f, 19, 19.2f, 3.2f, 19.2f);
+                break;
+            case "folder-plus":
+                Poly(3.2f, 19.2f, 3.2f, 6.6f, 8.8f, 6.6f, 10.6f, 4.2f, 17.4f, 4.2f, 20.8f, 7.4f, 20.8f, 19.2f, 3.2f, 19.2f);
+                L(12, 10.4f, 12, 15.8f); L(9.3f, 13.1f, 14.7f, 13.1f);
+                break;
+            case "save":
+                RR(4, 4, 16, 16, 2.6f);
+                RR(8.4f, 4.2f, 6.6f, 4.8f, 1f);
+                RR(8, 11.4f, 8, 8.6f, 1.2f);
+                break;
+            case "copy": case "duplicate":
+                RR(3.5f, 3.5f, 12, 12, 2.4f);
+                Renderer.DrawRect(x + 8.5f * u, y + 8.5f * u, 12 * u, 12 * u, A(0.30f), 2.4f * u);
+                RR(8.5f, 8.5f, 12, 12, 2.4f);
+                break;
+            case "cut":
+                Circle(6.4f, 6.6f, 2.7f, 1.9f);
+                Circle(6.4f, 17.4f, 2.7f, 1.9f);
+                L(8.7f, 8.4f, 20.4f, 18.4f);
+                L(8.7f, 15.6f, 20.4f, 5.6f);
+                break;
+            case "paste":
+                RR(4.5f, 5.2f, 15, 15.6f, 2.4f);
+                FillRR(8.4f, 2.8f, 7.2f, 4.4f, 1.5f);
+                L(8.4f, 11, 15.4f, 11, 1.8f);
+                L(8.4f, 15, 13.4f, 15, 1.8f);
+                break;
+            case "trash":
+                L(4, 6.6f, 20, 6.6f);
+                Poly(9.2f, 6.6f, 9.8f, 4.2f, 14.2f, 4.2f, 14.8f, 6.6f);
+                Poly(5.8f, 6.6f, 6.8f, 19.4f, 17.2f, 19.4f, 18.2f, 6.6f);
+                L(10, 10.2f, 10.3f, 16, 1.8f);
+                L(14, 10.2f, 13.7f, 16, 1.8f);
+                break;
+            case "script":
+                Poly(5.4f, 20.8f, 5.4f, 3.2f, 13.8f, 3.2f, 18.8f, 8.2f, 18.8f, 20.8f, 5.4f, 20.8f);
+                Poly(13.8f, 3.2f, 13.8f, 8.2f, 18.8f, 8.2f);
+                Poly(9.2f, 12.8f, 11.8f, 15.2f, 9.2f, 17.6f, 1.7f);
+                L(13.2f, 17.6f, 15.8f, 17.6f, 1.7f);
+                break;
+            case "eye": case "eye-off":
+                Arc(12, 16.2f, 9.8f, 205.4f, 334.6f);
+                Arc(12, 7.8f, 9.8f, 25.4f, 154.6f);
+                Circle(12, 12, 3.2f, 1.9f);
+                Dot(12, 12, 1.3f);
+                if (name == "eye-off") L(4, 4, 20, 20, 2.0f);
+                break;
+            case "lock":
+                RR(4.5f, 9.6f, 15, 10.4f, 2.6f);
+                Arc(12, 9.6f, 4.8f, 180, 360);
+                Dot(12, 14.6f, 1.5f);
+                break;
+            // ---- panels & status
+            case "settings":
+                Circle(12, 12, 5.6f, 2.0f);
+                Circle(12, 12, 2.4f, 1.8f);
+                for (int i = 0; i < 8; i++)
+                {
+                    float a = i * MathF.PI / 4f + MathF.PI / 8f;
+                    L(12 + MathF.Cos(a) * 5.8f, 12 + MathF.Sin(a) * 5.8f, 12 + MathF.Cos(a) * 7.7f, 12 + MathF.Sin(a) * 7.7f, 2.8f);
+                }
+                break;
+            case "inspector":
+                L(4, 6.6f, 12.7f, 6.6f); L(17.3f, 6.6f, 20, 6.6f); Circle(15, 6.6f, 2.2f, 1.8f);
+                L(4, 12, 6.2f, 12); L(10.6f, 12, 20, 12); Circle(8.4f, 12, 2.2f, 1.8f);
+                L(4, 17.4f, 11.2f, 17.4f); L(15.6f, 17.4f, 20, 17.4f); Circle(13.4f, 17.4f, 2.2f, 1.8f);
+                break;
+            case "hierarchy":
+                RR(8.4f, 3.2f, 7.2f, 4.8f, 1.4f);
+                L(12, 8, 12, 11.8f);
+                L(5.9f, 11.8f, 18.1f, 11.8f);
+                L(5.9f, 11.8f, 5.9f, 14.8f);
+                L(18.1f, 11.8f, 18.1f, 14.8f);
+                RR(3.2f, 14.8f, 5.4f, 5.4f, 1.3f);
+                RR(15.4f, 14.8f, 5.4f, 5.4f, 1.3f);
+                break;
+            case "console":
+                RR(3, 4.2f, 18, 15.6f, 2.4f);
+                Poly(7.4f, 9.4f, 10.8f, 12.2f, 7.4f, 15f);
+                L(13.2f, 15f, 16.6f, 15f, 1.9f);
+                break;
+            case "shadergraph":
+                RR(3, 4, 7.2f, 5.6f, 1.5f);
+                RR(13.8f, 4, 7.2f, 5.6f, 1.5f);
+                RR(8.4f, 14.4f, 7.2f, 5.6f, 1.5f);
+                L(10.2f, 6.8f, 13.8f, 6.8f, 1.8f);
+                L(12, 6.8f, 12, 14.4f, 1.8f);
+                break;
+            case "info":
+                Circle(12, 12, 8.4f);
+                Dot(12, 7.9f, 1.3f);
+                L(12, 11, 12, 16.4f, 2.0f);
+                break;
+            case "warning":
+                Poly(12, 4.2f, 20.6f, 19.4f, 3.4f, 19.4f, 12, 4.2f);
+                L(12, 9.6f, 12, 14, 2.0f);
+                Dot(12, 17, 1.25f);
+                break;
+            case "error":
+                Circle(12, 12, 8.4f);
+                L(8.9f, 8.9f, 15.1f, 15.1f, 2.0f);
+                L(15.1f, 8.9f, 8.9f, 15.1f, 2.0f);
+                break;
+            case "success":
+                Circle(12, 12, 8.4f);
+                Poly(8.2f, 12.3f, 11, 15.2f, 16.4f, 8.9f);
+                break;
+            case "stats":
+                FillRR(4.4f, 12.8f, 3.6f, 7.2f, 1.1f);
+                FillRR(10.2f, 8.4f, 3.6f, 11.6f, 1.1f);
+                FillRR(16, 4, 3.6f, 16, 1.1f);
+                break;
+            case "grid":
+                RR(4, 4, 16, 16, 2.4f);
+                L(9.33f, 4.3f, 9.33f, 19.7f, 1.6f);
+                L(14.67f, 4.3f, 14.67f, 19.7f, 1.6f);
+                L(4.3f, 9.33f, 19.7f, 9.33f, 1.6f);
+                L(4.3f, 14.67f, 19.7f, 14.67f, 1.6f);
+                break;
+            case "locate":
+                Circle(12, 12, 5.6f, 1.9f);
+                Dot(12, 12, 1.5f);
+                L(12, 3, 12, 6.2f, 1.9f); L(12, 17.8f, 12, 21, 1.9f);
+                L(3, 12, 6.2f, 12, 1.9f); L(17.8f, 12, 21, 12, 1.9f);
+                break;
+            case "dock":
+                RR(3, 4, 18, 16, 2.4f);
+                L(14.6f, 4.4f, 14.6f, 19.6f, 1.8f);
+                Renderer.DrawRect(x + 15.8f * u, y + 5.6f * u, 4 * u, 12.8f * u, A(0.5f), 1.2f * u);
+                break;
+            case "float":
+                RR(3.4f, 4.4f, 12.2f, 10.6f, 2.2f);
+                Renderer.DrawRect(x + 8.4f * u, y + 9f * u, 12.2f * u, 10.6f * u, A(0.28f), 2.2f * u);
+                RR(8.4f, 9, 12.2f, 10.6f, 2.2f);
+                break;
+            case "max":
+                Poly(9, 4, 4, 4, 4, 9);
+                Poly(15, 4, 20, 4, 20, 9);
+                Poly(20, 15, 20, 20, 15, 20);
+                Poly(9, 20, 4, 20, 4, 15);
+                break;
+            default:
+                RR(4, 4, 16, 16, 6);
+                Dot(12, 12, 1.8f);
+                break;

@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "Name": "GunMetal",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.09,
+        0.11,
+        0.15
+      ],
+      "Vector4": [
+        0.09,
+        0.11,
+        0.15,
+        1
+      ],
+      "R": 0.09,
+      "G": 0.11,
+      "B": 0.15,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        0,
+        0,
+        0
+      ],
+      "Vector4": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0.92,
+    "roughness": 0.3,
+    "normalStrength": 1,
+    "occlusionStrength": 1,
+    "emissionStrength": 0,
+    "uvTiling": 1
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {}
+}

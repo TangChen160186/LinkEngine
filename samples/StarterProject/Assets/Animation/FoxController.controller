@@ -1,0 +1,324 @@
+{
+  "Version": 1,
+  "Name": "FoxController",
+  "Parameters": [
+    {
+      "Name": "Speed",
+      "Type": "Float",
+      "FloatDefault": 0,
+      "IntDefault": 0,
+      "BoolDefault": false
+    }
+  ],
+  "Layers": [
+    {
+      "Name": "Base Layer",
+      "Weight": 1,
+      "BlendMode": "Override",
+      "DefaultStateId": 1,
+      "States": [
+        {
+          "Id": 2,
+          "Name": "Walk",
+          "Clip": "e5ac2d05a9064cff9aa4e41bb008f90b",
+          "Speed": 1,
+          "CycleOffset": 0,
+          "X": 320,
+          "Y": 250,
+          "WriteDefaultValues": true
+        },
+        {
+          "Id": 3,
+          "Name": "Run",
+          "Clip": "1a8d4045720f4be28a0e4d14f6f35788",
+          "Speed": 1,
+          "CycleOffset": 0,
+          "X": 700,
+          "Y": 430,
+          "WriteDefaultValues": true
+        },
+        {
+          "Id": 1,
+          "Name": "Survey",
+          "Clip": "9c3cd4d91f9e41a08eba9d4a6efddb93",
+          "Speed": 1,
+          "CycleOffset": 0,
+          "X": 512,
+          "Y": 92,
+          "WriteDefaultValues": true
+        }
+      ],
+      "Transitions": [
+        {
+          "Id": 1,
+          "FromStateId": "1",
+          "ToStateId": "2",
+          "HasExitTime": false,
+          "ExitTime": 1,
+          "HasFixedDuration": true,
+          "TransitionDuration": 0.22,
+          "TransitionOffset": 0,
+          "Conditions": [
+            {
+              "Mode": "Greater",
+              "Parameter": "Speed",
+              "Threshold": 0.1
+            }
+          ],
+          "Mute": false,
+          "Solo": false,
+          "Priority": 0
+        },
+        {
+          "Id": 2,
+          "FromStateId": "2",
+          "ToStateId": "3",
+          "HasExitTime": false,
+          "ExitTime": 1,
+          "HasFixedDuration": true,
+          "TransitionDuration": 0.2,
+          "TransitionOffset": 0,
+          "Conditions": [
+            {
+              "Mode": "Greater",
+              "Parameter": "Speed",
+              "Threshold": 2.6
+            }
+          ],
+          "Mute": false,
+          "Solo": false,
+          "Priority": 0
+        },
+        {
+          "Id": 3,
+          "FromStateId": "3",
+          "ToStateId": "2",
+          "HasExitTime": false,
+          "ExitTime": 1,
+          "HasFixedDuration": true,
+          "TransitionDuration": 0.2,
+          "TransitionOffset": 0,
+          "Conditions": [
+            {
+              "Mode": "Less",
+              "Parameter": "Speed",
+              "Threshold": 2.6
+            }
+          ],
+          "Mute": false,
+          "Solo": false,
+          "Priority": 0
+        },
+        {
+          "Id": 4,
+          "FromStateId": "2",
+          "ToStateId": "1",
+          "HasExitTime": false,
+          "ExitTime": 1,
+          "HasFixedDuration": true,
+          "TransitionDuration": 0.25,
+          "TransitionOffset": 0,
+          "Conditions": [
+            {
+              "Mode": "Less",
+              "Parameter": "Speed",
+              "Threshold": 0.1
+            }
+          ],
+          "Mute": false,
+          "Solo": false,
+          "Priority": 0
+        },
+        {
+          "Id": 5,
+          "FromStateId": "3",
+          "ToStateId": "1",
+          "HasExitTime": false,
+          "ExitTime": 1,
+          "HasFixedDuration": true,
+          "TransitionDuration": 0.28,
+          "TransitionOffset": 0,
+          "Conditions": [
+            {
+              "Mode": "Less",
+              "Parameter": "Speed",
+              "Threshold": 0.1
+            }
+          ],
+          "Mute": false,
+          "Solo": false,
+          "Priority": 0
+        }
+      ],
+      "EntryX": 70,
+      "EntryY": 130,
+      "AnyX": 70,
+      "AnyY": 330,
+      "ExitX": 900,
+      "ExitY": 70
+    },
+    {
+      "Name": "Layer 1",
+      "Weight": 1,
+      "BlendMode": "Override",
+      "DefaultStateId": -1,
+      "States": [],
+      "Transitions": [],
+      "EntryX": 60,
+      "EntryY": 160,
+      "AnyX": 60,
+      "AnyY": 320,
+      "ExitX": 760,
+      "ExitY": 60
+    }
+  ],
+  "GraphPanX": 0,
+  "GraphPanY": 0,
+  "GraphZoom": 1,
+  "BaseLayer": {
+    "Name": "Base Layer",
+    "Weight": 1,
+    "BlendMode": "Override",
+    "DefaultStateId": 1,
+    "States": [
+      {
+        "Id": 2,
+        "Name": "Walk",
+        "Clip": "e5ac2d05a9064cff9aa4e41bb008f90b",
+        "Speed": 1,
+        "CycleOffset": 0,
+        "X": 320,
+        "Y": 250,
+        "WriteDefaultValues": true
+      },
+      {
+        "Id": 3,
+        "Name": "Run",
+        "Clip": "1a8d4045720f4be28a0e4d14f6f35788",
+        "Speed": 1,
+        "CycleOffset": 0,
+        "X": 700,
+        "Y": 430,
+        "WriteDefaultValues": true
+      },
+      {
+        "Id": 1,
+        "Name": "Survey",
+        "Clip": "9c3cd4d91f9e41a08eba9d4a6efddb93",
+        "Speed": 1,
+        "CycleOffset": 0,
+        "X": 512,
+        "Y": 92,
+        "WriteDefaultValues": true
+      }
+    ],
+    "Transitions": [
+      {
+        "Id": 1,
+        "FromStateId": "1",
+        "ToStateId": "2",
+        "HasExitTime": false,
+        "ExitTime": 1,
+        "HasFixedDuration": true,
+        "TransitionDuration": 0.22,
+        "TransitionOffset": 0,
+        "Conditions": [
+          {
+            "Mode": "Greater",
+            "Parameter": "Speed",
+            "Threshold": 0.1
+          }
+        ],
+        "Mute": false,
+        "Solo": false,
+        "Priority": 0
+      },
+      {
+        "Id": 2,
+        "FromStateId": "2",
+        "ToStateId": "3",
+        "HasExitTime": false,
+        "ExitTime": 1,
+        "HasFixedDuration": true,
+        "TransitionDuration": 0.2,
+        "TransitionOffset": 0,
+        "Conditions": [
+          {
+            "Mode": "Greater",
+            "Parameter": "Speed",
+            "Threshold": 2.6
+          }
+        ],
+        "Mute": false,
+        "Solo": false,
+        "Priority": 0
+      },
+      {
+        "Id": 3,
+        "FromStateId": "3",
+        "ToStateId": "2",
+        "HasExitTime": false,
+        "ExitTime": 1,
+        "HasFixedDuration": true,
+        "TransitionDuration": 0.2,
+        "TransitionOffset": 0,
+        "Conditions": [
+          {
+            "Mode": "Less",
+            "Parameter": "Speed",
+            "Threshold": 2.6
+          }
+        ],
+        "Mute": false,
+        "Solo": false,
+        "Priority": 0
+      },
+      {
+        "Id": 4,
+        "FromStateId": "2",
+        "ToStateId": "1",
+        "HasExitTime": false,
+        "ExitTime": 1,
+        "HasFixedDuration": true,
+        "TransitionDuration": 0.25,
+        "TransitionOffset": 0,
+        "Conditions": [
+          {
+            "Mode": "Less",
+            "Parameter": "Speed",
+            "Threshold": 0.1
+          }
+        ],
+        "Mute": false,
+        "Solo": false,
+        "Priority": 0
+      },
+      {
+        "Id": 5,
+        "FromStateId": "3",
+        "ToStateId": "1",
+        "HasExitTime": false,
+        "ExitTime": 1,
+        "HasFixedDuration": true,
+        "TransitionDuration": 0.28,
+        "TransitionOffset": 0,
+        "Conditions": [
+          {
+            "Mode": "Less",
+            "Parameter": "Speed",
+            "Threshold": 0.1
+          }
+        ],
+        "Mute": false,
+        "Solo": false,
+        "Priority": 0
+      }
+    ],
+    "EntryX": 70,
+    "EntryY": 130,
+    "AnyX": 70,
+    "AnyY": 330,
+    "ExitX": 900,
+    "ExitY": 70
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "Name": "MetalPolished",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.84,
+        0.86,
+        0.92
+      ],
+      "Vector4": [
+        0.84,
+        0.86,
+        0.92,
+        1
+      ],
+      "R": 0.84,
+      "G": 0.86,
+      "B": 0.92,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        0,
+        0,
+        0
+      ],
+      "Vector4": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 1,
+    "roughness": 0.17,
+    "normalStrength": 1,
+    "occlusionStrength": 1,
+    "emissionStrength": 0,
+    "uvTiling": 1
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {}
+}

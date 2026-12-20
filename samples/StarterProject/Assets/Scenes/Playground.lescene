@@ -1,0 +1,4988 @@
+{
+  "Name": "Playground",
+  "RootObjects": [
+    {
+      "InstanceId": 254,
+      "Name": "Environment",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 255,
+          "Name": "Ground",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.8,
+                1,
+                1.8
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Plane",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                10,
+                0.2,
+                10
+              ],
+              "Center": [
+                0,
+                -0.1,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 256,
+          "Name": "Wall_N",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.8,
+                8.85
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                18.2,
+                1.6,
+                0.5
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 257,
+          "Name": "Wall_S",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.8,
+                -8.85
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                18.2,
+                1.6,
+                0.5
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 258,
+          "Name": "Wall_E",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.85,
+                0.8,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.5,
+                1.6,
+                17.2
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 259,
+          "Name": "Wall_W",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.85,
+                0.8,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.5,
+                1.6,
+                17.2
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 260,
+          "Name": "WallTrim_N",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                1.63,
+                8.85
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                18.2,
+                0.07,
+                0.14
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 261,
+          "Name": "WallTrim_S",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                1.63,
+                -8.85
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                18.2,
+                0.07,
+                0.14
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 262,
+          "Name": "WallTrim_E",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.85,
+                1.63,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.14,
+                0.07,
+                17.2
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 263,
+          "Name": "WallTrim_W",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.85,
+                1.63,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.14,
+                0.07,
+                17.2
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 264,
+          "Name": "Dais",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.08,
+                3.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                4.4,
+                0.16,
+                4.4
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                0.88,
+                1,
+                0.88
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 265,
+          "Name": "DaisRing",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.17,
+                3.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                4.2,
+                0.16,
+                4.2
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Torus",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 266,
+          "Name": "LampPost_0",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.9,
+                1.5,
+                -6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.3,
+                3,
+                0.3
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1.1,
+                1,
+                1.1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 267,
+          "Name": "LampGlow_0",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.9,
+                3.25,
+                -6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.55,
+                0.55,
+                0.55
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 268,
+          "Name": "LampCap_0",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.9,
+                3.72,
+                -6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.8,
+                0.5,
+                0.8
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cone",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 269,
+          "Name": "LampPost_1",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6.9,
+                1.5,
+                -6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.3,
+                3,
+                0.3
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1.1,
+                1,
+                1.1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 270,
+          "Name": "LampGlow_1",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6.9,
+                3.25,
+                -6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.55,
+                0.55,
+                0.55
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 271,
+          "Name": "LampCap_1",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6.9,
+                3.72,
+                -6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.8,
+                0.5,
+                0.8
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cone",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 272,
+          "Name": "LampPost_2",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.9,
+                1.5,
+                6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.3,
+                3,
+                0.3
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1.1,
+                1,
+                1.1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 273,
+          "Name": "LampGlow_2",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.9,
+                3.25,
+                6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.55,
+                0.55,
+                0.55
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 274,
+          "Name": "LampCap_2",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.9,
+                3.72,
+                6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.8,
+                0.5,
+                0.8
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cone",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 275,
+          "Name": "LampPost_3",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6.9,
+                1.5,
+                6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.3,
+                3,
+                0.3
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1.1,
+                1,
+                1.1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 276,
+          "Name": "LampGlow_3",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6.9,
+                3.25,
+                6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.55,
+                0.55,
+                0.55
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 277,
+          "Name": "LampCap_3",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6.9,
+                3.72,
+                6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.8,
+                0.5,
+                0.8
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cone",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 278,
+          "Name": "Pedestal",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                4.9,
+                0.35,
+                5.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.3,
+                0.7,
+                1.3
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 279,
+          "Name": "PedestalOrb",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                4.9,
+                1.12,
+                5.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.78,
+                0.78,
+                0.78
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "fb19bb9aa44a4832b8bf5dad3706e59f"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Rotator",
+              "Axis": [
+                0,
+                1,
+                0
+              ],
+              "DegreesPerSecond": 40,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 280,
+          "Name": "Totem",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -5.4,
+                1.1,
+                3
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.9,
+                2.2,
+                0.9
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f2cd6387f334f30bae1c620b9417e8f"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 281,
+          "Name": "TotemTop",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -5.4,
+                2.5,
+                3
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.1,
+                0.6,
+                1.1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cone",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "343198f527964a71961045cbf72cc243"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 27,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 282,
+      "Name": "Fox_Scout",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 361,
+          "Name": "root",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 362,
+              "Name": "_rootJoint",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [
+                {
+                  "InstanceId": 363,
+                  "Name": "b_Root_00",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [
+                    {
+                      "InstanceId": 364,
+                      "Name": "b_Hip_01",
+                      "ActiveSelf": true,
+                      "Tag": "Untagged",
+                      "Layer": 0,
+                      "Children": [
+                        {
+                          "InstanceId": 365,
+                          "Name": "b_Spine01_02",
+                          "ActiveSelf": true,
+                          "Tag": "Untagged",
+                          "Layer": 0,
+                          "Children": [
+                            {
+                              "InstanceId": 366,
+                              "Name": "b_Spine02_03",
+                              "ActiveSelf": true,
+                              "Tag": "Untagged",
+                              "Layer": 0,
+                              "Children": [
+                                {
+                                  "InstanceId": 367,
+                                  "Name": "b_Neck_04",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 368,
+                                      "Name": "b_Head_05",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            13.376961,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            -0.40028542,
+                                            0.91639054
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 0,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        25.649143,
+                                        0,
+                                        0
+                                      ],
+                                      "LocalRotation": [
+                                        0,
+                                        0,
+                                        0.30337915,
+                                        0.95286995
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "InstanceId": 369,
+                                  "Name": "b_RightUpperArm_06",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 370,
+                                      "Name": "b_RightForeArm_07",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [
+                                        {
+                                          "InstanceId": 371,
+                                          "Name": "b_RightHand_08",
+                                          "ActiveSelf": true,
+                                          "Tag": "Untagged",
+                                          "Layer": 0,
+                                          "Children": [],
+                                          "Components": [
+                                            {
+                                              "$type": "Transform",
+                                              "LocalPosition": [
+                                                19.350056,
+                                                -0.14598656,
+                                                0
+                                              ],
+                                              "LocalRotation": [
+                                                -0.012037407,
+                                                -0.00782221,
+                                                0.46056232,
+                                                0.88751125
+                                              ],
+                                              "LocalScale": [
+                                                0.99999994,
+                                                1,
+                                                1
+                                              ],
+                                              "ChildCount": 0,
+                                              "Enabled": true
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            23.045126,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            0.0371259,
+                                            0.9993106
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 1,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        18.677914,
+                                        -4.2973404,
+                                        6.967575
+                                      ],
+                                      "LocalRotation": [
+                                        0.00046732734,
+                                        -0.0004461485,
+                                        -0.7121793,
+                                        0.7019974
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "InstanceId": 372,
+                                  "Name": "b_LeftUpperArm_09",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 373,
+                                      "Name": "b_LeftForeArm_010",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [
+                                        {
+                                          "InstanceId": 374,
+                                          "Name": "b_LeftHand_011",
+                                          "ActiveSelf": true,
+                                          "Tag": "Untagged",
+                                          "Layer": 0,
+                                          "Children": [],
+                                          "Components": [
+                                            {
+                                              "$type": "Transform",
+                                              "LocalPosition": [
+                                                19.350052,
+                                                -0.14599037,
+                                                0
+                                              ],
+                                              "LocalRotation": [
+                                                0.016517917,
+                                                0.014013742,
+                                                0.46007562,
+                                                0.8876155
+                                              ],
+                                              "LocalScale": [
+                                                1,
+                                                1,
+                                                0.99999994
+                                              ],
+                                              "ChildCount": 0,
+                                              "Enabled": true
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            23.045124,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            0.0371259,
+                                            0.9993106
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 1,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        18.677917,
+                                        -4.297344,
+                                        -6.967987
+                                      ],
+                                      "LocalRotation": [
+                                        0.00049726205,
+                                        -0.00088219246,
+                                        -0.7120876,
+                                        0.70208997
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Components": [
+                                {
+                                  "$type": "Transform",
+                                  "LocalPosition": [
+                                    21.655754,
+                                    -0.000118255615,
+                                    0
+                                  ],
+                                  "LocalRotation": [
+                                    0,
+                                    0,
+                                    0.017411953,
+                                    0.9998484
+                                  ],
+                                  "LocalScale": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "ChildCount": 3,
+                                  "Enabled": true
+                                }
+                              ]
+                            }
+                          ],
+                          "Components": [
+                            {
+                              "$type": "Transform",
+                              "LocalPosition": [
+                                12.850601,
+                                0,
+                                0
+                              ],
+                              "LocalRotation": [
+                                0,
+                                0,
+                                -0.5904158,
+                                0.8070993
+                              ],
+                              "LocalScale": [
+                                1,
+                                1,
+                                1
+                              ],
+                              "ChildCount": 1,
+                              "Enabled": true
+                            }
+                          ]
+                        },
+                        {
+                          "InstanceId": 375,
+                          "Name": "b_Tail01_012",
+                          "ActiveSelf": true,
+                          "Tag": "Untagged",
+                          "Layer": 0,
+                          "Children": [
+                            {
+                              "InstanceId": 376,
+                              "Name": "b_Tail02_013",
+                              "ActiveSelf": true,
+                              "Tag": "Untagged",
+                              "Layer": 0,
+                              "Children": [
+                                {
+                                  "InstanceId": 377,
+                                  "Name": "b_Tail03_014",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        24.240322,
+                                        0,
+                                        0
+                                      ],
+                                      "LocalRotation": [
+                                        0,
+                                        0,
+                                        -0.05383276,
+                                        0.99855
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "ChildCount": 0,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Components": [
+                                {
+                                  "$type": "Transform",
+                                  "LocalPosition": [
+                                    12.411919,
+                                    0,
+                                    0
+                                  ],
+                                  "LocalRotation": [
+                                    0,
+                                    0,
+                                    -0.06961717,
+                                    0.9975738
+                                  ],
+                                  "LocalScale": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "ChildCount": 1,
+                                  "Enabled": true
+                                }
+                              ]
+                            }
+                          ],
+                          "Components": [
+                            {
+                              "$type": "Transform",
+                              "LocalPosition": [
+                                4.260376,
+                                15.958771,
+                                0
+                              ],
+                              "LocalRotation": [
+                                0,
+                                0,
+                                0.98189294,
+                                0.1894369
+                              ],
+                              "LocalScale": [
+                                1,
+                                1,
+                                1
+                              ],
+                              "ChildCount": 1,
+                              "Enabled": true
+                            }
+                          ]
+                        },
+                        {
+                          "InstanceId": 378,
+                          "Name": "b_LeftLeg01_015",
+                          "ActiveSelf": true,
+                          "Tag": "Untagged",
+                          "Layer": 0,
+                          "Children": [
+                            {
+                              "InstanceId": 379,
+                              "Name": "b_LeftLeg02_016",
+                              "ActiveSelf": true,
+                              "Tag": "Untagged",
+                              "Layer": 0,
+                              "Children": [
+                                {
+                                  "InstanceId": 380,
+                                  "Name": "b_LeftFoot01_017",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 381,
+                                      "Name": "b_LeftFoot02_018",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            15.779939,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            0.5472883,
+                                            0.83694416
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 0,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        17.942812,
+                                        0,
+                                        0
+                                      ],
+                                      "LocalRotation": [
+                                        0.00024841062,
+                                        -4.0935844E-12,
+                                        0.45848417,
+                                        0.8887026
+                                      ],
+                                      "LocalScale": [
+                                        0.99999994,
+                                        0.99999994,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Components": [
+                                {
+                                  "$type": "Transform",
+                                  "LocalPosition": [
+                                    18.944176,
+                                    0,
+                                    0
+                                  ],
+                                  "LocalRotation": [
+                                    0,
+                                    0,
+                                    -0.36804384,
+                                    0.92980844
+                                  ],
+                                  "LocalScale": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "ChildCount": 1,
+                                  "Enabled": true
+                                }
+                              ]
+                            }
+                          ],
+                          "Components": [
+                            {
+                              "$type": "Transform",
+                              "LocalPosition": [
+                                4.8137703,
+                                5.1540184,
+                                -6.968006
+                              ],
+                              "LocalRotation": [
+                                0,
+                                -0.00017175225,
+                                0.9700159,
+                                -0.24304147
+                              ],
+                              "LocalScale": [
+                                1,
+                                1,
+                                1
+                              ],
+                              "ChildCount": 1,
+                              "Enabled": true
+                            }
+                          ]
+                        },
+                        {
+                          "InstanceId": 382,
+                          "Name": "b_RightLeg01_019",
+                          "ActiveSelf": true,
+                          "Tag": "Untagged",
+                          "Layer": 0,
+                          "Children": [
+                            {
+                              "InstanceId": 383,
+                              "Name": "b_RightLeg02_020",
+                              "ActiveSelf": true,
+                              "Tag": "Untagged",
+                              "Layer": 0,
+                              "Children": [
+                                {
+                                  "InstanceId": 384,
+                                  "Name": "b_RightFoot01_021",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 385,
+                                      "Name": "b_RightFoot02_022",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            15.779936,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            0.5472883,
+                                            0.83694416
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 0,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        17.94281,
+                                        0,
+                                        0
+                                      ],
+                                      "LocalRotation": [
+                                        -0.00015345459,
+                                        0,
+                                        0.45790944,
+                                        0.88899887
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1.0000001,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Components": [
+                                {
+                                  "$type": "Transform",
+                                  "LocalPosition": [
+                                    18.944183,
+                                    0,
+                                    0
+                                  ],
+                                  "LocalRotation": [
+                                    0,
+                                    0,
+                                    -0.3680438,
+                                    0.9298085
+                                  ],
+                                  "LocalScale": [
+                                    0.99999994,
+                                    0.99999994,
+                                    1
+                                  ],
+                                  "ChildCount": 1,
+                                  "Enabled": true
+                                }
+                              ]
+                            }
+                          ],
+                          "Components": [
+                            {
+                              "$type": "Transform",
+                              "LocalPosition": [
+                                4.813778,
+                                5.154026,
+                                6.9675636
+                              ],
+                              "LocalRotation": [
+                                0,
+                                0,
+                                0.9699586,
+                                -0.24327008
+                              ],
+                              "LocalScale": [
+                                1,
+                                1,
+                                1
+                              ],
+                              "ChildCount": 1,
+                              "Enabled": true
+                            }
+                          ]
+                        }
+                      ],
+                      "Components": [
+                        {
+                          "$type": "Transform",
+                          "LocalPosition": [
+                            0,
+                            26.748404,
+                            42.93817
+                          ],
+                          "LocalRotation": [
+                            0.12769094,
+                            -0.695482,
+                            -0.12769023,
+                            0.69548184
+                          ],
+                          "LocalScale": [
+                            1,
+                            1,
+                            1
+                          ],
+                          "ChildCount": 4,
+                          "Enabled": true
+                        }
+                      ]
+                    }
+                  ],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "LocalRotation": [
+                        -0.7071081,
+                        0,
+                        0,
+                        0.70710546
+                      ],
+                      "LocalScale": [
+                        1,
+                        0.99999994,
+                        0.99999994
+                      ],
+                      "ChildCount": 1,
+                      "Enabled": true
+                    }
+                  ]
+                }
+              ],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "LocalScale": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ChildCount": 1,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.02,
+                0.02,
+                0.02
+              ],
+              "ChildCount": 1,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            2.6,
+            0,
+            1.5
+          ],
+          "LocalRotation": [
+            -0,
+            -0.8870109,
+            -0,
+            0.4617486
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 1,
+          "Enabled": true
+        },
+        {
+          "$type": "SkinnedMeshRenderer",
+          "ModelGuid": "044fb8ada64d41578d5bbf305c7a81bf",
+          "MeshSubKey": "mesh:0",
+          "RootBone": "root/_rootJoint",
+          "Bones": [
+            "root/_rootJoint",
+            "root/_rootJoint/b_Root_00",
+            "root/_rootJoint/b_Root_00/b_Hip_01",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_Neck_04",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_Neck_04/b_Head_05",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06/b_RightForeArm_07",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06/b_RightForeArm_07/b_RightHand_08",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09/b_LeftForeArm_010",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09/b_LeftForeArm_010/b_LeftHand_011",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012/b_Tail02_013",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012/b_Tail02_013/b_Tail03_014",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015/b_LeftLeg02_016",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015/b_LeftLeg02_016/b_LeftFoot01_017",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015/b_LeftLeg02_016/b_LeftFoot01_017/b_LeftFoot02_018",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019/b_RightLeg02_020",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019/b_RightLeg02_020/b_RightFoot01_021",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019/b_RightLeg02_020/b_RightFoot01_021/b_RightFoot02_022"
+          ],
+          "Materials": [],
+          "CastShadows": true,
+          "ReceiveShadows": true,
+          "SortingOrder": 0,
+          "Enabled": true
+        },
+        {
+          "$type": "Animator",
+          "ControllerGuid": "f4173649d95b45a1aff08a9a2c7f40c1",
+          "Speed": 1,
+          "ApplyRootMotion": false,
+          "Enabled": true
+        },
+        {
+          "$type": "SphereCollider",
+          "Radius": 0.55,
+          "Center": [
+            0,
+            0.45,
+            0.1
+          ],
+          "IsTrigger": false,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 308,
+      "Name": "Fox_Elder",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 386,
+          "Name": "root",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 387,
+              "Name": "_rootJoint",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [
+                {
+                  "InstanceId": 388,
+                  "Name": "b_Root_00",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [
+                    {
+                      "InstanceId": 389,
+                      "Name": "b_Hip_01",
+                      "ActiveSelf": true,
+                      "Tag": "Untagged",
+                      "Layer": 0,
+                      "Children": [
+                        {
+                          "InstanceId": 390,
+                          "Name": "b_Spine01_02",
+                          "ActiveSelf": true,
+                          "Tag": "Untagged",
+                          "Layer": 0,
+                          "Children": [
+                            {
+                              "InstanceId": 391,
+                              "Name": "b_Spine02_03",
+                              "ActiveSelf": true,
+                              "Tag": "Untagged",
+                              "Layer": 0,
+                              "Children": [
+                                {
+                                  "InstanceId": 392,
+                                  "Name": "b_Neck_04",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 393,
+                                      "Name": "b_Head_05",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            13.376961,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            -0.40028542,
+                                            0.91639054
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 0,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        25.649143,
+                                        0,
+                                        0
+                                      ],
+                                      "LocalRotation": [
+                                        0,
+                                        0,
+                                        0.30337915,
+                                        0.95286995
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "InstanceId": 394,
+                                  "Name": "b_RightUpperArm_06",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 395,
+                                      "Name": "b_RightForeArm_07",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [
+                                        {
+                                          "InstanceId": 396,
+                                          "Name": "b_RightHand_08",
+                                          "ActiveSelf": true,
+                                          "Tag": "Untagged",
+                                          "Layer": 0,
+                                          "Children": [],
+                                          "Components": [
+                                            {
+                                              "$type": "Transform",
+                                              "LocalPosition": [
+                                                19.350056,
+                                                -0.14598656,
+                                                0
+                                              ],
+                                              "LocalRotation": [
+                                                -0.012037407,
+                                                -0.00782221,
+                                                0.46056232,
+                                                0.88751125
+                                              ],
+                                              "LocalScale": [
+                                                0.99999994,
+                                                1,
+                                                1
+                                              ],
+                                              "ChildCount": 0,
+                                              "Enabled": true
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            23.045126,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            0.0371259,
+                                            0.9993106
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 1,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        18.677914,
+                                        -4.2973404,
+                                        6.967575
+                                      ],
+                                      "LocalRotation": [
+                                        0.00046732734,
+                                        -0.0004461485,
+                                        -0.7121793,
+                                        0.7019974
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "InstanceId": 397,
+                                  "Name": "b_LeftUpperArm_09",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 398,
+                                      "Name": "b_LeftForeArm_010",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [
+                                        {
+                                          "InstanceId": 399,
+                                          "Name": "b_LeftHand_011",
+                                          "ActiveSelf": true,
+                                          "Tag": "Untagged",
+                                          "Layer": 0,
+                                          "Children": [],
+                                          "Components": [
+                                            {
+                                              "$type": "Transform",
+                                              "LocalPosition": [
+                                                19.350052,
+                                                -0.14599037,
+                                                0
+                                              ],
+                                              "LocalRotation": [
+                                                0.016517917,
+                                                0.014013742,
+                                                0.46007562,
+                                                0.8876155
+                                              ],
+                                              "LocalScale": [
+                                                1,
+                                                1,
+                                                0.99999994
+                                              ],
+                                              "ChildCount": 0,
+                                              "Enabled": true
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            23.045124,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            0.0371259,
+                                            0.9993106
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 1,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        18.677917,
+                                        -4.297344,
+                                        -6.967987
+                                      ],
+                                      "LocalRotation": [
+                                        0.00049726205,
+                                        -0.00088219246,
+                                        -0.7120876,
+                                        0.70208997
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Components": [
+                                {
+                                  "$type": "Transform",
+                                  "LocalPosition": [
+                                    21.655754,
+                                    -0.000118255615,
+                                    0
+                                  ],
+                                  "LocalRotation": [
+                                    0,
+                                    0,
+                                    0.017411953,
+                                    0.9998484
+                                  ],
+                                  "LocalScale": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "ChildCount": 3,
+                                  "Enabled": true
+                                }
+                              ]
+                            }
+                          ],
+                          "Components": [
+                            {
+                              "$type": "Transform",
+                              "LocalPosition": [
+                                12.850601,
+                                0,
+                                0
+                              ],
+                              "LocalRotation": [
+                                0,
+                                0,
+                                -0.5904158,
+                                0.8070993
+                              ],
+                              "LocalScale": [
+                                1,
+                                1,
+                                1
+                              ],
+                              "ChildCount": 1,
+                              "Enabled": true
+                            }
+                          ]
+                        },
+                        {
+                          "InstanceId": 400,
+                          "Name": "b_Tail01_012",
+                          "ActiveSelf": true,
+                          "Tag": "Untagged",
+                          "Layer": 0,
+                          "Children": [
+                            {
+                              "InstanceId": 401,
+                              "Name": "b_Tail02_013",
+                              "ActiveSelf": true,
+                              "Tag": "Untagged",
+                              "Layer": 0,
+                              "Children": [
+                                {
+                                  "InstanceId": 402,
+                                  "Name": "b_Tail03_014",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        24.240322,
+                                        0,
+                                        0
+                                      ],
+                                      "LocalRotation": [
+                                        0,
+                                        0,
+                                        -0.05383276,
+                                        0.99855
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "ChildCount": 0,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Components": [
+                                {
+                                  "$type": "Transform",
+                                  "LocalPosition": [
+                                    12.411919,
+                                    0,
+                                    0
+                                  ],
+                                  "LocalRotation": [
+                                    0,
+                                    0,
+                                    -0.06961717,
+                                    0.9975738
+                                  ],
+                                  "LocalScale": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "ChildCount": 1,
+                                  "Enabled": true
+                                }
+                              ]
+                            }
+                          ],
+                          "Components": [
+                            {
+                              "$type": "Transform",
+                              "LocalPosition": [
+                                4.260376,
+                                15.958771,
+                                0
+                              ],
+                              "LocalRotation": [
+                                0,
+                                0,
+                                0.98189294,
+                                0.1894369
+                              ],
+                              "LocalScale": [
+                                1,
+                                1,
+                                1
+                              ],
+                              "ChildCount": 1,
+                              "Enabled": true
+                            }
+                          ]
+                        },
+                        {
+                          "InstanceId": 403,
+                          "Name": "b_LeftLeg01_015",
+                          "ActiveSelf": true,
+                          "Tag": "Untagged",
+                          "Layer": 0,
+                          "Children": [
+                            {
+                              "InstanceId": 404,
+                              "Name": "b_LeftLeg02_016",
+                              "ActiveSelf": true,
+                              "Tag": "Untagged",
+                              "Layer": 0,
+                              "Children": [
+                                {
+                                  "InstanceId": 405,
+                                  "Name": "b_LeftFoot01_017",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 406,
+                                      "Name": "b_LeftFoot02_018",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            15.779939,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            0.5472883,
+                                            0.83694416
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 0,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        17.942812,
+                                        0,
+                                        0
+                                      ],
+                                      "LocalRotation": [
+                                        0.00024841062,
+                                        -4.0935844E-12,
+                                        0.45848417,
+                                        0.8887026
+                                      ],
+                                      "LocalScale": [
+                                        0.99999994,
+                                        0.99999994,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Components": [
+                                {
+                                  "$type": "Transform",
+                                  "LocalPosition": [
+                                    18.944176,
+                                    0,
+                                    0
+                                  ],
+                                  "LocalRotation": [
+                                    0,
+                                    0,
+                                    -0.36804384,
+                                    0.92980844
+                                  ],
+                                  "LocalScale": [
+                                    1,
+                                    1,
+                                    1
+                                  ],
+                                  "ChildCount": 1,
+                                  "Enabled": true
+                                }
+                              ]
+                            }
+                          ],
+                          "Components": [
+                            {
+                              "$type": "Transform",
+                              "LocalPosition": [
+                                4.8137703,
+                                5.1540184,
+                                -6.968006
+                              ],
+                              "LocalRotation": [
+                                0,
+                                -0.00017175225,
+                                0.9700159,
+                                -0.24304147
+                              ],
+                              "LocalScale": [
+                                1,
+                                1,
+                                1
+                              ],
+                              "ChildCount": 1,
+                              "Enabled": true
+                            }
+                          ]
+                        },
+                        {
+                          "InstanceId": 407,
+                          "Name": "b_RightLeg01_019",
+                          "ActiveSelf": true,
+                          "Tag": "Untagged",
+                          "Layer": 0,
+                          "Children": [
+                            {
+                              "InstanceId": 408,
+                              "Name": "b_RightLeg02_020",
+                              "ActiveSelf": true,
+                              "Tag": "Untagged",
+                              "Layer": 0,
+                              "Children": [
+                                {
+                                  "InstanceId": 409,
+                                  "Name": "b_RightFoot01_021",
+                                  "ActiveSelf": true,
+                                  "Tag": "Untagged",
+                                  "Layer": 0,
+                                  "Children": [
+                                    {
+                                      "InstanceId": 410,
+                                      "Name": "b_RightFoot02_022",
+                                      "ActiveSelf": true,
+                                      "Tag": "Untagged",
+                                      "Layer": 0,
+                                      "Children": [],
+                                      "Components": [
+                                        {
+                                          "$type": "Transform",
+                                          "LocalPosition": [
+                                            15.779936,
+                                            0,
+                                            0
+                                          ],
+                                          "LocalRotation": [
+                                            0,
+                                            0,
+                                            0.5472883,
+                                            0.83694416
+                                          ],
+                                          "LocalScale": [
+                                            1,
+                                            1,
+                                            1
+                                          ],
+                                          "ChildCount": 0,
+                                          "Enabled": true
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "Components": [
+                                    {
+                                      "$type": "Transform",
+                                      "LocalPosition": [
+                                        17.94281,
+                                        0,
+                                        0
+                                      ],
+                                      "LocalRotation": [
+                                        -0.00015345459,
+                                        0,
+                                        0.45790944,
+                                        0.88899887
+                                      ],
+                                      "LocalScale": [
+                                        1,
+                                        1.0000001,
+                                        1
+                                      ],
+                                      "ChildCount": 1,
+                                      "Enabled": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Components": [
+                                {
+                                  "$type": "Transform",
+                                  "LocalPosition": [
+                                    18.944183,
+                                    0,
+                                    0
+                                  ],
+                                  "LocalRotation": [
+                                    0,
+                                    0,
+                                    -0.3680438,
+                                    0.9298085
+                                  ],
+                                  "LocalScale": [
+                                    0.99999994,
+                                    0.99999994,
+                                    1
+                                  ],
+                                  "ChildCount": 1,
+                                  "Enabled": true
+                                }
+                              ]
+                            }
+                          ],
+                          "Components": [
+                            {
+                              "$type": "Transform",
+                              "LocalPosition": [
+                                4.813778,
+                                5.154026,
+                                6.9675636
+                              ],
+                              "LocalRotation": [
+                                0,
+                                0,
+                                0.9699586,
+                                -0.24327008
+                              ],
+                              "LocalScale": [
+                                1,
+                                1,
+                                1
+                              ],
+                              "ChildCount": 1,
+                              "Enabled": true
+                            }
+                          ]
+                        }
+                      ],
+                      "Components": [
+                        {
+                          "$type": "Transform",
+                          "LocalPosition": [
+                            0,
+                            26.748404,
+                            42.93817
+                          ],
+                          "LocalRotation": [
+                            0.12769094,
+                            -0.695482,
+                            -0.12769023,
+                            0.69548184
+                          ],
+                          "LocalScale": [
+                            1,
+                            1,
+                            1
+                          ],
+                          "ChildCount": 4,
+                          "Enabled": true
+                        }
+                      ]
+                    }
+                  ],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "LocalRotation": [
+                        -0.7071081,
+                        0,
+                        0,
+                        0.70710546
+                      ],
+                      "LocalScale": [
+                        1,
+                        0.99999994,
+                        0.99999994
+                      ],
+                      "ChildCount": 1,
+                      "Enabled": true
+                    }
+                  ]
+                }
+              ],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "LocalScale": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "ChildCount": 1,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.02,
+                0.02,
+                0.02
+              ],
+              "ChildCount": 1,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            -3.3,
+            0,
+            5.4
+          ],
+          "LocalRotation": [
+            0,
+            0.46174863,
+            0,
+            0.8870109
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 1,
+          "Enabled": true
+        },
+        {
+          "$type": "SkinnedMeshRenderer",
+          "ModelGuid": "044fb8ada64d41578d5bbf305c7a81bf",
+          "MeshSubKey": "mesh:0",
+          "RootBone": "root/_rootJoint",
+          "Bones": [
+            "root/_rootJoint",
+            "root/_rootJoint/b_Root_00",
+            "root/_rootJoint/b_Root_00/b_Hip_01",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_Neck_04",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_Neck_04/b_Head_05",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06/b_RightForeArm_07",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06/b_RightForeArm_07/b_RightHand_08",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09/b_LeftForeArm_010",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09/b_LeftForeArm_010/b_LeftHand_011",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012/b_Tail02_013",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012/b_Tail02_013/b_Tail03_014",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015/b_LeftLeg02_016",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015/b_LeftLeg02_016/b_LeftFoot01_017",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015/b_LeftLeg02_016/b_LeftFoot01_017/b_LeftFoot02_018",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019/b_RightLeg02_020",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019/b_RightLeg02_020/b_RightFoot01_021",
+            "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019/b_RightLeg02_020/b_RightFoot01_021/b_RightFoot02_022"
+          ],
+          "Materials": [],
+          "CastShadows": true,
+          "ReceiveShadows": true,
+          "SortingOrder": 0,
+          "Enabled": true
+        },
+        {
+          "$type": "Animator",
+          "ControllerGuid": "f4173649d95b45a1aff08a9a2c7f40c1",
+          "Speed": 1,
+          "ApplyRootMotion": false,
+          "Enabled": true
+        },
+        {
+          "$type": "SphereCollider",
+          "Radius": 0.55,
+          "Center": [
+            0,
+            0.45,
+            0.1
+          ],
+          "IsTrigger": false,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 334,
+      "Name": "PhysicsProps",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 335,
+          "Name": "Crate_A",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -3.4,
+                0.53,
+                1.4
+              ],
+              "LocalRotation": [
+                0,
+                0.104528464,
+                0,
+                0.9945219
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 2,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 336,
+          "Name": "Crate_B",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -3.4,
+                1.58,
+                1.4
+              ],
+              "LocalRotation": [
+                0,
+                0.18223552,
+                0,
+                0.9832549
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 2,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 337,
+          "Name": "Crate_C",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -3.4,
+                2.63,
+                1.4
+              ],
+              "LocalRotation": [
+                -0,
+                -0.07845911,
+                -0,
+                0.99691737
+              ],
+              "LocalScale": [
+                0.94,
+                0.94,
+                0.94
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 2,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 338,
+          "Name": "Crate_D",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -2.3,
+                0.53,
+                2.35
+              ],
+              "LocalRotation": [
+                0,
+                0.2419219,
+                0,
+                0.9702957
+              ],
+              "LocalScale": [
+                0.92,
+                0.92,
+                0.92
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 2,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 339,
+          "Name": "Tower_1",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                4.25,
+                0.55,
+                4.15
+              ],
+              "LocalRotation": [
+                0,
+                0.043619387,
+                0,
+                0.99904823
+              ],
+              "LocalScale": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 3,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 340,
+          "Name": "Tower_2",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                4.28,
+                1.67,
+                4.12
+              ],
+              "LocalRotation": [
+                0,
+                0.07845911,
+                0,
+                0.99691737
+              ],
+              "LocalScale": [
+                1.05,
+                1.05,
+                1.05
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 3,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 341,
+          "Name": "Tower_3",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                4.2,
+                2.77,
+                4.2
+              ],
+              "LocalRotation": [
+                -0,
+                -0.061048545,
+                -0,
+                0.99813485
+              ],
+              "LocalScale": [
+                0.95,
+                0.95,
+                0.95
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 3,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 342,
+          "Name": "GlowCube_A",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -1.2,
+                2.6,
+                4.6
+              ],
+              "LocalRotation": [
+                0,
+                0.25881907,
+                0,
+                0.9659259
+              ],
+              "LocalScale": [
+                0.55,
+                0.55,
+                0.55
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 1.2,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 343,
+          "Name": "GlowCube_B",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0.9,
+                3.6,
+                5
+              ],
+              "LocalRotation": [
+                -0,
+                -0.15643448,
+                -0,
+                0.98768836
+              ],
+              "LocalScale": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 1.2,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 344,
+          "Name": "Ball_0",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                3,
+                1.2,
+                0.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.62,
+                0.62,
+                0.62
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.5,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 1.5,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                -2.2,
+                0.5,
+                0.6
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 345,
+          "Name": "Ball_1",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                3.15,
+                2.1,
+                0.65
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.62,
+                0.62,
+                0.62
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.5,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 1.5,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                -2.7,
+                0.5,
+                0.6
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 346,
+          "Name": "Ball_2",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                3.3,
+                3,
+                0.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.62,
+                0.62,
+                0.62
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.5,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 1.5,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.02,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                -3.2,
+                0.5,
+                0.6
+              ],
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 12,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 347,
+      "Name": "Lighting",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 348,
+          "Name": "Sun",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                10,
+                -2
+              ],
+              "LocalRotation": [
+                0.12470432,
+                0.8599406,
+                -0.42618996,
+                0.25162092
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Directional",
+              "Color": {
+                "RGB": [
+                  1,
+                  0.94,
+                  0.84
+                ],
+                "Vector4": [
+                  1,
+                  0.94,
+                  0.84,
+                  1
+                ],
+                "R": 1,
+                "G": 0.94,
+                "B": 0.84,
+                "A": 1
+              },
+              "Intensity": 1.6,
+              "Range": 35,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": true,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 349,
+          "Name": "WarmLamp_NW",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.9,
+                3.1,
+                6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  1,
+                  0.62,
+                  0.3
+                ],
+                "Vector4": [
+                  1,
+                  0.62,
+                  0.3,
+                  1
+                ],
+                "R": 1,
+                "G": 0.62,
+                "B": 0.3,
+                "A": 1
+              },
+              "Intensity": 2.4,
+              "Range": 10,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 350,
+          "Name": "WarmLamp_NE",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6.9,
+                3.1,
+                6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  1,
+                  0.7,
+                  0.42
+                ],
+                "Vector4": [
+                  1,
+                  0.7,
+                  0.42,
+                  1
+                ],
+                "R": 1,
+                "G": 0.7,
+                "B": 0.42,
+                "A": 1
+              },
+              "Intensity": 2,
+              "Range": 9,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 351,
+          "Name": "CoolLamp_SW",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.9,
+                3.1,
+                -6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  0.3,
+                  0.74,
+                  1
+                ],
+                "Vector4": [
+                  0.3,
+                  0.74,
+                  1,
+                  1
+                ],
+                "R": 0.3,
+                "G": 0.74,
+                "B": 1,
+                "A": 1
+              },
+              "Intensity": 2,
+              "Range": 9,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 352,
+          "Name": "CoolLamp_SE",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6.9,
+                3.1,
+                -6.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  0.3,
+                  0.78,
+                  1
+                ],
+                "Vector4": [
+                  0.3,
+                  0.78,
+                  1,
+                  1
+                ],
+                "R": 0.3,
+                "G": 0.78,
+                "B": 1,
+                "A": 1
+              },
+              "Intensity": 2.2,
+              "Range": 10,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 353,
+          "Name": "StageKey",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0.6,
+                6.4,
+                0.6
+              ],
+              "LocalRotation": [
+                0.49868804,
+                0,
+                0,
+                0.86678153
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Spot",
+              "Color": {
+                "RGB": [
+                  0.86,
+                  0.92,
+                  1
+                ],
+                "Vector4": [
+                  0.86,
+                  0.92,
+                  1,
+                  1
+                ],
+                "R": 0.86,
+                "G": 0.92,
+                "B": 1,
+                "A": 1
+              },
+              "Intensity": 5,
+              "Range": 16,
+              "SpotAngle": 40,
+              "InnerSpotAngle": 22,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 354,
+          "Name": "DaisGlow",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.9,
+                3.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  0.22,
+                  0.7,
+                  1
+                ],
+                "Vector4": [
+                  0.22,
+                  0.7,
+                  1,
+                  1
+                ],
+                "R": 0.22,
+                "G": 0.7,
+                "B": 1,
+                "A": 1
+              },
+              "Intensity": 1,
+              "Range": 6,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 7,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 355,
+      "Name": "Player",
+      "ActiveSelf": true,
+      "Tag": "Player",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 356,
+          "Name": "Body",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.9,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.62,
+                1.8,
+                0.62
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f2cd6387f334f30bae1c620b9417e8f"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 357,
+          "Name": "Head",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                1.62,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.58,
+                0.5,
+                0.58
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f2cd6387f334f30bae1c620b9417e8f"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 358,
+          "Name": "Visor",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                1.63,
+                0.24
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.36,
+                0.11,
+                0.12
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 359,
+          "Name": "Belt",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.95,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.72,
+                0.3,
+                0.72
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Torus",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0.02,
+            -3.6
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 4,
+          "Enabled": true
+        },
+        {
+          "$type": "PlayerController",
+          "WalkSpeed": 1.8,
+          "RunSpeed": 4.2,
+          "Acceleration": 14,
+          "TurnSpeed": 720,
+          "Gravity": 20,
+          "JumpSpeed": 6.5,
+          "ColliderCenter": [
+            0,
+            0.9,
+            0
+          ],
+          "ColliderSize": [
+            0.6,
+            1.8,
+            0.7
+          ],
+          "SpeedParameter": "Speed",
+          "FacePlusZ": true,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 360,
+      "Name": "Main Camera",
+      "ActiveSelf": true,
+      "Tag": "MainCamera",
+      "Layer": 0,
+      "Children": [],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            3.4,
+            -9
+          ],
+          "LocalRotation": [
+            0,
+            0.9867158,
+            0.16245618,
+            -0
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 0,
+          "Enabled": true
+        },
+        {
+          "$type": "Camera",
+          "FieldOfView": 55,
+          "NearClip": 0.1,
+          "FarClip": 300,
+          "IsMainCamera": true,
+          "Depth": 0,
+          "HDR": true,
+          "BackgroundColor": {
+            "RGB": [
+              0.05,
+              0.07,
+              0.1
+            ],
+            "Vector4": [
+              0.05,
+              0.07,
+              0.1,
+              1
+            ],
+            "R": 0.05,
+            "G": 0.07,
+            "B": 0.1,
+            "A": 1
+          },
+          "Enabled": true
+        },
+        {
+          "$type": "CameraFollow",
+          "TargetName": "Player",
+          "Distance": 7,
+          "Height": 2.7,
+          "Yaw": 18,
+          "Pitch": 17,
+          "LookHeight": 1.25,
+          "Smoothing": 8,
+          "AllowMouseOrbit": true,
+          "MouseSensitivity": 0.22,
+          "Enabled": true
+        }
+      ]
+    }
+  ]
+}

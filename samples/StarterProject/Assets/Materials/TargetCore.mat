@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "Name": "TargetCore",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.42,
+        0.11,
+        0.02
+      ],
+      "Vector4": [
+        0.42,
+        0.11,
+        0.02,
+        1
+      ],
+      "R": 0.42,
+      "G": 0.11,
+      "B": 0.02,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        1,
+        0.36,
+        0.07
+      ],
+      "Vector4": [
+        1,
+        0.36,
+        0.07,
+        1
+      ],
+      "R": 1,
+      "G": 0.36,
+      "B": 0.07,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0.1,
+    "roughness": 0.3,
+    "normalStrength": 1,
+    "occlusionStrength": 1,
+    "emissionStrength": 4.4,
+    "uvTiling": 1
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {}
+}

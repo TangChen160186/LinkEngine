@@ -1,0 +1,11 @@
+{
+  "Preset": "HighContrast",
+  "AccentHex": "#E36FB4",
+  "FontSize": 17,
+  "CornerRadius": 2,
+  "Density": 1,
+  "RegularFont": "C:\\Windows\\Fonts\\segoeui.ttf",
+  "BoldFont": "C:\\Windows\\Fonts\\segoeuib.ttf",
+  "MonoFont": "C:\\Windows\\Fonts\\consola.ttf",
+  "MonoBoldFont": "C:\\Windows\\Fonts\\consolab.ttf"
+}

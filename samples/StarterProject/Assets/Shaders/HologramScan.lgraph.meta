@@ -1,0 +1,12 @@
+{
+  "Guid": "a4002da8df9744d99aadf66137260394",
+  "Importer": "ShaderGraphImporter",
+  "ImporterVersion": 1,
+  "Settings": {
+    "$type": "native"
+  },
+  "Dependencies": [],
+  "SourceHash": "898e04652c0d8848972bdd375c2de30d01077a33c2a5c1b2e510effed99e3746",
+  "ImportedAtUtc": "2026-12-20T00:24:16.6236664Z",
+  "CustomThumbnail": false
+}

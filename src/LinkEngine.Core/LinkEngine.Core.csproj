@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LinkEngine.Core</RootNamespace>
+    <AssemblyName>LinkEngine.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

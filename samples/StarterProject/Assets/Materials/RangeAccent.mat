@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "Name": "RangeAccent",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.02,
+        0.08,
+        0.12
+      ],
+      "Vector4": [
+        0.02,
+        0.08,
+        0.12,
+        1
+      ],
+      "R": 0.02,
+      "G": 0.08,
+      "B": 0.12,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        0.08,
+        0.72,
+        1
+      ],
+      "Vector4": [
+        0.08,
+        0.72,
+        1,
+        1
+      ],
+      "R": 0.08,
+      "G": 0.72,
+      "B": 1,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0,
+    "roughness": 0.59,
+    "normalStrength": 1,
+    "occlusionStrength": 1,
+    "emissionStrength": 4.6,
+    "uvTiling": 1
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {}
+}

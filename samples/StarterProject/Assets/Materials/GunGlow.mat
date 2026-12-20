@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "Name": "GunGlow",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.02,
+        0.09,
+        0.13
+      ],
+      "Vector4": [
+        0.02,
+        0.09,
+        0.13,
+        1
+      ],
+      "R": 0.02,
+      "G": 0.09,
+      "B": 0.13,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        0.12,
+        0.78,
+        1
+      ],
+      "Vector4": [
+        0.12,
+        0.78,
+        1,
+        1
+      ],
+      "R": 0.12,
+      "G": 0.78,
+      "B": 1,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0.1,
+    "roughness": 0.28,
+    "normalStrength": 1,
+    "occlusionStrength": 1,
+    "emissionStrength": 6,
+    "uvTiling": 1
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {}
+}

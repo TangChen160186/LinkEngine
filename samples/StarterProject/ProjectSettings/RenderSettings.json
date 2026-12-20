@@ -1,0 +1,19 @@
+{
+  "Quality": "High",
+  "RenderScale": 1,
+  "HDR": true,
+  "Shadows": true,
+  "ShadowResolution": 2048,
+  "ShadowDistance": 26,
+  "Sky": true,
+  "LocalLights": true,
+  "TileSize": 16,
+  "MaxLightsPerTile": 64,
+  "MaxLocalLights": 64,
+  "Tonemap": "ACES",
+  "Exposure": 1.05,
+  "AmbientIntensity": 1,
+  "Wireframe": false,
+  "Grid": true,
+  "LightComplexityOverlay": false
+}

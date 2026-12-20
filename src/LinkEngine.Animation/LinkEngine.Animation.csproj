@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LinkEngine.Animation</RootNamespace>
+    <AssemblyName>LinkEngine.Animation</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.Core\LinkEngine.Core.csproj" />
+    <ProjectReference Include="..\LinkEngine.Assets\LinkEngine.Assets.csproj" />
+  </ItemGroup>
+</Project>

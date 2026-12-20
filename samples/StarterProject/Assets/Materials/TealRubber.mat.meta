@@ -1,0 +1,14 @@
+{
+  "Guid": "8f2cd6387f334f30bae1c620b9417e8f",
+  "Importer": "MaterialImporter",
+  "ImporterVersion": 1,
+  "Settings": {
+    "$type": "native"
+  },
+  "Dependencies": [
+    "b2f9792558754d578a71d7d8f53bad7e"
+  ],
+  "SourceHash": "6a197795aebe83e3e94024d8f23e2bf2867ab05a0332cc2ff6f64f5317745279",
+  "ImportedAtUtc": "2026-12-19T15:19:24.4196523Z",
+  "CustomThumbnail": false
+}

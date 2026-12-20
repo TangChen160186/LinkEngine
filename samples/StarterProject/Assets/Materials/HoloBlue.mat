@@ -1,0 +1,50 @@
+{
+  "Version": 1,
+  "Name": "HoloBlue",
+  "ShaderGuid": "a4002da8df9744d99aadf66137260394",
+  "Colors": {
+    "tint": {
+      "RGB": [
+        0.1,
+        0.78,
+        1
+      ],
+      "Vector4": [
+        0.1,
+        0.78,
+        1,
+        0.8
+      ],
+      "R": 0.1,
+      "G": 0.78,
+      "B": 1,
+      "A": 0.8
+    },
+    "rimColor": {
+      "RGB": [
+        0.62,
+        0.95,
+        1
+      ],
+      "Vector4": [
+        0.62,
+        0.95,
+        1,
+        1
+      ],
+      "R": 0.62,
+      "G": 0.95,
+      "B": 1,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "rimPower": 2.2,
+    "scanDensity": 46,
+    "scanSpeed": 2.4,
+    "brightness": 1.6
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {}
+}

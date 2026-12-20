@@ -1,0 +1,1427 @@
+{
+  "Version": 1,
+  "Name": "HologramScan",
+  "Description": "Unlit transparent hologram with Fresnel rim and scrolling scanlines.",
+  "Properties": [
+    {
+      "Name": "tint",
+      "DisplayName": "Tint",
+      "Type": "Color",
+      "FloatDefault": 0,
+      "ColorDefault": {
+        "RGB": [
+          0.1,
+          0.85,
+          1
+        ],
+        "Vector4": [
+          0.1,
+          0.85,
+          1,
+          0.85
+        ],
+        "R": 0.1,
+        "G": 0.85,
+        "B": 1,
+        "A": 0.85
+      },
+      "Vector2Default": [
+        0,
+        0
+      ],
+      "Vector3Default": [
+        0,
+        0,
+        0
+      ],
+      "TextureDefault": "",
+      "SRGB": true
+    },
+    {
+      "Name": "rimColor",
+      "DisplayName": "Rim Color",
+      "Type": "Color",
+      "FloatDefault": 0,
+      "ColorDefault": {
+        "RGB": [
+          0.6,
+          0.95,
+          1
+        ],
+        "Vector4": [
+          0.6,
+          0.95,
+          1,
+          1
+        ],
+        "R": 0.6,
+        "G": 0.95,
+        "B": 1,
+        "A": 1
+      },
+      "Vector2Default": [
+        0,
+        0
+      ],
+      "Vector3Default": [
+        0,
+        0,
+        0
+      ],
+      "TextureDefault": "",
+      "SRGB": true
+    },
+    {
+      "Name": "rimPower",
+      "DisplayName": "Rim Power",
+      "Type": "Float",
+      "FloatDefault": 2.5,
+      "ColorDefault": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "Vector2Default": [
+        0,
+        0
+      ],
+      "Vector3Default": [
+        0,
+        0,
+        0
+      ],
+      "TextureDefault": "",
+      "SRGB": true
+    },
+    {
+      "Name": "scanDensity",
+      "DisplayName": "Scan Density",
+      "Type": "Float",
+      "FloatDefault": 40,
+      "ColorDefault": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "Vector2Default": [
+        0,
+        0
+      ],
+      "Vector3Default": [
+        0,
+        0,
+        0
+      ],
+      "TextureDefault": "",
+      "SRGB": true
+    },
+    {
+      "Name": "scanSpeed",
+      "DisplayName": "Scan Speed",
+      "Type": "Float",
+      "FloatDefault": 3,
+      "ColorDefault": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "Vector2Default": [
+        0,
+        0
+      ],
+      "Vector3Default": [
+        0,
+        0,
+        0
+      ],
+      "TextureDefault": "",
+      "SRGB": true
+    },
+    {
+      "Name": "brightness",
+      "DisplayName": "Brightness",
+      "Type": "Float",
+      "FloatDefault": 1.4,
+      "ColorDefault": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "Vector2Default": [
+        0,
+        0
+      ],
+      "Vector3Default": [
+        0,
+        0,
+        0
+      ],
+      "TextureDefault": "",
+      "SRGB": true
+    }
+  ],
+  "Nodes": [
+    {
+      "Id": 1,
+      "Type": "Master.Surface",
+      "X": 1060,
+      "Y": 200,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Transparent",
+      "CullMode": "Off",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Transparent"
+    },
+    {
+      "Id": 2,
+      "Type": "Property.Color",
+      "X": 80,
+      "Y": 80,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "tint",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 3,
+      "Type": "Property.Color",
+      "X": 80,
+      "Y": 220,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "rimColor",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 4,
+      "Type": "Property.Float",
+      "X": 80,
+      "Y": 360,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "rimPower",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 5,
+      "Type": "Math.Fresnel",
+      "X": 320,
+      "Y": 160,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 6,
+      "Type": "Math.Multiply",
+      "X": 540,
+      "Y": 180,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 7,
+      "Type": "Input.UV",
+      "X": 60,
+      "Y": 500,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 8,
+      "Type": "Input.Time",
+      "X": 60,
+      "Y": 620,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 9,
+      "Type": "Property.Float",
+      "X": 60,
+      "Y": 720,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "scanSpeed",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 10,
+      "Type": "Property.Float",
+      "X": 60,
+      "Y": 830,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "scanDensity",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 11,
+      "Type": "Math.Multiply",
+      "X": 260,
+      "Y": 680,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 12,
+      "Type": "Const.Vector2",
+      "X": 260,
+      "Y": 520,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        1
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 13,
+      "Type": "Math.Dot",
+      "X": 460,
+      "Y": 520,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 14,
+      "Type": "Math.Add",
+      "X": 520,
+      "Y": 640,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 15,
+      "Type": "Math.Multiply",
+      "X": 640,
+      "Y": 720,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 16,
+      "Type": "Math.Sin",
+      "X": 740,
+      "Y": 620,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 17,
+      "Type": "Const.Float",
+      "X": 740,
+      "Y": 760,
+      "FloatValue": 0.5,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 18,
+      "Type": "Math.Multiply",
+      "X": 840,
+      "Y": 560,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 19,
+      "Type": "Math.Add",
+      "X": 920,
+      "Y": 470,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 20,
+      "Type": "Math.Lerp",
+      "X": 720,
+      "Y": 320,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 21,
+      "Type": "Const.Float",
+      "X": 600,
+      "Y": 420,
+      "FloatValue": 0.35,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 22,
+      "Type": "Const.Float",
+      "X": 600,
+      "Y": 500,
+      "FloatValue": 1,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 23,
+      "Type": "Math.Multiply",
+      "X": 400,
+      "Y": 80,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 26,
+      "Type": "Math.Multiply",
+      "X": 920,
+      "Y": 160,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 24,
+      "Type": "Math.Add",
+      "X": 820,
+      "Y": 180,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    },
+    {
+      "Id": 25,
+      "Type": "Property.Float",
+      "X": 780,
+      "Y": 60,
+      "FloatValue": 0,
+      "Vector2Value": [
+        0,
+        0
+      ],
+      "Vector3Value": [
+        0,
+        0,
+        0
+      ],
+      "ColorValue": {
+        "RGB": [
+          1,
+          1,
+          1
+        ],
+        "Vector4": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      },
+      "PropertyName": "brightness",
+      "Domain": "Opaque",
+      "CullMode": "Back",
+      "UseAlphaClip": false,
+      "AlphaCutoff": 0.5,
+      "Passes": "Opaque, ShadowCaster, DepthPrepass"
+    }
+  ],
+  "Links": [
+    {
+      "FromNode": 4,
+      "FromPort": "Out",
+      "ToNode": 5,
+      "ToPort": "Power"
+    },
+    {
+      "FromNode": 5,
+      "FromPort": "Out",
+      "ToNode": 6,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 3,
+      "FromPort": "Color",
+      "ToNode": 6,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 8,
+      "FromPort": "Out",
+      "ToNode": 11,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 9,
+      "FromPort": "Out",
+      "ToNode": 11,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 7,
+      "FromPort": "UV",
+      "ToNode": 13,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 12,
+      "FromPort": "Out",
+      "ToNode": 13,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 13,
+      "FromPort": "Out",
+      "ToNode": 14,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 11,
+      "FromPort": "Out",
+      "ToNode": 14,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 14,
+      "FromPort": "Out",
+      "ToNode": 15,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 10,
+      "FromPort": "Out",
+      "ToNode": 15,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 15,
+      "FromPort": "Out",
+      "ToNode": 16,
+      "ToPort": "Value"
+    },
+    {
+      "FromNode": 16,
+      "FromPort": "Out",
+      "ToNode": 18,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 17,
+      "FromPort": "Out",
+      "ToNode": 18,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 18,
+      "FromPort": "Out",
+      "ToNode": 19,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 17,
+      "FromPort": "Out",
+      "ToNode": 19,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 21,
+      "FromPort": "Out",
+      "ToNode": 20,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 22,
+      "FromPort": "Out",
+      "ToNode": 20,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 19,
+      "FromPort": "Out",
+      "ToNode": 20,
+      "ToPort": "T"
+    },
+    {
+      "FromNode": 2,
+      "FromPort": "Color",
+      "ToNode": 23,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 20,
+      "FromPort": "Out",
+      "ToNode": 23,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 23,
+      "FromPort": "Out",
+      "ToNode": 24,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 6,
+      "FromPort": "Out",
+      "ToNode": 24,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 24,
+      "FromPort": "Out",
+      "ToNode": 26,
+      "ToPort": "A"
+    },
+    {
+      "FromNode": 25,
+      "FromPort": "Out",
+      "ToNode": 26,
+      "ToPort": "B"
+    },
+    {
+      "FromNode": 26,
+      "FromPort": "Out",
+      "ToNode": 1,
+      "ToPort": "Albedo"
+    }
+  ],
+  "GraphPanX": 0,
+  "GraphPanY": 0,
+  "GraphZoom": 1,
+  "SurfaceNode": {
+    "Id": 1,
+    "Type": "Master.Surface",
+    "X": 1060,
+    "Y": 200,
+    "FloatValue": 0,
+    "Vector2Value": [
+      0,
+      0
+    ],
+    "Vector3Value": [
+      0,
+      0,
+      0
+    ],
+    "ColorValue": {
+      "RGB": [
+        1,
+        1,
+        1
+      ],
+      "Vector4": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "R": 1,
+      "G": 1,
+      "B": 1,
+      "A": 1
+    },
+    "PropertyName": "",
+    "Domain": "Transparent",
+    "CullMode": "Off",
+    "UseAlphaClip": false,
+    "AlphaCutoff": 0.5,
+    "Passes": "Transparent"
+  }
+}

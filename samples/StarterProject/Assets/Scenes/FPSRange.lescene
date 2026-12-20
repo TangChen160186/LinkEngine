@@ -1,0 +1,6134 @@
+{
+  "Name": "FPSRange",
+  "RootObjects": [
+    {
+      "InstanceId": 2,
+      "Name": "Arena",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 3,
+          "Name": "Ground",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0,
+                2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2,
+                1,
+                2.6
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Plane",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "eee32816bee64304923c6a2fc6fed16d"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                10,
+                0.2,
+                10
+              ],
+              "Center": [
+                0,
+                -0.1,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 4,
+          "Name": "Wall_N",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                2,
+                14.25
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                20.5,
+                4,
+                0.5
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 5,
+          "Name": "Wall_S",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                2,
+                -10.25
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                20.5,
+                4,
+                0.5
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 6,
+          "Name": "Wall_W",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -10.25,
+                2,
+                2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.5,
+                4,
+                26
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 7,
+          "Name": "Wall_E",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                10.25,
+                2,
+                2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.5,
+                4,
+                26
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 8,
+          "Name": "Trim_N",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                3.55,
+                13.96
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                19.4,
+                0.07,
+                0.06
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 9,
+          "Name": "Trim_S",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                3.55,
+                -9.96
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                19.4,
+                0.07,
+                0.06
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 10,
+          "Name": "Trim_W",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -9.96,
+                3.55,
+                2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.06,
+                0.07,
+                24.8
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 11,
+          "Name": "Trim_E",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                9.96,
+                3.55,
+                2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.06,
+                0.07,
+                24.8
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 12,
+          "Name": "Skirt_N",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.28,
+                13.965
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                19.2,
+                0.08,
+                0.05
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 13,
+          "Name": "Skirt_W",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -9.965,
+                0.28,
+                2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.05,
+                0.08,
+                24.4
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 14,
+          "Name": "Skirt_E",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                9.965,
+                0.28,
+                2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.05,
+                0.08,
+                24.4
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 15,
+          "Name": "LaneL_A",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -2.9,
+                0.012,
+                -4.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.075,
+                0.02,
+                6
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 16,
+          "Name": "LaneL_B",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -3.5,
+                0.012,
+                6.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.075,
+                0.02,
+                8.4
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 17,
+          "Name": "LaneL_C",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -4.1000004,
+                0.012,
+                12.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.075,
+                0.02,
+                2.2
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 18,
+          "Name": "LaneR_A",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                2.9,
+                0.012,
+                -4.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.075,
+                0.02,
+                6
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 19,
+          "Name": "LaneR_B",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                3.5,
+                0.012,
+                6.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.075,
+                0.02,
+                8.4
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 20,
+          "Name": "LaneR_C",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                4.1000004,
+                0.012,
+                12.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.075,
+                0.02,
+                2.2
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 21,
+          "Name": "SpawnPad",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                -0.005,
+                -8.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.9,
+                0.03,
+                2.9
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f2cd6387f334f30bae1c620b9417e8f"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 22,
+          "Name": "SpawnRing",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.025,
+                -8.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.75,
+                0.32,
+                2.75
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Torus",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 23,
+          "Name": "SpawnCore",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.004,
+                -8.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.3,
+                0.012,
+                1.3
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "e94e14b890ab4dbeae2965f9eafd30fa"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 24,
+          "Name": "CoreDisc",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                2.25,
+                13.82
+              ],
+              "LocalRotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "LocalScale": [
+                3.5,
+                0.14,
+                3.5
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "e94e14b890ab4dbeae2965f9eafd30fa"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 25,
+          "Name": "CoreRing",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                2.25,
+                13.62
+              ],
+              "LocalRotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "LocalScale": [
+                4.25,
+                4.25,
+                0.9
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Torus",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 26,
+          "Name": "CoreOrb",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                2.25,
+                13.35
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.72,
+                0.72,
+                0.72
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 27,
+          "Name": "CoreBar_L",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -3.2,
+                2.25,
+                13.72
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.1,
+                0.12,
+                0.12
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 28,
+          "Name": "CoreBar_R",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                3.2,
+                2.25,
+                13.72
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.1,
+                0.12,
+                0.12
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 29,
+          "Name": "Pillar_NW",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                1.85,
+                -5.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.95,
+                3.7,
+                0.95
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 30,
+          "Name": "Pillar_NW_Plinth",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                0.2,
+                -5.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.35,
+                0.4,
+                1.35
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "e94e14b890ab4dbeae2965f9eafd30fa"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 31,
+          "Name": "Pillar_NW_Vert",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                1.95,
+                -6.085
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.16,
+                2.7,
+                0.045
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 32,
+          "Name": "Pillar_NW_Cap",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                3.72,
+                -5.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.05,
+                0.08,
+                1.05
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 33,
+          "Name": "Pillar_NE",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                1.85,
+                -5.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.95,
+                3.7,
+                0.95
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 34,
+          "Name": "Pillar_NE_Plinth",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                0.2,
+                -5.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.35,
+                0.4,
+                1.35
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "e94e14b890ab4dbeae2965f9eafd30fa"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 35,
+          "Name": "Pillar_NE_Vert",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                1.95,
+                -6.085
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.16,
+                2.7,
+                0.045
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 36,
+          "Name": "Pillar_NE_Cap",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                3.72,
+                -5.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.05,
+                0.08,
+                1.05
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 37,
+          "Name": "Pillar_MW",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                1.85,
+                2.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.95,
+                3.7,
+                0.95
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 38,
+          "Name": "Pillar_MW_Plinth",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                0.2,
+                2.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.35,
+                0.4,
+                1.35
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "e94e14b890ab4dbeae2965f9eafd30fa"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 39,
+          "Name": "Pillar_MW_Vert",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                1.95,
+                1.9150001
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.16,
+                2.7,
+                0.045
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 40,
+          "Name": "Pillar_MW_Cap",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                3.72,
+                2.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.05,
+                0.08,
+                1.05
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 41,
+          "Name": "Pillar_ME",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                1.85,
+                2.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.95,
+                3.7,
+                0.95
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 42,
+          "Name": "Pillar_ME_Plinth",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                0.2,
+                2.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.35,
+                0.4,
+                1.35
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "e94e14b890ab4dbeae2965f9eafd30fa"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 43,
+          "Name": "Pillar_ME_Vert",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                1.95,
+                1.9150001
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.16,
+                2.7,
+                0.045
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 44,
+          "Name": "Pillar_ME_Cap",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                3.72,
+                2.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.05,
+                0.08,
+                1.05
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 45,
+          "Name": "Pillar_FW",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                1.85,
+                10.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.95,
+                3.7,
+                0.95
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 46,
+          "Name": "Pillar_FW_Plinth",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                0.2,
+                10.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.35,
+                0.4,
+                1.35
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "e94e14b890ab4dbeae2965f9eafd30fa"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 47,
+          "Name": "Pillar_FW_Vert",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                1.95,
+                10.115001
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.16,
+                2.7,
+                0.045
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 48,
+          "Name": "Pillar_FW_Cap",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -8.8,
+                3.72,
+                10.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.05,
+                0.08,
+                1.05
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 49,
+          "Name": "Pillar_FE",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                1.85,
+                10.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.95,
+                3.7,
+                0.95
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 50,
+          "Name": "Pillar_FE_Plinth",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                0.2,
+                10.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.35,
+                0.4,
+                1.35
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "e94e14b890ab4dbeae2965f9eafd30fa"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 51,
+          "Name": "Pillar_FE_Vert",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                1.95,
+                10.115001
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.16,
+                2.7,
+                0.045
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 52,
+          "Name": "Pillar_FE_Cap",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                8.8,
+                3.72,
+                10.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.05,
+                0.08,
+                1.05
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 50,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 53,
+      "Name": "Cover",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 54,
+          "Name": "Cover_Left",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -4.3,
+                0.55,
+                -2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.6,
+                1.1,
+                0.55
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 55,
+          "Name": "Cover_Left_Glow",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -4.3,
+                1.125,
+                -2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.62,
+                0.055,
+                0.57
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 56,
+          "Name": "Cover_Right",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                4.3,
+                0.55,
+                -1.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.4,
+                1.1,
+                0.55
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 57,
+          "Name": "Cover_Right_Glow",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                4.3,
+                1.125,
+                -1.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.42,
+                0.055,
+                0.57
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 58,
+          "Name": "Bunker_L",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -5.4,
+                0.75,
+                4.2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.6,
+                1.5,
+                1.4
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 59,
+          "Name": "Bunker_L_Glow",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -5.4,
+                1.525,
+                4.2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.62,
+                0.055,
+                1.42
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 60,
+          "Name": "Bunker_R",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                5.6,
+                0.75,
+                5.5
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.8,
+                1.5,
+                1.4
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 61,
+          "Name": "Bunker_R_Glow",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                5.6,
+                1.525,
+                5.5
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.8199999,
+                0.055,
+                1.42
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 62,
+          "Name": "Barricade_L",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -1.95,
+                0.45,
+                9.2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.2,
+                0.9,
+                0.5
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 63,
+          "Name": "Barricade_L_Glow",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -1.95,
+                0.92499995,
+                9.2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.22,
+                0.055,
+                0.52
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 64,
+          "Name": "Barricade_R",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                2.4,
+                0.45,
+                10.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.4,
+                0.9,
+                0.5
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 65,
+          "Name": "Barricade_R_Glow",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                2.4,
+                0.92499995,
+                10.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.42,
+                0.055,
+                0.52
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "698cc9ca57e94a9889a88a79c099a424"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 66,
+          "Name": "Bunker_L_Stripe",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -5.4,
+                0.8,
+                3.49
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.22,
+                1.05,
+                0.04
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 67,
+          "Name": "Bunker_R_Stripe",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                5.6,
+                0.8,
+                4.79
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.22,
+                1.05,
+                0.04
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": false,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 68,
+          "Name": "Crate_A",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -2.1,
+                0.46,
+                -4.4
+              ],
+              "LocalRotation": [
+                0,
+                0.12186935,
+                0,
+                0.99254614
+              ],
+              "LocalScale": [
+                0.92,
+                0.92,
+                0.92
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 3,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.05,
+              "AngularDamping": 0.08,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 69,
+          "Name": "Crate_B",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                1.8,
+                0.42,
+                -5.2
+              ],
+              "LocalRotation": [
+                0,
+                -0.19080901,
+                0,
+                0.9816272
+              ],
+              "LocalScale": [
+                0.84,
+                0.84,
+                0.84
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 2.4,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.05,
+              "AngularDamping": 0.08,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 70,
+          "Name": "Crate_C",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                7.4,
+                0.46,
+                0.3
+              ],
+              "LocalRotation": [
+                0,
+                0.06975647,
+                0,
+                0.9975641
+              ],
+              "LocalScale": [
+                0.92,
+                0.92,
+                0.92
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 3,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.05,
+              "AngularDamping": 0.08,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 71,
+          "Name": "Crate_D",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -7.3,
+                0.44,
+                1.1
+              ],
+              "LocalRotation": [
+                0,
+                0.28401536,
+                0,
+                0.95881975
+              ],
+              "LocalScale": [
+                0.88,
+                0.88,
+                0.88
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "501cf444e6e44784ae9440a71dc52555"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 2.8,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.05,
+              "AngularDamping": 0.08,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 72,
+          "Name": "EnergyCell_A",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -2.6,
+                0.31,
+                2.4
+              ],
+              "LocalRotation": [
+                0,
+                0.15643448,
+                0,
+                0.98768836
+              ],
+              "LocalScale": [
+                0.58,
+                0.58,
+                0.58
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 1.2,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.03,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 73,
+          "Name": "EnergyCell_B",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                2.8,
+                0.31,
+                3.2
+              ],
+              "LocalRotation": [
+                0,
+                -0.104528464,
+                0,
+                0.9945219
+              ],
+              "LocalScale": [
+                0.58,
+                0.58,
+                0.58
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "BoxCollider",
+              "Size": [
+                1,
+                1,
+                1
+              ],
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "Rigidbody",
+              "Mass": 1.2,
+              "UseGravity": true,
+              "IsKinematic": false,
+              "FreezeRotation": false,
+              "LinearDamping": 0.03,
+              "AngularDamping": 0.05,
+              "InitialVelocity": [
+                0,
+                0,
+                0
+              ],
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 20,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 74,
+      "Name": "Targets",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 75,
+          "Name": "Target_01",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 76,
+              "Name": "RingA",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.7071068,
+                    0,
+                    0,
+                    0.7071068
+                  ],
+                  "LocalScale": [
+                    1.35,
+                    1.35,
+                    1.35
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "ee3d4c748cc44cd79a50356048fb3922"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "DegreesPerSecond": 62,
+                  "Enabled": true
+                }
+              ]
+            },
+            {
+              "InstanceId": 77,
+              "Name": "RingB",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.44601488,
+                    -0.11950933,
+                    0.22957529,
+                    0.85678667
+                  ],
+                  "LocalScale": [
+                    1.08,
+                    1.08,
+                    1.08
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "8f3d9395cd114fceac322dee0f6ac712"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "DegreesPerSecond": 84,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -3.7,
+                1.75,
+                1.6
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.9,
+                0.9,
+                0.9
+              ],
+              "ChildCount": 2,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.62,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "TargetDummy",
+              "Health": 100,
+              "ScoreValue": 100,
+              "RespawnSeconds": 4,
+              "HitPulse": 0.16,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 78,
+          "Name": "Target_02",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 79,
+              "Name": "RingA",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.7071068,
+                    0,
+                    0,
+                    0.7071068
+                  ],
+                  "LocalScale": [
+                    1.35,
+                    1.35,
+                    1.35
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "ee3d4c748cc44cd79a50356048fb3922"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "DegreesPerSecond": 62,
+                  "Enabled": true
+                }
+              ]
+            },
+            {
+              "InstanceId": 80,
+              "Name": "RingB",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.44601488,
+                    -0.11950933,
+                    0.22957529,
+                    0.85678667
+                  ],
+                  "LocalScale": [
+                    1.08,
+                    1.08,
+                    1.08
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "8f3d9395cd114fceac322dee0f6ac712"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "DegreesPerSecond": 84,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                3.2,
+                1.72,
+                2.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.9,
+                0.9,
+                0.9
+              ],
+              "ChildCount": 2,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.62,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "TargetDummy",
+              "Health": 100,
+              "ScoreValue": 100,
+              "RespawnSeconds": 4,
+              "HitPulse": 0.16,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 81,
+          "Name": "Target_03",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 82,
+              "Name": "RingA",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.7071068,
+                    0,
+                    0,
+                    0.7071068
+                  ],
+                  "LocalScale": [
+                    1.35,
+                    1.35,
+                    1.35
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "ee3d4c748cc44cd79a50356048fb3922"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "DegreesPerSecond": 62,
+                  "Enabled": true
+                }
+              ]
+            },
+            {
+              "InstanceId": 83,
+              "Name": "RingB",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.44601488,
+                    -0.11950933,
+                    0.22957529,
+                    0.85678667
+                  ],
+                  "LocalScale": [
+                    1.08,
+                    1.08,
+                    1.08
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "8f3d9395cd114fceac322dee0f6ac712"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "DegreesPerSecond": 84,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                1.65,
+                5
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.9,
+                0.9,
+                0.9
+              ],
+              "ChildCount": 2,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.62,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "TargetDummy",
+              "Health": 100,
+              "ScoreValue": 100,
+              "RespawnSeconds": 4,
+              "HitPulse": 0.16,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 84,
+          "Name": "Target_04",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 85,
+              "Name": "RingA",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.7071068,
+                    0,
+                    0,
+                    0.7071068
+                  ],
+                  "LocalScale": [
+                    1.35,
+                    1.35,
+                    1.35
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "ee3d4c748cc44cd79a50356048fb3922"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "DegreesPerSecond": 62,
+                  "Enabled": true
+                }
+              ]
+            },
+            {
+              "InstanceId": 86,
+              "Name": "RingB",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.44601488,
+                    -0.11950933,
+                    0.22957529,
+                    0.85678667
+                  ],
+                  "LocalScale": [
+                    1.08,
+                    1.08,
+                    1.08
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "8f3d9395cd114fceac322dee0f6ac712"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "DegreesPerSecond": 84,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -7.6,
+                2.25,
+                8.8
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.95,
+                0.95,
+                0.95
+              ],
+              "ChildCount": 2,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.62,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "TargetDummy",
+              "Health": 150,
+              "ScoreValue": 150,
+              "RespawnSeconds": 5,
+              "HitPulse": 0.16,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 87,
+          "Name": "Target_05",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 88,
+              "Name": "RingA",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.7071068,
+                    0,
+                    0,
+                    0.7071068
+                  ],
+                  "LocalScale": [
+                    1.35,
+                    1.35,
+                    1.35
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "ee3d4c748cc44cd79a50356048fb3922"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "DegreesPerSecond": 62,
+                  "Enabled": true
+                }
+              ]
+            },
+            {
+              "InstanceId": 89,
+              "Name": "RingB",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.44601488,
+                    -0.11950933,
+                    0.22957529,
+                    0.85678667
+                  ],
+                  "LocalScale": [
+                    1.08,
+                    1.08,
+                    1.08
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "8f3d9395cd114fceac322dee0f6ac712"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "DegreesPerSecond": 84,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                7.6,
+                1.95,
+                9.8
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.95,
+                0.95,
+                0.95
+              ],
+              "ChildCount": 2,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.62,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "TargetDummy",
+              "Health": 150,
+              "ScoreValue": 150,
+              "RespawnSeconds": 5,
+              "HitPulse": 0.16,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 90,
+          "Name": "Target_06",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 91,
+              "Name": "RingA",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.7071068,
+                    0,
+                    0,
+                    0.7071068
+                  ],
+                  "LocalScale": [
+                    1.35,
+                    1.35,
+                    1.35
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "ee3d4c748cc44cd79a50356048fb3922"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "DegreesPerSecond": 62,
+                  "Enabled": true
+                }
+              ]
+            },
+            {
+              "InstanceId": 92,
+              "Name": "RingB",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0.44601488,
+                    -0.11950933,
+                    0.22957529,
+                    0.85678667
+                  ],
+                  "LocalScale": [
+                    1.08,
+                    1.08,
+                    1.08
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Torus",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "8f3d9395cd114fceac322dee0f6ac712"
+                  ],
+                  "CastShadows": false,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "Rotator",
+                  "Axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "DegreesPerSecond": 84,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -2.8,
+                3.05,
+                12
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.08,
+                1.08,
+                1.08
+              ],
+              "ChildCount": 2,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Sphere",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "f39cff4001154c37850d2e4306a8b198"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "SphereCollider",
+              "Radius": 0.62,
+              "Center": [
+                0,
+                0,
+                0
+              ],
+              "IsTrigger": false,
+              "Enabled": true
+            },
+            {
+              "$type": "TargetDummy",
+              "Health": 200,
+              "ScoreValue": 200,
+              "RespawnSeconds": 6,
+              "HitPulse": 0.16,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 6,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 93,
+      "Name": "Lighting",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 94,
+          "Name": "Sun",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                7,
+                0
+              ],
+              "LocalRotation": [
+                0.42583975,
+                0.2633583,
+                -0.1310693,
+                0.8556423
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Directional",
+              "Color": {
+                "RGB": [
+                  0.8,
+                  0.89,
+                  1
+                ],
+                "Vector4": [
+                  0.8,
+                  0.89,
+                  1,
+                  1
+                ],
+                "R": 0.8,
+                "G": 0.89,
+                "B": 1,
+                "A": 1
+              },
+              "Intensity": 1.72,
+              "Range": 8,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": true,
+              "ShadowStrength": 0.9,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 95,
+          "Name": "Warm_Spawn",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6.4,
+                3.1,
+                -5.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  1,
+                  0.55,
+                  0.25
+                ],
+                "Vector4": [
+                  1,
+                  0.55,
+                  0.25,
+                  1
+                ],
+                "R": 1,
+                "G": 0.55,
+                "B": 0.25,
+                "A": 1
+              },
+              "Intensity": 2.2,
+              "Range": 12,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 96,
+          "Name": "Cyan_Mid",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                6,
+                3.2,
+                3
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  0.24,
+                  0.72,
+                  1
+                ],
+                "Vector4": [
+                  0.24,
+                  0.72,
+                  1,
+                  1
+                ],
+                "R": 0.24,
+                "G": 0.72,
+                "B": 1,
+                "A": 1
+              },
+              "Intensity": 2,
+              "Range": 14,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 97,
+          "Name": "Amber_Back",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -6,
+                3.2,
+                10.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  1,
+                  0.5,
+                  0.22
+                ],
+                "Vector4": [
+                  1,
+                  0.5,
+                  0.22,
+                  1
+                ],
+                "R": 1,
+                "G": 0.5,
+                "B": 0.22,
+                "A": 1
+              },
+              "Intensity": 2.5,
+              "Range": 12,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 98,
+          "Name": "Lane_Spot",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                4.7,
+                -1.2
+              ],
+              "LocalRotation": [
+                0.24832742,
+                0,
+                0,
+                0.96867615
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Spot",
+              "Color": {
+                "RGB": [
+                  0.35,
+                  0.76,
+                  1
+                ],
+                "Vector4": [
+                  0.35,
+                  0.76,
+                  1,
+                  1
+                ],
+                "R": 0.35,
+                "G": 0.76,
+                "B": 1,
+                "A": 1
+              },
+              "Intensity": 5,
+              "Range": 19,
+              "SpotAngle": 48,
+              "InnerSpotAngle": 22,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 5,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 99,
+      "Name": "FPS_Player",
+      "ActiveSelf": true,
+      "Tag": "Player",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 100,
+          "Name": "Main Camera",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 101,
+              "Name": "WeaponRig",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [
+                {
+                  "InstanceId": 102,
+                  "Name": "GunBody",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0,
+                        -0.02
+                      ],
+                      "LocalRotation": [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      "LocalScale": [
+                        0.105,
+                        0.13,
+                        0.5
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "16f579cdefa54d579400359917738c33"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 103,
+                  "Name": "GunTop",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0.082,
+                        -0.05
+                      ],
+                      "LocalRotation": [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      "LocalScale": [
+                        0.074,
+                        0.036,
+                        0.46
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "8f3d9395cd114fceac322dee0f6ac712"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 104,
+                  "Name": "GunBarrel",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0.01,
+                        -0.44
+                      ],
+                      "LocalRotation": [
+                        0.7071068,
+                        0,
+                        0,
+                        0.7071068
+                      ],
+                      "LocalScale": [
+                        0.062,
+                        0.42,
+                        0.062
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cylinder",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "8f3d9395cd114fceac322dee0f6ac712"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 105,
+                  "Name": "GunGlow",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0.107,
+                        -0.06
+                      ],
+                      "LocalRotation": [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      "LocalScale": [
+                        0.022,
+                        0.01,
+                        0.34
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "5158ee73370a4666a1314587c8a1f55c"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 106,
+                  "Name": "GunGrip",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        -0.155,
+                        0.15
+                      ],
+                      "LocalRotation": [
+                        -0.15643448,
+                        0,
+                        0,
+                        0.98768836
+                      ],
+                      "LocalScale": [
+                        0.078,
+                        0.19,
+                        0.1
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "16f579cdefa54d579400359917738c33"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 107,
+                  "Name": "GunMag",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        -0.122,
+                        -0.045
+                      ],
+                      "LocalRotation": [
+                        0.06975647,
+                        0,
+                        0,
+                        0.9975641
+                      ],
+                      "LocalScale": [
+                        0.064,
+                        0.15,
+                        0.095
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "8f2cd6387f334f30bae1c620b9417e8f"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 108,
+                  "Name": "GunSightRear",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0.132,
+                        0.095
+                      ],
+                      "LocalRotation": [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      "LocalScale": [
+                        0.03,
+                        0.052,
+                        0.055
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "16f579cdefa54d579400359917738c33"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 109,
+                  "Name": "GunSightFront",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0.123,
+                        -0.36
+                      ],
+                      "LocalRotation": [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      "LocalScale": [
+                        0.02,
+                        0.038,
+                        0.04
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "16f579cdefa54d579400359917738c33"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 110,
+                  "Name": "GunSideGlowL",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        -0.054,
+                        0.012,
+                        -0.11
+                      ],
+                      "LocalRotation": [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      "LocalScale": [
+                        0.008,
+                        0.03,
+                        0.26
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "5158ee73370a4666a1314587c8a1f55c"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 111,
+                  "Name": "GunSideGlowR",
+                  "ActiveSelf": true,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0.054,
+                        0.012,
+                        -0.11
+                      ],
+                      "LocalRotation": [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      "LocalScale": [
+                        0.008,
+                        0.03,
+                        0.26
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Cube",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "5158ee73370a4666a1314587c8a1f55c"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    }
+                  ]
+                },
+                {
+                  "InstanceId": 112,
+                  "Name": "MuzzleFlash",
+                  "ActiveSelf": false,
+                  "Tag": "Untagged",
+                  "Layer": 0,
+                  "Children": [],
+                  "Components": [
+                    {
+                      "$type": "Transform",
+                      "LocalPosition": [
+                        0,
+                        0.012,
+                        -0.685
+                      ],
+                      "LocalRotation": [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      "LocalScale": [
+                        0.17,
+                        0.17,
+                        0.3
+                      ],
+                      "ChildCount": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshFilter",
+                      "BuiltinMesh": "Sphere",
+                      "ModelGuid": "",
+                      "MeshSubKey": "",
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "MeshRenderer",
+                      "Materials": [
+                        "e796c6e68e3a4ab0bb690194cf9b4a91"
+                      ],
+                      "CastShadows": false,
+                      "ReceiveShadows": false,
+                      "SortingOrder": 0,
+                      "Enabled": true
+                    },
+                    {
+                      "$type": "Light",
+                      "Type": "Point",
+                      "Color": {
+                        "RGB": [
+                          1,
+                          0.7,
+                          0.32
+                        ],
+                        "Vector4": [
+                          1,
+                          0.7,
+                          0.32,
+                          1
+                        ],
+                        "R": 1,
+                        "G": 0.7,
+                        "B": 0.32,
+                        "A": 1
+                      },
+                      "Intensity": 6.5,
+                      "Range": 7,
+                      "SpotAngle": 45,
+                      "InnerSpotAngle": 25,
+                      "CastShadows": false,
+                      "ShadowStrength": 1,
+                      "Enabled": true
+                    }
+                  ]
+                }
+              ],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0.315,
+                    -0.265,
+                    -0.54
+                  ],
+                  "LocalRotation": [
+                    0.0007612633,
+                    -0.04361275,
+                    -0.017435797,
+                    0.9988961
+                  ],
+                  "LocalScale": [
+                    0.68,
+                    0.68,
+                    0.68
+                  ],
+                  "ChildCount": 11,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                1.62,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 1,
+              "Enabled": true
+            },
+            {
+              "$type": "Camera",
+              "FieldOfView": 80,
+              "NearClip": 0.03,
+              "FarClip": 300,
+              "IsMainCamera": true,
+              "Depth": 0,
+              "HDR": true,
+              "BackgroundColor": {
+                "RGB": [
+                  0.05,
+                  0.07,
+                  0.1
+                ],
+                "Vector4": [
+                  0.05,
+                  0.07,
+                  0.1,
+                  1
+                ],
+                "R": 0.05,
+                "G": 0.07,
+                "B": 0.1,
+                "A": 1
+              },
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0.02,
+            -8.6
+          ],
+          "LocalRotation": [
+            0,
+            1,
+            -0,
+            -4.371139E-08
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 1,
+          "Enabled": true
+        },
+        {
+          "$type": "FirstPersonController",
+          "MoveSpeed": 5.2,
+          "SprintSpeed": 7.4,
+          "Acceleration": 22,
+          "AirControl": 0.35,
+          "Gravity": 20,
+          "JumpSpeed": 6.2,
+          "EyeHeight": 1.62,
+          "ColliderCenter": [
+            0,
+            0.9,
+            0
+          ],
+          "ColliderSize": [
+            0.6,
+            1.8,
+            0.6
+          ],
+          "CameraName": "Main Camera",
+          "StartPitch": 0,
+          "MouseSensitivity": 0.12,
+          "MinPitch": -85,
+          "MaxPitch": 85,
+          "BaseFov": 80,
+          "SprintFovBoost": 5,
+          "MagazineSize": 12,
+          "FireRate": 7.5,
+          "ReloadTime": 0.85,
+          "Damage": 50,
+          "Range": 80,
+          "RecoilPitch": 0.85,
+          "RecoilYaw": 0.22,
+          "HitImpulse": 5.5,
+          "WeaponRigName": "WeaponRig",
+          "MuzzleFlashName": "MuzzleFlash",
+          "Enabled": true
+        }
+      ]
+    }
+  ]
+}

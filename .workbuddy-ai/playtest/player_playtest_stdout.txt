@@ -1,0 +1,9 @@
+LinkEngine Player — project 'E:\LinkEngine\samples\StarterProject', scene 'FPSRange' (111 objects)
+[Player] 200.5 FPS | 126 calls | 24,872 tris | 4 local lights | GPU 1.50 ms | CPU 2.05 ms | passes 7 | 1280x720
+[Player] 214.3 FPS | 126 calls | 24,872 tris | 4 local lights | GPU 1.54 ms | CPU 2.32 ms | passes 7 | 1280x720
+[Player] 292.5 FPS | 123 calls | 21,544 tris | 4 local lights | GPU 1.46 ms | CPU 2.17 ms | passes 7 | 1280x720
+[Player] 287.2 FPS | 123 calls | 21,544 tris | 4 local lights | GPU 1.41 ms | CPU 1.90 ms | passes 7 | 1280x720
+[Player] 357.4 FPS | 123 calls | 21,544 tris | 4 local lights | GPU 0.89 ms | CPU 1.20 ms | passes 7 | 1280x720
+[Player] 550.5 FPS | 123 calls | 21,544 tris | 4 local lights | GPU 0.86 ms | CPU 1.12 ms | passes 7 | 1280x720
+[Player] 581.0 FPS | 126 calls | 24,872 tris | 4 local lights | GPU 0.79 ms | CPU 1.26 ms | passes 7 | 1280x720
+[Player] 581.3 FPS | 126 calls | 24,872 tris | 4 local lights | GPU 0.72 ms | CPU 1.24 ms | passes 7 | 1280x720

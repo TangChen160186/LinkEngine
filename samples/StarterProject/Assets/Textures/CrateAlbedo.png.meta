@@ -1,0 +1,20 @@
+{
+  "Guid": "fc2c46edf72940ba8820290703c6bb2a",
+  "Importer": "TextureImporter",
+  "ImporterVersion": 2,
+  "Settings": {
+    "$type": "texture",
+    "MaxSize": 1024,
+    "Compression": "BC1",
+    "Wrap": "Repeat",
+    "Filter": "Trilinear",
+    "GenerateMipmaps": true,
+    "SRGB": true,
+    "AnisoLevel": 4,
+    "FlipY": false
+  },
+  "Dependencies": [],
+  "SourceHash": "17367c0b2ede2da562fc1a9e425054d5415aa4629a350f2c54d001192d783668",
+  "ImportedAtUtc": "2026-12-19T15:19:24.9447764Z",
+  "CustomThumbnail": false
+}

@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "Name": "CrateRed",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        1,
+        1,
+        1
+      ],
+      "Vector4": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "R": 1,
+      "G": 1,
+      "B": 1,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        0.18253218,
+        0,
+        0
+      ],
+      "Vector4": [
+        0.18253218,
+        0,
+        0,
+        1
+      ],
+      "R": 0.18253218,
+      "G": 0,
+      "B": 0,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0.373,
+    "roughness": 0.844,
+    "normalStrength": 0.504,
+    "occlusionStrength": 1,
+    "emissionStrength": 0.83,
+    "uvTiling": 1
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {
+    "albedoTex": "fc2c46edf72940ba8820290703c6bb2a"
+  }
+}

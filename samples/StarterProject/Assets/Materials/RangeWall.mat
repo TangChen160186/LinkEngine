@@ -1,0 +1,55 @@
+{
+  "Version": 1,
+  "Name": "RangeWall",
+  "ShaderGuid": "b2f9792558754d578a71d7d8f53bad7e",
+  "Colors": {
+    "baseColor": {
+      "RGB": [
+        0.44,
+        0.52,
+        0.64
+      ],
+      "Vector4": [
+        0.44,
+        0.52,
+        0.64,
+        1
+      ],
+      "R": 0.44,
+      "G": 0.52,
+      "B": 0.64,
+      "A": 1
+    },
+    "emissionColor": {
+      "RGB": [
+        0,
+        0,
+        0
+      ],
+      "Vector4": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 1
+    }
+  },
+  "Floats": {
+    "metallic": 0.12,
+    "roughness": 0.258,
+    "normalStrength": 1.178,
+    "occlusionStrength": 1,
+    "emissionStrength": 0,
+    "uvTiling": 3
+  },
+  "Vector2s": {},
+  "Vector3s": {},
+  "Textures": {
+    "albedoTex": "941f23b011b64f69a1e669fefa1da66d",
+    "normalTex": "2915a6e1006c44a69fe1cb6d186288f6"
+  }
+}

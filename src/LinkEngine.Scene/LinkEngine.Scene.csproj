@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LinkEngine.Scene</RootNamespace>
+    <AssemblyName>LinkEngine.Scene</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.Core\LinkEngine.Core.csproj" />
+    <ProjectReference Include="..\LinkEngine.Assets\LinkEngine.Assets.csproj" />
+    <ProjectReference Include="..\LinkEngine.Animation\LinkEngine.Animation.csproj" />
+    <ProjectReference Include="..\LinkEngine.Physics\LinkEngine.Physics.csproj" />
+  </ItemGroup>
+</Project>
