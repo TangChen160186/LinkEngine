@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LinkEngine.UI.Text</RootNamespace>
+    <AssemblyName>LinkEngine.UI.Text</AssemblyName>
+    <Description>TrueType font rasterization and glyph-atlas text provider (StbTrueTypeSharp), uploads atlases through IUiTextureService.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.UI.Core\LinkEngine.UI.Core.csproj" />
+    <PackageReference Include="StbTrueTypeSharp" Version="1.26.13" />
+  </ItemGroup>
+</Project>

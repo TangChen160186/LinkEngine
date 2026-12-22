@@ -951,11 +951,12 @@ public sealed class RuntimeWorld : IDisposable
         }
     }
 
-    public static void UpdatePreviewAnimators(LScene scene, float dt)
+    public static void UpdatePreviewAnimators(LScene scene, float dt, Func<GameObject, bool> skip = null)
     {
         if (scene == null) return;
         foreach (var go in scene.AllObjects())
         {
+            if (skip != null && skip(go)) continue; // e.g. the Animation panel is driving this hierarchy itself
             var ac = go.GetComponent<AnimatorComponent>(); if (ac == null || !go.ActiveInHierarchy) continue;
             var rt = ac.ActiveRuntime; if (rt == null) continue;
             rt.Speed = ac.Speed; rt.Update(dt);

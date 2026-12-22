@@ -6,7 +6,7 @@
 
 - **骨骼是场景对象**：模型的节点层级（`ModelArtifact.Nodes`，含骨骼、网格节点与辅助节点）实例化后是普通 GameObject/Transform（`ModelInstantiator`），由 `Animator` 驱动它们的 `localPosition / localRotation / localScale`。
 - **Clip 是独立资产**：导入模型时，其动画会被提取为模型旁边的独立 `.anim` 资产（`Assets/Models/Fox.glb` → `Assets/Models/Fox/Walk.anim`，各自拥有独立 GUID、`.meta` 与曲线缩略图，`AnimationClipAsset { SourceGuid, SourceClip, Clip }`）；控制器状态直接引用 `.anim` 资产（`Clip = <clip guid>`），不再指向模型文件。开发阶段不做旧数据运行时兼容：旧的 `guid:anim:Name` 引用已由迁移改写为 `.anim` GUID，`AssetDatabase.LoadClip` 不再解析子资产键。
-- **Clip 是属性轨道**：`AnimPropertyTrackData { Path, Property }`，`Path` 是相对 Animator 所在对象的对象路径（如 `root/_rootJoint/b_Root_00/b_Hip_01`），`Property` 为 `localPosition | localRotation | localScale`。glTF 中所有节点的 TRS 通道都会导入（不再只限关节），没有骨骼的模型也能导入节点动画。
+- **Clip 是属性轨道**：`AnimPropertyTrackData { Path, Property }`，`Path` 是相对 Animator 所在对象的对象路径（如 `root/_rootJoint/b_Root_00/b_Hip_01`），`Property` 为 `localPosition | localRotation | localScale`。`Path` 为空字符串时指向 Animator 所在对象自身（Unity 语义，常用于旋转门/转台等自转物件）；glTF 中所有节点的 TRS 通道都会导入（不再只限关节），没有骨骼的模型也能导入节点动画。
 - **Animator 不依赖渲染器**：`AnimatorComponent` 只按路径把曲线绑定到自身层级下的 Transform 并写回数值。
 - **只有 `SkinnedMeshRenderer` 做蒙皮**：它不引用 Animator，而是引用场景里的骨骼 Transform（`Bones` / `RootBone`，序列化为相对自身或祖先的对象路径）；`MeshFilter + MeshRenderer` 永不蒙皮（带蒙皮的网格资产按其静态顶点/绑定姿势绘制，与 Unity 一致）。
 
@@ -110,10 +110,30 @@ Entry 通过 `DefaultStateId` 表达（没有专门的 Entry 转换条件）。
 - **自动保存**：修改后短暂防抖写入 `.controller`；保存时重建场景中该控制器对象的 `PreviewRuntime` 以立即反映变更。
 - **编辑模式预览**：`RuntimeWorld.EnsurePreviewAnimators(scene, db)` 为场景内所有 `AnimatorComponent` 创建 `PreviewRuntime`（按当前场景路径绑定目标）；编辑器 `OnUpdateFrame` 每帧调用 `UpdatePreviewAnimators(scene, dt)` 推进状态机并写回骨骼/子对象 Transform，Scene 视图与 Game 视图渲染更新后的蒙皮。`PlayerController` 在编辑模式下不会驱动它（`Speed` 保持默认），播放模式下由 `RuntimeWorld` 按实际速度写入 `Speed` 参数。
 
-## 6. 在场景中使用
+## 6. Animation 面板（Unity 对齐的片段编辑器）
+
+`src/LinkEngine.Editor/Panels/AnimationPanel.cs`（UI）与 `AnimationClipEditOps.cs`（纯数据操作，带无窗口自测）。面板布局对齐 Unity Animation 窗口：顶部工具条（Preview/Record/播放控制/当前帧），第二行片段下拉 + 时间码标尺，左侧扁平属性列表（带启用勾选、移除按钮和宽版 Add Property），右侧时间线（关键帧/曲线），底部 `Dopesheet / Curves` 标签。
+
+- **打开**：Project 双击 `.anim`、Inspector 片段页 `Open Animation` 按钮、菜单 `Animation → Animation Panel`、`--open-animation <name>` 或 `--open animation`；Project `+` / `Assets` 菜单 / `Animation` 菜单的 `Animation Clip` 创建新片段（`AssetDatabase.CreateAnimationClip`）。面板停靠中央标签组。
+- **编辑模型**：一条轨道 = `(Path, Property, Enabled)`，关键帧按时间排序；`Enabled` 为属性行复选框（禁用轨道在 `PoseSampler`、`AnimPropertyTarget` 采样、编辑器预览与 Curves 视图中都会被跳过，回到目标默认值）。插值为线性（平移/缩放）与四元数 Slerp（旋转），无切线手柄。`AnimationClipEditOps` 提供 `EnsureTrack / AddOrReplaceKey / MoveKey / SetKeyValue / DeleteKey / DeleteTrack / ClampKeys / Sample / TotalKeyCount`，帧工具 `Fps / SnapToFrame / FrameOf / FrameTime / TotalFrames / FindKeyNear`，以及稳定键引用 `KeyRef / KeyRefTime / SetKeyRefTime / IndexOfKeyRef / SortKeys`。
+- **顶部工具条**：`Preview` 开关按钮、红色 Record 圆点（`anim_record`）、五个播放控制（首帧 / 上一帧 / 播放暂停 / 下一帧 / 末帧，`anim_first_frame`、`anim_prev_frame`、`anim_play`、`anim_next_frame`、`anim_last_frame`）以及当前帧输入框 `anim_frame`（可拖动或点击输入帧号，跳转播放线）；未保存时显示琥珀色小点（0.4s 防抖自动保存，无独立 Save 按钮）。
+- **第二行**：左侧片段下拉 `anim_clip_dropdown`（列表所有 `.anim` 片段，底部 `Clip Settings…` 打开片段设置弹窗：`anim_name`、`anim_duration`、`anim_loop`、`anim_fps`、预览目标下拉 `anim_target` 与统计信息）；右侧十字准星按钮 `anim_target_pick`（把当前 Scene/Hierarchy 选中对象设为预览目标，贴合 Unity “对选中对象打关键帧”的用法）与菱形加号按钮 `anim_add_key`（在播放头给选中属性/首条轨道加键）；右侧为时间码标尺 `anim_ruler`（`0:00` 格式主标签 + 细刻度，点击/拖动按帧对齐 scrub 播放线）。
+- **左侧属性列表**（与时间线共享垂直滚动）：扁平属性行 `trk_row.<i>`，显示属性色 cube 图标 + `对象名 : Transform.Position/Rotation/Scale`（悬停 tooltip 给出完整路径与字段名）+ 启用复选框 `trk_enabled.<i>` + 移除按钮 `trk_remove.<i>`；行下方是宽版 `Add Property` 按钮 `anim_add_track`。
+  - **Add Property 浏览器**：可搜索弹窗（`at_search` 过滤属性名/字段名/对象路径，`at_list` 列表），列出预览目标及后代（缩进层级）的 Position/Rotation/Scale；已有轨道的属性标 `animated`（点击只选中该轨道）；根对象条目 `at_pos / at_rot / at_scale`，后代 `at_pos.<i> / at_rot.<i> / at_scale.<i>`。
+- **Dope Sheet 时间线**：时间码标尺下的网格（主/次时间竖线、行分隔线、白色播放线，Record 时播放线为红色）；关键帧菱形 `key.<track>.<key>`（未选中灰色、选中高亮加粗）。交互：单击选中、Ctrl 单击切换、空白拖拽框选（Ctrl 追加）、拖动任意选中键按整帧增量成组重定时（保持间隔、自动排序）、双击属性行在帧对齐位置加键（取当前采样）、双击关键帧打开 **Keyframe 弹窗**（`key_time` 量化到帧并显示 `frame N`、Vector `key_vx/vy/vz` 或 Rotation 欧拉 `key_rx/ry/rz`、`anim_del_key2` 删除）、`Delete` 删除选中的键；点击时间线空白会选中所在属性行。
+- **Curves 标签**：左侧仍是属性列表，右侧绘制当前片段各轨道分量曲线（X 红 / Y 绿 / Z 蓝，选中轨道加粗、其余淡化；旋转轨道按欧拉角展开并对多圈旋转做 ±360° 连续化处理避免回绕跳线）；关键点可单击选中、拖拽同时修改时间（帧对齐）与该分量数值，双击打开 Keyframe 弹窗；背景显示时间竖网格与数值横网格/刻度，播放线与标尺共享同一时间映射。
+- **Record 模式**：点击 `anim_record` 开启后每帧比较预览目标子树 Transform 与上次快照；有改动则在播放头帧（帧对齐）打键——已有轨道直接 `AddOrReplaceKey`，新属性自动建轨并在帧 0 写入旧值、在播放头写入新值。播放边录时同样在推进的当前帧打键。
+- **停靠与浮动**：面板在停靠标签或浮动窗口中行为一致（自绘时间线/曲线命中判定使用 `ui.CurrentLayer`，浮窗位于 layer 1 也能正常选中/框选/拖动/标尺定位）；窄宽度下属性列收窄、工具栏自适应，时间轴保持可用宽度。
+- **预览**：`EditorApplication` 每帧（编辑模式）先 `RuntimeWorld.UpdatePreviewAnimators(State.Scene, FrameDelta, skip)` 再 `AnimationPanel.TickPreview(scene, dt)`：推进播放时钟、处理录制，并把当前时间的姿态通过 `Transform.SetLocal*Animated` 写入场景（不标脏；即使切到 Scene 标签、面板仍打开也继续生效）。`SuppressesAnimatorPreview(animatorGo)` 在面板预览启用且 Animator 与预览目标存在祖先/后代关系时跳过该 Animator 的编辑模式预览，避免两套驱动互相覆盖。
+- **保存**：编辑后 0.4s 防抖调用 `AssetDatabase.SaveAnimationClip(guid, clip)`（保留 `AnimationClipAsset.SourceGuid/SourceClip`、重导缩略图、刷新依赖），并重建引用该片段的 Animator 编辑预览（`RebuildDependentPreviews`）。
+
+## 7. 在场景中使用
 
 1. 导入带骨骼动画的模型（如 `Fox.glb`），资产库生成 `model.json`（`Nodes`/`Skeleton`），并把每个动画提取为 `Assets/Models/Fox/*.anim` 独立资产（各自 `.meta`、缩略图；glTF 节点动画即使没有骨骼也会导入）。模型本身只保留 Mesh 子资产；`.anim` 资产检查器显示时长/循环/属性轨道及来源模型（`Locate Model`）。
 2. 在 Project 中右键模型选择 `Instantiate in Scene`（或 Hierarchy `+` → `Model: Fox`）：模型根对象创建 `SkinnedMeshRenderer`（带 24 个骨骼路径与 `RootBone`）和 `Animator`，骨骼节点（`root/_rootJoint/b_Root_00/...`）成为真实子对象；也可在对象 Inspector 中添加 `Animator` / `SkinnedMeshRenderer`。
 3. 在 Project 中创建 Animator Controller，打开 Animator 面板，添加状态并选择 Clip（从 `.anim` 资产中挑选），设置默认状态与过渡/条件。
 4. 在 Inspector 为 `Animator` 指定 Controller。同一模型可实例化多次，各自拥有独立运行时并共享控制器。
 5. 进入 Play Mode：`RuntimeWorld` 为每个 Animator 创建独立运行时；带 `PlayerController` 的对象每帧把实际水平速度写入 `SpeedParameter`（默认 `"Speed"`），驱动 Survey → Walk → Run 状态机。
+6. 示例场景 `samples/StarterProject/Assets/Scenes/AnimatorDemo.lescene` 演示静态物件（`MeshFilter + MeshRenderer`，无骨骼）配合 Animator 的两种用法：
+   - `Props` 根对象挂 Animator，clip `PropAnim.anim` 用相对路径同时驱动三个子对象：`DoorRig/Door` 的 `localRotation`（门绕铰链开合，`DoorRig` 是铰链空物体、`Door` 是偏移的 Cube）、`Lift` 的 `localPosition`（升降台上下）、`Spinner` 的 `localRotation`（发光横杆旋转）；控制器为 `PropAnimController`。
+   - `Turntable` 自己挂 Animator，clip `TurntableSpin.anim` 只有一条 `Path = ""` 的 `localRotation` 轨道（旋转自身 Transform，子对象 `Base`/`Marker` 跟随）；控制器为 `TurntableController`。

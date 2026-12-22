@@ -1,0 +1,883 @@
+{
+  "Name": "AnimatorDemo",
+  "RootObjects": [
+    {
+      "InstanceId": 2,
+      "Name": "Environment",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 3,
+          "Name": "Ground",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                2.6,
+                1,
+                2.6
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Plane",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "b65d0e91634b4743b3bdfb040a5eeced"
+              ],
+              "CastShadows": false,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 4,
+          "Name": "DoorFrame_Left",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -2.48,
+                1.15,
+                1.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.16,
+                2.3,
+                0.26
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 5,
+          "Name": "DoorFrame_Right",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -1.22,
+                1.15,
+                1.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.16,
+                2.3,
+                0.26
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 6,
+          "Name": "DoorFrame_Top",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -1.85,
+                2.38,
+                1.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.58,
+                0.16,
+                0.26
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 7,
+          "Name": "Backdrop",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0.6,
+                1.3,
+                4.8
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                13,
+                2.6,
+                0.2
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8eefde00b5334236857960c99847e10c"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 5,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 8,
+      "Name": "Lighting",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 9,
+          "Name": "Sun",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                10,
+                -2
+              ],
+              "LocalRotation": [
+                0.11594745,
+                0.8736654,
+                -0.39817032,
+                0.25441194
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Directional",
+              "Color": {
+                "RGB": [
+                  1,
+                  0.94,
+                  0.84
+                ],
+                "Vector4": [
+                  1,
+                  0.94,
+                  0.84,
+                  1
+                ],
+                "R": 1,
+                "G": 0.94,
+                "B": 0.84,
+                "A": 1
+              },
+              "Intensity": 1.5,
+              "Range": 8,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": true,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 10,
+          "Name": "WarmLamp",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -1,
+                3.1,
+                2.2
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "Light",
+              "Type": "Point",
+              "Color": {
+                "RGB": [
+                  1,
+                  0.72,
+                  0.42
+                ],
+                "Vector4": [
+                  1,
+                  0.72,
+                  0.42,
+                  1
+                ],
+                "R": 1,
+                "G": 0.72,
+                "B": 0.42,
+                "A": 1
+              },
+              "Intensity": 2.2,
+              "Range": 9,
+              "SpotAngle": 45,
+              "InnerSpotAngle": 25,
+              "CastShadows": false,
+              "ShadowStrength": 1,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 2,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 11,
+      "Name": "Main Camera",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0.45,
+            2.9,
+            -7.4
+          ],
+          "LocalRotation": [
+            0.0017942709,
+            0.99453866,
+            0.10290281,
+            -0.017341333
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 0,
+          "Enabled": true
+        },
+        {
+          "$type": "Camera",
+          "FieldOfView": 50,
+          "NearClip": 0.1,
+          "FarClip": 300,
+          "IsMainCamera": true,
+          "Depth": 0,
+          "HDR": true,
+          "BackgroundColor": {
+            "RGB": [
+              0.05,
+              0.07,
+              0.1
+            ],
+            "Vector4": [
+              0.05,
+              0.07,
+              0.1,
+              1
+            ],
+            "R": 0.05,
+            "G": 0.07,
+            "B": 0.1,
+            "A": 1
+          },
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 12,
+      "Name": "Props",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 13,
+          "Name": "DoorRig",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [
+            {
+              "InstanceId": 14,
+              "Name": "Door",
+              "ActiveSelf": true,
+              "Tag": "Untagged",
+              "Layer": 0,
+              "Children": [],
+              "Components": [
+                {
+                  "$type": "Transform",
+                  "LocalPosition": [
+                    0.55,
+                    1.05,
+                    0
+                  ],
+                  "LocalRotation": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "LocalScale": [
+                    1.1,
+                    2.1,
+                    0.14
+                  ],
+                  "ChildCount": 0,
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshFilter",
+                  "BuiltinMesh": "Cube",
+                  "ModelGuid": "",
+                  "MeshSubKey": "",
+                  "Enabled": true
+                },
+                {
+                  "$type": "MeshRenderer",
+                  "Materials": [
+                    "501cf444e6e44784ae9440a71dc52555"
+                  ],
+                  "CastShadows": true,
+                  "ReceiveShadows": true,
+                  "SortingOrder": 0,
+                  "Enabled": true
+                }
+              ]
+            }
+          ],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                -2.4,
+                0,
+                1.4
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1,
+                1,
+                1
+              ],
+              "ChildCount": 1,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 15,
+          "Name": "Lift",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                2.35,
+                0.15,
+                0.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.8,
+                0.2,
+                1.8
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 16,
+          "Name": "SpinnerStand",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0.35,
+                1.27,
+                0.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.1,
+                2.55,
+                0.1
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f3d9395cd114fceac322dee0f6ac712"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 17,
+          "Name": "Spinner",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0.35,
+                2.55,
+                0.9
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.7,
+                0.16,
+                0.16
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "6700b55c85da4a92a88d57a7116cdc63"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            0,
+            0,
+            0
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 4,
+          "Enabled": true
+        },
+        {
+          "$type": "Animator",
+          "ControllerGuid": "88dd2c21ed6f44ce969989d0340c2e05",
+          "Speed": 1,
+          "ApplyRootMotion": false,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "InstanceId": 18,
+      "Name": "Turntable",
+      "ActiveSelf": true,
+      "Tag": "Untagged",
+      "Layer": 0,
+      "Children": [
+        {
+          "InstanceId": 19,
+          "Name": "Base",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0,
+                0.15,
+                0
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                1.15,
+                0.3,
+                1.15
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cylinder",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "8f2cd6387f334f30bae1c620b9417e8f"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        },
+        {
+          "InstanceId": 20,
+          "Name": "Marker",
+          "ActiveSelf": true,
+          "Tag": "Untagged",
+          "Layer": 0,
+          "Children": [],
+          "Components": [
+            {
+              "$type": "Transform",
+              "LocalPosition": [
+                0.36,
+                0.52,
+                0.16
+              ],
+              "LocalRotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "LocalScale": [
+                0.46,
+                0.5,
+                0.46
+              ],
+              "ChildCount": 0,
+              "Enabled": true
+            },
+            {
+              "$type": "MeshFilter",
+              "BuiltinMesh": "Cube",
+              "ModelGuid": "",
+              "MeshSubKey": "",
+              "Enabled": true
+            },
+            {
+              "$type": "MeshRenderer",
+              "Materials": [
+                "343198f527964a71961045cbf72cc243"
+              ],
+              "CastShadows": true,
+              "ReceiveShadows": true,
+              "SortingOrder": 0,
+              "Enabled": true
+            }
+          ]
+        }
+      ],
+      "Components": [
+        {
+          "$type": "Transform",
+          "LocalPosition": [
+            4.35,
+            0,
+            1
+          ],
+          "LocalRotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "LocalScale": [
+            1,
+            1,
+            1
+          ],
+          "ChildCount": 2,
+          "Enabled": true
+        },
+        {
+          "$type": "Animator",
+          "ControllerGuid": "0d8ee4d21b8d4e1e964cd873bd27bd93",
+          "Speed": 1,
+          "ApplyRootMotion": false,
+          "Enabled": true
+        }
+      ]
+    }
+  ]
+}

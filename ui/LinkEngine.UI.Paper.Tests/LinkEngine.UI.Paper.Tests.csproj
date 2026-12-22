@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LinkEngine.UI.Paper.Tests</RootNamespace>
+    <AssemblyName>LinkEngine.UI.Paper.Tests</AssemblyName>
+    <Description>Headless tests for LinkEngine.UI.Paper: layout engine, element/state/transition model, interaction routing and widgets.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.UI.Core\LinkEngine.UI.Core.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Paper\LinkEngine.UI.Paper.csproj" />
+  </ItemGroup>
+</Project>

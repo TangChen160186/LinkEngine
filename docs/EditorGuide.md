@@ -1,6 +1,6 @@
 # 编辑器使用指南
 
-编辑器是一个纯 OpenGL 4.5 自绘窗口：标题栏（菜单 + 播放控制）、Dock 工作区与状态栏全部由 `LinkEngine.UI` 绘制，3D 视口为离屏 Forward+ 渲染结果。
+编辑器是一个纯 OpenGL 4.5 自绘窗口：标题栏（菜单 + 播放控制）、Paper Dock 工作区与状态栏全部由 `LinkEngine.UI.Paper`（`PaperUi`）绘制，3D 视口为离屏 Forward+ 渲染结果。
 
 ![Editor](images/editor.png)
 
@@ -23,7 +23,7 @@
 ### 停靠与浮动
 
 - **默认布局对称居中**：左右侧栏各占 24%、中央 Scene/Game 栏占 52%，中央视口（以及其顶部工具栏）与标题栏播放控制组落在同一条窗口正中心线上；`Window > Reset Layout` 可恢复。
-- **图标（LE Line 图标族）**：所有面板、工具栏、资产与组件图标均由同一套矢量图标绘制（`UiContext.DrawIcon` / `IconNames`）——统一 24×24 设计网格、2 单位等宽圆头描边（圆角端点与连接）、内容收在 3..21 使每个图形视觉居中（中心 12,12），线型/实心/半透明阴影分层保持一致的视觉重量；面板标签页各有专属图标（Hierarchy 树、Scene 场记板、Game 手柄、Inspector 滑块、Project 文件夹、Console 终端、Rendering 图像、Animator 节点、Shader Graph 节点图、Preferences 齿轮）。`--demo-ui 20` 可查看整套图标预览。
+- **图标（LE Line 图标族）**：所有面板、工具栏、资产与组件图标均由同一套矢量图标绘制（`BuiltInIcons` 图标注册表 / `ui.DrawIcon` / `.Icon(...)`）——统一 24×24 设计网格、2 单位等宽圆头描边（圆角端点与连接）、内容收在 3..21 使每个图形视觉居中（中心 12,12），线型/实心/半透明阴影分层保持一致的视觉重量；面板标签页各有专属图标（Hierarchy 树、Scene 场记板、Game 手柄、Inspector 滑块、Project 文件夹、Console 终端、Rendering 图像、Animator 节点、Shader Graph 节点图、Preferences 齿轮）。`--demo-ui 20` 可查看整套图标预览。
 - **拖动分割条**调整面板比例。
 - **把面板拉出来（浮动）**：按住标签页拖出超过 5px，面板立刻变成跟随鼠标的浮动窗口；**在任意位置松开都保持浮动**，只有落在下方引导按钮上才会停靠。另外可以右键标签页 → `Float in New Window` 直接浮动（菜单里还有 `Close`），无需拖拽。
 - **停靠引导（VS 风格五向十字）**：拖动浮动窗口/标签经过某个停靠面板时，该面板外框高亮，并在**该面板的正中心**固定显示 5 个方形按钮——上 / 左 / 中（并入标签组）/ 右 / 下（不随光标移动，只在光标移到另一个面板时跳到那个面板的中心）；每个按钮的小图标用填充半边表示停靠后新面板占据的位置，光标悬停的按钮变为强调色。**松开在按钮上**即按该方向停靠到该面板所在叶节点；**松开在其他位置**则窗口留在原地继续浮动。拖动起点 26px 内不弹引导，避免轻微抖动误触；双击标题栏仍会直接停靠回默认位置。
@@ -75,7 +75,7 @@
 ### 3.2 Scene 视图
 
 - 渲染自编辑器 `SceneViewCamera`；打开场景时自动对齐场景中的 Main Camera（位置、朝向、FOV）。
-- **顶部工具栏（Unity 风格，固定在视口上方的独立行，不在 3D 画面内）**：整行深色工具条横跨 Scene 面板顶部，3D 视口从工具条下方开始铺满剩余区域。左侧依次为：View / Move / Rotate / Scale / Transform 五种工具（对应 `Q / W / E / R / Y`）、Local/Global、Snap 吸附开关（Move 0.25 m · Rotate 15° · Scale 0.1，开启后高亮）、**Snap 增量显示框**（等宽 `0.25 · 15° · 0.1` + 下拉箭头，点击弹出与 Statistics 面板同样式的 `Snap increments` 设置浮窗，可分别编辑 Move (m) / Rotate (°) / Scale 三个增量，改动立即作用于启用 Snap 时的 Gizmo 拖动）、Gizmos 开关（图标/范围/碰撞体/轮廓总开关）、Grid 开关（`Gizmos.Grid` pass）、光照复杂度热力图开关；右侧从左到右为**相机信息**（相机图标 + 等宽 `FOV 55° · x, y, z`，播放时在其左侧显示 `PLAYING / PAUSED` 徽章）与 `Stats` 按钮（柱状图图标 + 文字，开启高亮）用于开关视口内的 Statistics 面板。所有工具与开关都带 **tooltip**（鼠标悬停约 0.35 s 后在指针旁显示说明；`UiContext.Tooltip` 对所有面板通用，`Button/IconButton` 直接支持 `tooltip` 参数）。控件通过 `TryGetRect` 可定位：`sc_tool_*`、`sc_space`、`sc_snap`、`sc_snap_settings`、`sc_gizmos`、`sc_grid`、`sc_tiles`、`scene.cam_info`、`sc_stats_toggle`，弹窗内字段 `snap_move` / `snap_rotate` / `snap_scale`，整行为 `sc_toolbar`。
+- **顶部工具栏（Unity 风格，固定在视口上方的独立行，不在 3D 画面内）**：整行深色工具条横跨 Scene 面板顶部，3D 视口从工具条下方开始铺满剩余区域。左侧依次为：View / Move / Rotate / Scale / Transform 五种工具（对应 `Q / W / E / R / Y`）、Local/Global、Snap 吸附开关（Move 0.25 m · Rotate 15° · Scale 0.1，开启后高亮）、**Snap 增量显示框**（等宽 `0.25 · 15° · 0.1` + 下拉箭头，点击弹出与 Statistics 面板同样式的 `Snap increments` 设置浮窗，可分别编辑 Move (m) / Rotate (°) / Scale 三个增量，改动立即作用于启用 Snap 时的 Gizmo 拖动）、Gizmos 开关（图标/范围/碰撞体/轮廓总开关）、Grid 开关（`Gizmos.Grid` pass）、光照复杂度热力图开关；右侧从左到右为**相机信息**（相机图标 + 等宽 `FOV 55° · x, y, z`，播放时在其左侧显示 `PLAYING / PAUSED` 徽章）与 `Stats` 按钮（柱状图图标 + 文字，开启高亮）用于开关视口内的 Statistics 面板。所有工具与开关都带 **tooltip**（鼠标悬停约 0.35 s 后在指针旁显示说明；Paper 的 `.Tooltip(...)` 对所有元素通用，`Button/IconButton` 直接支持 `tooltip` 参数）。控件通过 `TryGetRect` 可定位：`sc_tool_*`、`sc_space`、`sc_snap`、`sc_snap_settings`、`sc_gizmos`、`sc_grid`、`sc_tiles`、`scene.cam_info`、`sc_stats_toggle`，弹窗内字段 `snap_move` / `snap_rotate` / `snap_scale`，整行为 `sc_toolbar`。
 - **Statistics 面板**（默认显示，由工具栏右侧 `Stats` 按钮切换）：固定在视口最左侧（左上角，距视口左/上边 12px）的半透明 Statistics 卡片（类似 Unity Scene 的 Stats 浮窗），显示 FPS（含帧时间 ms）、Screen（渲染分辨率）、Draw calls、Triangles、Opaque / Transparent、Shadow casters、Local lights、GPU ms 以及渲染 pass 链（`Forward+ · Shadow → Depth → Light Cull → Sky → Opaque → Transparent → Tonemap`）。面板覆盖的区域不会触发视口拾取与相机导航。
 - **导航**：按住右键 = 第一人称飞行（`WASD` 移动、`Q/E` 下降/上升、`Shift` 加速，鼠标转向）；`Alt + 左键拖动` 环绕焦点；`中键拖动` 平移；滚轮缩放（朝鼠标方向）；`F` 聚焦选中对象；悬停视口时 `Q/W/E/R/Y` 直接切换工具。
 - **选择（Unity 行为）**：左键点击视口即可拾取对象——先按投影位置命中相机/灯光图标（16px），再以射线遍历所有网格三角形精确命中最近表面（支持蒙皮网格的最终姿态）；`Ctrl`/`Shift` 点击切换加选，点击空白处清空选择。
@@ -166,6 +166,21 @@
 
 所有修改立即应用到整个编辑器并写入 `ProjectSettings/EditorStyle.json`。
 
+### 3.9 Animation（片段编辑器）
+
+打开方式：在 Project 双击 `.anim` 资产、Inspector 的动画片段页点 `Open Animation`、菜单 `Animation → Animation Panel`、或命令行 `--open-animation <name>` / `--open animation`。新建片段：Project `+` / `Assets` 菜单 / `Animation` 菜单的 `Animation Clip`（在 Project 当前文件夹生成 `NewAnimationClip.anim` 并打开面板）。面板停靠在中央区域（与 Scene/Game 同标签组，默认切到 Animation 标签）；需要一边看场景一边调关键帧时，可把标签拖出浮动，或配合 `Preview` 预览（面板打开期间预览会继续写入场景，包括切回 Scene 标签之后）。
+
+- **顶部工具条**：`Preview` 开关、红色 Record 圆点（`anim_record`）、播放控制（首帧 / 上一帧 / 播放暂停 / 下一帧 / 末帧）、当前帧输入框（可拖动或点击输入帧号）；未保存时在工具条末尾显示琥珀色小点（0.4s 防抖自动保存，无独立 Save 按钮）。
+- **第二行**：片段下拉 `anim_clip_dropdown`（列出项目里的 `.anim` 片段，底部 `Clip Settings…` 打开弹窗编辑 Name / Duration / Loop / FPS / Preview Target 与解析统计）；右侧是十字准星按钮（把当前 Hierarchy/Scene 选中对象设为预览目标）与菱形加号按钮（在播放头给选中属性加键）；再往右是按时间码（`0:00`、`0:01`…）标注的标尺，点击/拖动按帧对齐移动播放线。
+- **左侧属性列表**：扁平属性行（cube 色标 + `对象名 : Transform.Position/Rotation/Scale` + 启用复选框 + 移除 `−` 按钮），下方是宽版 `Add Property` 按钮。取消勾选会禁用该轨道（不参与预览、运行时采样和曲线显示）；`−` 直接删除该轨道。
+  - **Add Property 浏览器**：可搜索弹窗（过滤属性名、字段名或对象路径），按层级列出预览目标及其后代的 Position/Rotation/Scale；已有轨道的属性标 `animated`（点击只选中已有轨道），点击未动画的属性用对象当前值在帧 0 建轨并选中首键。
+- **Dope Sheet 时间线**：时间码标尺 + 时间竖网格 + 行分隔线 + 白色播放线（Record 时为红色）；关键帧为灰色菱形（选中高亮）。单击选中、`Ctrl` 单击切换、空白处拖拽框选（`Ctrl` 追加）、拖动任意选中的键按整帧成组重定时（保持相对间隔并自动排序）、双击属性行在该帧加键（值取当前采样）、`Delete` 删除选中的键。
+  - **Keyframe 弹窗**：双击关键帧打开，可修改 `Time (s)`（量化到帧并显示 `frame N`）与数值——Vector 轨道编辑 `X/Y/Z`，Rotation 轨道按欧拉角 `X/Y/Z`（度）编辑并转回四元数；`Delete Key` 删除该键。
+- **Curves 标签**：底部 `Dopesheet | Curves` 切换；Curves 视图左侧仍为属性列表，右侧绘制每条轨道分量的曲线（X 红 / Y 绿 / Z 蓝，选中轨道加粗；旋转按欧拉角展开并做 ±360° 连续化），关键点可单击选中、拖动同时改时间和分量值，双击打开 Keyframe 弹窗。
+- **Record 模式**：点击 Record 后，在场景里移动/旋转/缩放预览目标子树内的对象，会在播放头所在帧（帧对齐）自动写关键帧；已有轨道直接加/改键，新的属性自动建轨（帧 0 记录旧值、播放头记录新值）。
+- **保存与预览**：编辑后 0.4s 防抖自动保存到 `.anim`（`AssetDatabase.SaveAnimationClip`，保留 `SourceGuid/SourceClip` 来源信息、刷新缩略图），保存时若场景中有 Animator 控制器使用该片段会重建其编辑模式预览；`Preview` 通过静默 Transform 写入把当前时间姿态实时应用到预览目标子树（不把场景标脏）。面板预览打开且 Animator 与预览目标存在祖先/后代关系时，该 Animator 的编辑模式预览会被临时抑制，避免覆盖面板正在编辑的 Transform。
+- **停靠与浮动**：面板停靠在任意位置或右键标签页 `Float in New Window` / 拖出为浮动窗口后，dope sheet / curves 的选中、框选、拖动、标尺定位等交互完全一致。
+
 ## 4. 快捷键速查
 
 | 位置 | 按键 | 功能 |
@@ -204,7 +219,7 @@
 
 编辑器与播放器、自检、回归测试共用同一个可执行程序，规范见 [Automation.md](Automation.md)。
 
-- 截图：`--capture <png> --frames <n>` 隐藏窗口渲染 n 帧后保存整窗截图并退出（`--screenshot` 为别名）；加 `--demo-ui <N>` 可直接跳到第 N 个演示界面状态（1..20；11–16 为 Scene 视图 Gizmo / 选中灯光 / 固定顶部工具栏与 Statistics 面板演示，17 为多选复制粘贴，18 为 Snap 增量设置弹窗，19 为工具栏 hover tooltip，20 为图标族总览）。
+- 截图：`--capture <png> --frames <n>` 隐藏窗口渲染 n 帧后保存整窗截图并退出（`--screenshot` 为别名）；加 `--demo-ui <N>` 可直接跳到第 N 个演示界面状态（1..29；11–16 为 Scene 视图 Gizmo / 选中灯光 / 固定顶部工具栏与 Statistics 面板演示，17 为多选复制粘贴，18 为 Snap 增量设置弹窗，19 为工具栏 hover tooltip，20 为图标族总览，28–29 为 Animation 面板 Dopesheet/Curves）。编辑器本身即由 Paper 框架驱动；框架另附两个独立可执行示例工程 `ui/LinkEngine.UI.Paper.Gallery` 与 `ui/LinkEngine.UI.Paper.Demo`（`dotnet run --project … -- --state <name>`，见 `ui/LinkEngine.UI.Paper/README.md`），不经过编辑器。
 - 交互回归：`--ui-test`（控件点击/弹窗/输入/拖拽/Scene 视图拾取与 Gizmo）、`--player-test`（第一人称玩法）、`--input-test`（输入状态机），失败打印 `XXX FAIL: <name>` 与 `RESULT: FAIL` 并返回非零退出码。
 - 逻辑自检：`--selftest` 无窗口运行 65 个用例。
 - `--open`、`--open-graph`、`--open-animator`、`--asset`、`--select`、`--play`、`--prefs` 可直接切到目标界面；`--scene` 同时接受场景名（如 `--scene FPSRange`）、相对路径与绝对路径。

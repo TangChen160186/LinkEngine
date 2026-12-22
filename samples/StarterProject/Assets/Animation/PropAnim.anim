@@ -1,0 +1,196 @@
+{
+  "Version": 1,
+  "SourceGuid": "",
+  "SourceClip": "",
+  "Clip": {
+    "Name": "PropAnim",
+    "Duration": 4,
+    "Loop": true,
+    "FrameRate": 50,
+    "Tracks": [
+      {
+        "Path": "DoorRig/Door",
+        "Property": "localRotation",
+        "Enabled": true,
+        "VectorKeys": [],
+        "RotationKeys": [
+          {
+            "Time": 0,
+            "Value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "Time": 0.6,
+            "Value": [
+              0,
+              0.08234442,
+              0,
+              0.99660397
+            ]
+          },
+          {
+            "Time": 3,
+            "Value": [
+              0,
+              0.4578741,
+              0,
+              0.88901705
+            ]
+          },
+          {
+            "Time": 3.38,
+            "Value": [
+              -0,
+              -0.76604444,
+              -0,
+              0.64278764
+            ]
+          },
+          {
+            "Time": 3.42,
+            "Value": [
+              0,
+              -0.7002174,
+              0,
+              0.7139297
+            ]
+          },
+          {
+            "Time": 3.74,
+            "Value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "Time": 4,
+            "Value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "KeyCount": 7
+      },
+      {
+        "Path": "Lift",
+        "Property": "localPosition",
+        "Enabled": false,
+        "VectorKeys": [
+          {
+            "Time": 0.76,
+            "Value": [
+              2.35,
+              0.15,
+              0.9
+            ]
+          },
+          {
+            "Time": 1,
+            "Value": [
+              2.35,
+              1.75,
+              0.9
+            ]
+          },
+          {
+            "Time": 2,
+            "Value": [
+              2.35,
+              1.75,
+              0.9
+            ]
+          },
+          {
+            "Time": 3,
+            "Value": [
+              2.35,
+              0.15,
+              0.9
+            ]
+          },
+          {
+            "Time": 3.42,
+            "Value": [
+              2.35,
+              0.15,
+              0.9
+            ]
+          },
+          {
+            "Time": 4,
+            "Value": [
+              2.35,
+              0.15,
+              0.9
+            ]
+          }
+        ],
+        "RotationKeys": [],
+        "KeyCount": 6
+      },
+      {
+        "Path": "Spinner",
+        "Property": "localRotation",
+        "Enabled": false,
+        "VectorKeys": [],
+        "RotationKeys": [
+          {
+            "Time": 0,
+            "Value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "Time": 1,
+            "Value": [
+              -0,
+              -0.7071068,
+              -0,
+              0.7071068
+            ]
+          },
+          {
+            "Time": 2,
+            "Value": [
+              -0,
+              -1,
+              -0,
+              -4.371139E-08
+            ]
+          },
+          {
+            "Time": 3,
+            "Value": [
+              -0,
+              -0.7071068,
+              -0,
+              -0.7071068
+            ]
+          },
+          {
+            "Time": 4,
+            "Value": [
+              0,
+              8.742278E-08,
+              0,
+              -1
+            ]
+          }
+        ],
+        "KeyCount": 5
+      }
+    ]
+  }
+}

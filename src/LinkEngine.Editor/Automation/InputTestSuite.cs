@@ -1,31 +1,46 @@
 using System.Numerics;
 using LinkEngine.Core;
-using LinkEngine.UI;
+using LinkEngine.UI.Core;
+using LinkEngine.UI.Paper;
 
 namespace LinkEngine.Editor.Automation;
 
 /// <summary>
 /// Input state-machine regression (--input-test), headless. Simulates frames explicitly (advance, latch, promote) so the
 /// edge semantics the whole UI and gameplay rely on stay pinned: press/release edges latched between frames, promoted
-/// exactly once, same-frame press+release, delta accumulation and wheel reset.
+/// exactly once, same-frame press+release, delta accumulation, wheel reset, PaperUi device edges and double-click timing.
 /// </summary>
 public static class InputTestSuite
 {
+    private sealed class StubFont : IUiFont
+    {
+        public float LogicalSize => 14f;
+        public float Ascent => 11f;
+        public float Descent => 3f;
+        public float LineHeight => 16f;
+        public float Size => 14f;
+        public int AtlasTexture => 0;
+        public UiGlyph GetGlyph(int codepoint) => new();
+        public float GetKerning(int a, int b) => 0f;
+        public float Measure(string text, int start = 0, int count = -1) => (text?.Length ?? 0) * 8f;
+    }
+
+    private sealed class StubFontProvider : IUiFontProvider
+    {
+        public void SetPixelRatio(float ratio) { }
+        public IUiFont Get(float logicalSize, bool bold = false, bool mono = false) => new StubFont();
+    }
+
+    private static PaperUi NewPaperUi() => new(new StubFontProvider(), PaperTheme.Dark(), new UiIconRegistry());
+
     public static int Run(bool verbose)
     {
         var report = new TestReporter("INPUT") { Quiet = !verbose };
-        var ui = new UiInputState();
 
         void Frame(float dt = 1f / 60f)
         {
             EngineTime.Advance(dt);
             InputState.NewFrame();
-            ui.BeginFrame();
-        }
-        void EndFrame()
-        {
-            ui.EndFrame();
-            EngineTime.Advance(0f);
         }
 
         // ------------------------------------------------------------------ InputState key edges
@@ -85,41 +100,46 @@ public static class InputTestSuite
         InputState.Reset();
         report.Check("reset-clears-state", !InputState.IsKeyDown(Key.A) && InputState.MousePosition == Vector2.Zero && !InputState.MouseCaptured);
 
-        // ------------------------------------------------------------------ UiInputState (UI layer) edges
+        // ------------------------------------------------------------------ PaperUi input device edges
         EngineTime.Reset();
-        ui = new UiInputState();
-        ui.OnMouseMove(100, 100);
-        ui.OnMouseDown(MouseButton.Left);
-        Frame(0f);
+        var ui = NewPaperUi();
+        ui.SetResolution(800, 600, 1f);
+
+        ui.SetPointerPosition(100, 100);
+        ui.SetPointerButton(UiMouseButton.Left, true);
+        ui.BeginFrame(0f);
         report.Check("ui-press-edge-mid-click", ui.LeftPressed && ui.LeftDown && !ui.LeftReleased);
         ui.EndFrame();
-        Frame(0f);
+        ui.BeginFrame(0f);
         report.Check("ui-press-edge-lasts-one-frame", !ui.LeftPressed && ui.LeftDown);
         ui.EndFrame();
-        ui.OnMouseUp(MouseButton.Left);
-        Frame(0f);
+        ui.SetPointerButton(UiMouseButton.Left, false);
+        ui.BeginFrame(0f);
         report.Check("ui-release-edge-mid-click", ui.LeftReleased && !ui.LeftPressed && !ui.LeftDown);
         ui.EndFrame();
-        Frame(0f);
+        ui.BeginFrame(0f);
         report.Check("ui-release-edge-lasts-one-frame", !ui.LeftReleased);
         ui.EndFrame();
 
         // A real click whose press and release land between two frames: both edges must be visible in one frame.
-        EngineTime.Advance(1f); ui.OnMouseMove(200, 200);
-        ui.OnMouseDown(MouseButton.Left); ui.OnMouseUp(MouseButton.Left);
-        Frame(0f);
+        ui.SetPointerPosition(200, 200);
+        ui.SetPointerButton(UiMouseButton.Left, true); ui.SetPointerButton(UiMouseButton.Left, false);
+        ui.BeginFrame(0f);
         report.Check("ui-same-frame-press-release", ui.LeftPressed && ui.LeftReleased && !ui.LeftDown);
         ui.EndFrame();
-        Frame(0f);
+        ui.BeginFrame(0f);
         report.Check("ui-same-frame-edges-clear", !ui.LeftPressed && !ui.LeftReleased);
         ui.EndFrame();
 
-        // Double click detection is driven by engine time + cursor proximity, never by the wall clock.
-        EngineTime.Reset(); ui = new UiInputState();
-        ui.OnMouseMove(300, 300);
-        EngineTime.Advance(1f); ui.OnMouseDown(MouseButton.Left); ui.OnMouseUp(MouseButton.Left); Frame(0f); report.Check("ui-first-click-is-not-double", !ui.DoubleClick); ui.EndFrame();
-        EngineTime.Advance(1f / 60f);
-        Frame(0f); ui.OnMouseDown(MouseButton.Left); ui.OnMouseUp(MouseButton.Left); report.Check("ui-second-click-within-window-is-double", ui.DoubleClick); ui.EndFrame();
+        // Double click detection is driven by the framework's own frame clock + cursor proximity, never by the wall clock.
+        EngineTime.Reset();
+        ui = NewPaperUi();
+        ui.SetResolution(800, 600, 1f);
+        ui.SetPointerPosition(300, 300);
+        ui.SetPointerButton(UiMouseButton.Left, true); ui.SetPointerButton(UiMouseButton.Left, false);
+        ui.BeginFrame(1f / 60f); report.Check("ui-first-click-is-not-double", !ui.DoubleClick); ui.EndFrame();
+        ui.SetPointerButton(UiMouseButton.Left, true); ui.SetPointerButton(UiMouseButton.Left, false);
+        ui.BeginFrame(1f / 60f); report.Check("ui-second-click-within-window-is-double", ui.DoubleClick); ui.EndFrame();
 
         // ------------------------------------------------------------------ end
         bool ok = report.Finish();

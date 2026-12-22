@@ -5,7 +5,6 @@ using LinkEngine.Editor;
 using LinkEngine.Rendering;
 using LinkEngine.Runtime;
 using LinkEngine.Scene;
-using LinkEngine.UI;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
@@ -73,7 +72,8 @@ public static class PlayerHost
         var world = new RuntimeWorld(scene, db) { FixedDeltaTime = EngineTime.FixedDeltaTime };
         var blit = new ScreenBlit();
         using var hudRenderer = new UiRenderer();
-        using var hudFonts = new FontManager(FontManager.FallbackFont(false), FontManager.FallbackFont(true), @"C:\Windows\Fonts\consola.ttf", @"C:\Windows\Fonts\consolab.ttf");
+        using var hudFonts = new FontManager(hudRenderer, FontManager.FallbackFont(false), FontManager.FallbackFont(true), @"C:\Windows\Fonts\consola.ttf", @"C:\Windows\Fonts\consolab.ttf");
+        var hudList = new UiDrawList();
 
         InputState.Reset(); InputState.Enabled = true; InputState.MouseCaptured = false;
         window.MouseDown += e => InputState.OnMouseDown(ConvertMouseButton(e.Button));
@@ -118,9 +118,10 @@ public static class PlayerHost
             blit.Draw(result.OutputTextureId, fw, fh);
             if (world.HasFirstPerson)
             {
-                hudRenderer.Begin(fw, fh, fw, fh);
-                FpsHudRenderer.Draw(hudRenderer, hudFonts, new RectF(0, 0, fw, fh), world.Hud);
-                hudRenderer.End();
+                var hudSurface = new UiSurfaceInfo(fw, fh, fw, fh);
+                hudList.Begin(hudSurface);
+                FpsHudRenderer.Draw(hudList, hudFonts, new RectF(0, 0, fw, fh), world.Hud);
+                hudRenderer.Render(hudList, hudSurface);
             }
 
             statTimer += args.Time;

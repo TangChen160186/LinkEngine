@@ -39,6 +39,7 @@ public sealed class CliOptions
                 case "--open-asset": o.OpenAssets.Add(Next()); break;
                 case "--open-graph": o.OpenAssets.Add("graph:" + Next()); break;
                 case "--open-animator": o.OpenAssets.Add("animator:" + Next()); break;
+                case "--open-animation": o.OpenAssets.Add("animation:" + Next()); break;
                 case "--asset": o.OpenAssets.Add("asset:" + Next()); break;
                 case "--select": o.SelectObject = Next(); break;
                 case "--play": o.StartPlay = true; break;
@@ -94,6 +95,7 @@ EDITOR STARTUP
   --open <a,b>                Open panels: hierarchy, inspector, console, rendering, animator, shadergraph, preferences
   --open-graph <name>         Open a shader graph asset by name
   --open-animator <name>      Open an animator controller by name
+  --open-animation <name>     Open an animation clip (.anim) in the Animation panel
   --asset <name>              Inspect an asset in the Project panel
   --select <object>           Select a GameObject by name
   --play / --paused           Start in play mode (optionally paused)
@@ -130,8 +132,10 @@ DEMO UI STATES (--demo-ui N)
  23  Inspector: Skinned Mesh Renderer component on a model object
  24  Inspector: double-click a material slot -> material located and shown in the Inspector
  25  Inspector: double-click the Mesh field -> model located, sub-asset row highlighted
- 26  Preferences: Fonts page
- 27  Preferences: Light theme preview (in-memory, not saved)
+  26  Preferences: Fonts page
+  27  Preferences: Light theme preview (in-memory, not saved)
+  28  Animation panel: property rows, selected key and live preview
+  29  Animation panel: Curves tab with value curves and key points
 
 EXIT CODES
   0 success · 1 test failure · 2 bad arguments
@@ -140,7 +144,7 @@ CONVENTIONS (see docs/Automation.md)
   * All tests and demos are per-frame state machines (frameScript(frame)); no sleeps, no wall clock.
   * Input is injected through InputRouter (SetMouse/MouseDown/MouseUp/Scroll/KeyDown/KeyUp) and follows the same
     hit-testing, focus and callback path as real window events.
-  * Widgets register their layout rect; tests locate them with TryGetRect(id) instead of pixel coordinates.
+  * Paper elements publish their layout rect (id / Name); tests locate them with TryGetRect(id) instead of pixel coordinates.
   * Every new feature/panel/interaction ships with a regression case in one of the --*-test modules and a --demo-ui N.
 """;
 }

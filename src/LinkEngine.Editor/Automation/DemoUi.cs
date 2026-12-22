@@ -38,6 +38,8 @@ public static class DemoUi
         (25, "Inspector: double-click the Mesh field locates the model and highlights the sub-asset row"),
         (26, "Preferences: Fonts page (font paths, status and live preview)"),
         (27, "Preferences: Light theme preview (in-memory preset, not saved)"),
+        (28, "Animation panel (Unity layout): PropAnim.anim property rows, selected key and live preview on Props"),
+        (29, "Animation panel (Curves tab): PropAnim.anim value curves with key points"),
     };
 
     public static bool IsValid(int n) => n >= 1 && n <= States.Length;
@@ -200,9 +202,25 @@ public static class DemoUi
                 {
                     var st = app.State;
                     st.StyleConfig.Preset = "Light"; st.StyleConfig.AccentHex = "2F7DE1".Insert(0, "#");
-                    st.Theme = LinkEngine.UI.UiTheme.Create(st.StyleConfig); app.Ui.Theme = st.Theme;
+                    st.PaperTheme = EditorPaperTheme.Create(st.StyleConfig);
                 });
                 script.At(3, "demo", () => app.OpenFloatingPanel("preferences"));
+                break;
+            case 28:
+                script.At(3, "demo", () =>
+                {
+                    var clip = app.Db.MainAssets.FirstOrDefault(a => a.Type == AssetType.AnimationClip && a.Name == "PropAnim");
+                    if (clip != null) app.OpenAsset(new AssetRef(clip.Guid));
+                });
+                script.At(8, "demo", () => app.PaperAnimationPanel.SetPreviewState(0, 1, 1.2f));
+                break;
+            case 29:
+                script.At(3, "demo", () =>
+                {
+                    var clip = app.Db.MainAssets.FirstOrDefault(a => a.Type == AssetType.AnimationClip && a.Name == "PropAnim");
+                    if (clip != null) app.OpenAsset(new AssetRef(clip.Guid));
+                });
+                script.At(8, "demo", () => { app.PaperAnimationPanel.SetPreviewState(0, 1, 1.2f); app.PaperAnimationPanel.SetCurvesView(true); });
                 break;
         }
 

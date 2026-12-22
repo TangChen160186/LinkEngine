@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LinkEngine.UI.Paper.Gallery</RootNamespace>
+    <AssemblyName>LinkEngine.UI.Paper.Gallery</AssemblyName>
+    <Description>Standalone gallery of the LinkEngine.UI.Paper framework: controls, state styles, transitions, scrolling and overlay elements rendered by PaperUi into the OpenGL backend.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\PaperAppHost.cs" Link="PaperAppHost.cs" />
+    <ProjectReference Include="..\LinkEngine.UI.Core\LinkEngine.UI.Core.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Paper\LinkEngine.UI.Paper.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Text\LinkEngine.UI.Text.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.OpenGL\LinkEngine.UI.OpenGL.csproj" />
+    <PackageReference Include="OpenTK" Version="4.9.4" />
+  </ItemGroup>
+</Project>

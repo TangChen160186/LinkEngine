@@ -1,0 +1,66 @@
+{
+  "Version": 1,
+  "SourceGuid": "",
+  "SourceClip": "",
+  "Clip": {
+    "Name": "TurntableSpin",
+    "Duration": 6,
+    "Loop": true,
+    "FrameRate": 30,
+    "Tracks": [
+      {
+        "Path": "",
+        "Property": "localRotation",
+        "VectorKeys": [],
+        "RotationKeys": [
+          {
+            "Time": 0,
+            "Value": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "Time": 1.5,
+            "Value": [
+              0,
+              0.70710677,
+              0,
+              0.70710677
+            ]
+          },
+          {
+            "Time": 3,
+            "Value": [
+              0,
+              1,
+              0,
+              -4.371139E-08
+            ]
+          },
+          {
+            "Time": 4.5,
+            "Value": [
+              0,
+              0.70710677,
+              0,
+              -0.70710677
+            ]
+          },
+          {
+            "Time": 6,
+            "Value": [
+              -0,
+              -8.742278E-08,
+              -0,
+              -1
+            ]
+          }
+        ],
+        "KeyCount": 5
+      }
+    ]
+  }
+}

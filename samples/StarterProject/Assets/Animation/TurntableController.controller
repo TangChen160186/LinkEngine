@@ -1,0 +1,60 @@
+{
+  "Version": 1,
+  "Name": "TurntableController",
+  "Parameters": [],
+  "Layers": [
+    {
+      "Name": "Base Layer",
+      "Weight": 1,
+      "BlendMode": "Override",
+      "DefaultStateId": 1,
+      "States": [
+        {
+          "Id": 1,
+          "Name": "Spin",
+          "Clip": "e35ca0d5ade94d11a916ed3a19cd5093",
+          "Speed": 1,
+          "CycleOffset": 0,
+          "X": 320,
+          "Y": 160,
+          "WriteDefaultValues": true
+        }
+      ],
+      "Transitions": [],
+      "EntryX": 60,
+      "EntryY": 160,
+      "AnyX": 60,
+      "AnyY": 320,
+      "ExitX": 760,
+      "ExitY": 60
+    }
+  ],
+  "GraphPanX": 0,
+  "GraphPanY": 0,
+  "GraphZoom": 1,
+  "BaseLayer": {
+    "Name": "Base Layer",
+    "Weight": 1,
+    "BlendMode": "Override",
+    "DefaultStateId": 1,
+    "States": [
+      {
+        "Id": 1,
+        "Name": "Spin",
+        "Clip": "e35ca0d5ade94d11a916ed3a19cd5093",
+        "Speed": 1,
+        "CycleOffset": 0,
+        "X": 320,
+        "Y": 160,
+        "WriteDefaultValues": true
+      }
+    ],
+    "Transitions": [],
+    "EntryX": 60,
+    "EntryY": 160,
+    "AnyX": 60,
+    "AnyY": 320,
+    "ExitX": 760,
+    "ExitY": 60
+  }
+}

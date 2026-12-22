@@ -4,7 +4,7 @@ using LinkEngine.Core;
 using LinkEngine.Rendering;
 using LinkEngine.Runtime;
 using LinkEngine.Scene;
-using LinkEngine.UI;
+using LinkEngine.UI.Paper;
 using LScene = LinkEngine.Scene.Scene;
 
 namespace LinkEngine.Editor;
@@ -80,7 +80,8 @@ public sealed class EditorState
 {
     public string ProjectRoot { get; set; } = "";
     public AssetDatabase Db { get; set; }
-    public UiTheme Theme { get; set; }
+    /// <summary>Paper theme derived from <see cref="StyleConfig"/>; applied to the editor PaperUi every frame.</summary>
+    public PaperTheme PaperTheme { get; set; }
     public EditorStyleConfig StyleConfig { get; set; } = new();
     public RenderSettings RenderSettings { get; set; } = new();
     private TagManager _tags;
@@ -97,7 +98,8 @@ public sealed class EditorState
     /// it never switches the Inspector, which keeps showing whatever was selected before.</summary>
     public AssetRef LocatedAsset { get; set; }
     public bool HasLocatedAsset => !LocatedAsset.IsEmpty;
-    public DockWorkspace Workspace { get; } = new();
+    /// <summary>Paper-native dock workspace: docked leaves, tabs, floating windows and the five-way drop guide.</summary>
+    public PaperDockWorkspace PaperWorkspace { get; } = new();
     public RuntimeWorld Runtime { get; set; }
     public PlayState PlayState { get; set; } = PlayState.Stopped;
     public TransformTool Tool { get; set; } = TransformTool.Move;
@@ -160,7 +162,7 @@ public sealed class EditorState
         bool firstRun = false;
         try { if (File.Exists(stylePath)) StyleConfig = JsonUtil.LoadFile<EditorStyleConfig>(stylePath); else { StyleConfig = new EditorStyleConfig(); firstRun = true; } } catch { StyleConfig = new EditorStyleConfig(); }
         try { if (File.Exists(renderPath)) RenderSettings = JsonUtil.LoadFile<RenderSettings>(renderPath); else { RenderSettings = new RenderSettings(); firstRun = true; } } catch { RenderSettings = new RenderSettings(); }
-        Theme = UiTheme.Create(StyleConfig);
+        PaperTheme = EditorPaperTheme.Create(StyleConfig);
         _ = Tags; // materialize the tag/layer registry on open
         if (RenderSettings.Quality == RenderQualityPreset.High && RenderSettings.ShadowResolution == 2048 && RenderSettings.TileSize == 16) RenderSettings.ApplyPreset(RenderQualityPreset.High);
         // Materialize project settings on first open so the standalone player and later sessions share the same configuration.
@@ -171,7 +173,7 @@ public sealed class EditorState
     }
     public void ApplyStyleConfig(EditorStyleConfig cfg)
     {
-        StyleConfig = cfg ?? new EditorStyleConfig(); Theme = UiTheme.Create(StyleConfig);
+        StyleConfig = cfg ?? new EditorStyleConfig(); PaperTheme = EditorPaperTheme.Create(StyleConfig);
         try { Directory.CreateDirectory(SettingsDir); JsonUtil.SaveFile(Path.Combine(SettingsDir, "EditorStyle.json"), StyleConfig); } catch { }
     }
     public void SaveRenderSettings()

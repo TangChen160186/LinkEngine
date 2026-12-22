@@ -11,6 +11,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01",
         "Property": "localPosition",
+        "Enabled": true,
         "VectorKeys": [
           {
             "Time": 0,
@@ -219,6 +220,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -452,6 +454,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -685,6 +688,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015/b_LeftLeg02_016",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -918,6 +922,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_LeftLeg01_015/b_LeftLeg02_016/b_LeftFoot01_017",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -1151,6 +1156,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -1384,6 +1390,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019/b_RightLeg02_020",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -1617,6 +1624,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_RightLeg01_019/b_RightLeg02_020/b_RightFoot01_021",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -1850,6 +1858,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -2083,6 +2092,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -2316,6 +2326,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -2549,6 +2560,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09/b_LeftForeArm_010",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -2782,6 +2794,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_LeftUpperArm_09/b_LeftForeArm_010/b_LeftHand_011",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -3015,6 +3028,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_Neck_04",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -3248,6 +3262,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_Neck_04/b_Head_05",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -3481,6 +3496,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -3714,6 +3730,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06/b_RightForeArm_07",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -3947,6 +3964,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Spine01_02/b_Spine02_03/b_RightUpperArm_06/b_RightForeArm_07/b_RightHand_08",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -4180,6 +4198,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -4413,6 +4432,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012/b_Tail02_013",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {
@@ -4646,6 +4666,7 @@
       {
         "Path": "root/_rootJoint/b_Root_00/b_Hip_01/b_Tail01_012/b_Tail02_013/b_Tail03_014",
         "Property": "localRotation",
+        "Enabled": true,
         "VectorKeys": [],
         "RotationKeys": [
           {

@@ -1,0 +1,21 @@
+PLAYER PASS: playmode.starts-playing-with-fps-runtime
+PLAYER PASS: playmode.game-tab-is-active
+PLAYER PASS: capture.click-game-view-locks-pointer
+PLAYER PASS: capture.capture-click-does-not-fire
+PLAYER PASS: capture.hud-reports-pointer-locked
+PLAYER PASS: fire.single-shot-consumes-one-round
+PLAYER PASS: fire.second-shot-kills-centre-target
+PLAYER PASS: fire.ammo-and-targets-reported-by-hud
+PLAYER PASS: reload.r-key-starts-reload
+PLAYER PASS: reload.completes-and-refills-magazine
+PLAYER PASS: look.mouse-delta-turns-view
+PLAYER PASS: move.w-key-walks-forward
+PLAYER PASS: move.player-displacement
+PLAYER PASS: capture.escape-releases-pointer
+PLAYER PASS: capture.escape-keeps-play-mode
+PLAYER PASS: capture.hud-shows-unlocked
+PLAYER PASS: runtime.edit-static-collider-follows-transform
+PLAYER PASS: runtime.edit-dynamic-rigidbody-follows-edited-pose
+PLAYER PASS: playmode.stop-restores-edit-mode
+PLAYER SUMMARY: 19 passed, 0 failed
+RESULT: PASS

@@ -164,6 +164,34 @@ public class UnityAnimationAlignmentTests : IDisposable
     }
 
     [Fact]
+    public void Animator_Empty_Path_Animates_The_Animator_Objects_Own_Transform()
+    {
+        var db = AssetDatabase.Open(_root, scan: true);
+        var clip = new AnimationClipData { Name = "Spin", Duration = 1f, Loop = true };
+        clip.Tracks.Add(new AnimPropertyTrackData
+        {
+            Path = "", Property = AnimProperties.LocalRotation,
+            RotationKeys = { new QuaternionKey { Time = 0f, Value = Quaternion.Identity }, new QuaternionKey { Time = 1f, Value = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI * 0.5f) } }
+        });
+        var clipRef = db.CreateAsset(AssetType.AnimationClip, "Animation", "Spin", new AnimationClipAsset { Clip = clip });
+        var ctrl = new AnimatorControllerData { Name = "SelfCtrl" };
+        var st = ctrl.AddState("Spin", clipRef.Key, 0, 0); ctrl.BaseLayer.DefaultStateId = st.Id;
+        var ctrlRef = db.CreateAnimatorController("Animation", "SelfCtrl", ctrl);
+
+        var scene = new LScene("SelfAnim");
+        var spinner = scene.CreateGameObject("Spinner");
+        var ac = spinner.AddComponent<AnimatorComponent>(); ac.ControllerGuid = ctrlRef.Guid;
+        var rt = ac.CreateRuntime(db);
+        Assert.NotNull(rt);
+        Assert.Equal(1, rt.TargetCount);
+        Assert.True(rt.Targets[0].Resolved);
+        rt.Update(0.5f); // half of the 1s clip: half of the 90 degree turn
+        var expected = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI * 0.25f);
+        Assert.True(MathF.Abs(Quaternion.Dot(Quaternion.Normalize(spinner.Transform.LocalRotation), expected)) > 0.999f,
+            "an empty track path must address the Animator's own Transform");
+    }
+
+    [Fact]
     public void MeshRenderer_With_A_Skinned_Mesh_Asset_Is_Never_Skinned()
     {
         if (!File.Exists(FoxSource)) return;

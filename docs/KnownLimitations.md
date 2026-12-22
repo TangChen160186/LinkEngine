@@ -30,7 +30,7 @@
 - **过渡中断**：过渡进行中不会重新评估其它过渡（没有 "Interruption Source"），需要等待当前过渡结束。
 - **RootMotion**：根运动源固定为 Animator 对象上 `SkinnedMeshRenderer` 绑定的骨架根骨骼（或最近的后代渲染器）；只输出相对 Animator 的位移/旋转增量，不处理缩放与根运动曲线提取（Bake Into Pose 等），也没有 Avatar 配置。
 - **骨骼引用方式**：`SkinnedMeshRenderer.Bones` / `RootBone` 与 clip 轨道都以对象路径（相对渲染器/Animator 对象）序列化；重命名或移动骨骼节点会使路径失效（需重新绑定/重新实例化模型）。每个模型只取第一个 skin 作为骨架；多个蒙皮网格时只有第一个挂在模型根对象的 `SkinnedMeshRenderer` 上（其余蒙皮网格节点各自带 `SkinnedMeshRenderer`，使用根相对骨骼路径）。
-- **片段编辑**：提取出的 `.anim` 是独立 JSON 资产（`AnimationClipAsset`），但引擎内没有曲线编辑器/Dope Sheet，动画数据仍来自模型文件；重新导入模型会覆盖由该模型提取的 `.anim`（手写或外来的 `.anim` 不会被覆盖）；旧的 `guid:anim:Name` 模型子资产键不再解析——开发阶段不做运行时兼容，旧引用通过迁移直接改写为 `.anim` GUID。
+- **片段编辑**：Animation 面板可创建并编辑 `.anim` 的 Transform 属性轨道与关键帧，但仅支持 `localPosition / localRotation / localScale` 与线性/Slerp 插值——没有贝塞尔切线/曲线手柄、分轴曲线、曲线缩放/镜像、关键帧框选与复制粘贴、动画事件或 BlendShape/材质属性轨道；重新导入模型会覆盖由该模型提取的 `.anim`（手写或外来的 `.anim` 不会被覆盖）；旧的 `guid:anim:Name` 模型子资产键不再解析——开发阶段不做运行时兼容，旧引用通过迁移直接改写为 `.anim` GUID。
 - **Write Defaults 标记**：`AnimatorStateData.WriteDefaultValues` 字段存在并序列化，但运行时始终按默认值回写未被当前片段动画的属性（等价于 Write Defaults 开启）。
 - **编辑模式预览的默认值**：`Write Defaults` 的默认值在创建运行时从当前场景 Transform 读取；控制器重建预览时若骨骼正处于预览姿势，该姿势会被当作新的默认值（切换控制器/重开场景后恢复）。
 - **Animator Panel 的 Live Preview** 驱动场景中正在使用该控制器的第一个对象，不支持同时预览多个实例。
@@ -56,6 +56,7 @@
 - **Preferences 的 Font Family** 字段目前为只读信息文本，字体文件路径通过 `EditorStyleConfig` 字体路径字段配置。
 - **命令行截图/测试模式**：`--capture` 与 `--*-test` 为自动化验证而设（隐藏窗口、固定 1/60s 步长），会等待固定帧数后退出；不适合作为常规交互使用。
 - **测试覆盖**：UI 回归依赖布局 id（`TryGetRect`），未登记 id 的自绘区域（如曲线画布内部节点）只能通过视口/画布矩形间接定位。
+- **Paper UI 框架边界**：编辑器已完全迁移到 `LinkEngine.UI.Paper`（全部面板、Paper 原生 Dock 工作区、菜单/弹窗 overlay、主题映射 `EditorPaperTheme`），框架自带 233 项无窗口测试，两个独立示例工程 `ui/LinkEngine.UI.Paper.Gallery` / `ui/LinkEngine.UI.Paper.Demo` 整窗只由 `PaperUi` 渲染。框架目前仍缺少：多行文本框、富文本与内联排版、变换（旋转/缩放）后的命中测试、可拖拽滚动条滑块、overlay 自动翻转/夹取的通用约束（由调用方或控件如 Dropdown 自行计算）与 DevTools。示例工程只用 `--state` + `--capture` 截图与库测试验证，没有像编辑器那样的 `UiRobot` 交互回归（编辑器 `--ui-test` 259 项通过 `TryGetRect` 驱动真实 Paper 元素）。
 
 ## 6. 平台与工程
 

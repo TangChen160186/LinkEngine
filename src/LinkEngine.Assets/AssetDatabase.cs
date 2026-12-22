@@ -251,7 +251,7 @@ public sealed class AssetDatabase
     {
         try
         {
-            _modelCache.Remove(meta.Guid);
+            _modelCache.Remove(meta.Guid); _clipCache.Remove(meta.Guid);
             string hash = ComputeSourceHash(file, meta);
             if (meta.Settings is TextureImportSettings ts) ImportTexture(file, meta, ts);
             else if (meta.Settings is ModelImportSettings ms) ImportModel(file, meta, ms);
@@ -421,6 +421,35 @@ public sealed class AssetDatabase
     }
 
     public AnimationClipData LoadClip(string clipKey) => string.IsNullOrEmpty(clipKey) ? null : LoadClip(AssetRef.Parse(clipKey));
+
+    /// <summary>
+    /// Writes edited clip data back to a standalone .anim asset (the wrapper's SourceGuid / SourceClip provenance is
+    /// kept), reimports it so the thumbnail and dependent controller previews refresh, and keeps the asset GUID.
+    /// </summary>
+    public bool SaveAnimationClip(string guid, AnimationClipData clip)
+    {
+        if (clip == null || string.IsNullOrEmpty(guid) || !_pathByGuid.TryGetValue(guid, out var file)) return false;
+        if (GetTypeFromPath(file) != AssetType.AnimationClip || !_metas.TryGetValue(guid, out var meta)) return false;
+        var asset = TryLoadClipAssetFile(file) ?? new AnimationClipAsset();
+        asset.Clip = clip;
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        JsonUtil.SaveFile(file, asset);
+        ImportInternal(file, meta);
+        RebuildIndex();
+        RefreshDependents(guid, new HashSet<string>(StringComparer.OrdinalIgnoreCase));
+        OnAssetModified?.Invoke(guid);
+        OnChanged?.Invoke();
+        return true;
+    }
+
+    public AssetRef CreateAnimationClip(string folderRelative, string name, AnimationClipData clip = null)
+    {
+        name = string.IsNullOrWhiteSpace(name) ? "New Animation Clip" : name;
+        if (clip == null) clip = new AnimationClipData { Name = name };
+        else if (string.IsNullOrWhiteSpace(clip.Name)) clip.Name = name;
+        var asset = new AnimationClipAsset { Version = 1, SourceGuid = "", SourceClip = "", Clip = clip };
+        return CreateAsset(AssetType.AnimationClip, folderRelative, name, asset);
+    }
 
     private void WriteModelThumbnails(string guid, ModelArtifact artifact, ModelImportSettings s)
     {

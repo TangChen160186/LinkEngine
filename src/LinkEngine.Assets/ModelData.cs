@@ -183,6 +183,8 @@ public sealed class AnimPropertyTrackData
 {
     public string Path { get; set; } = "";
     public string Property { get; set; } = "";
+    /// <summary>Editor enable toggle (the property checkbox in the Animation window). Disabled tracks are skipped when sampling.</summary>
+    public bool Enabled { get; set; } = true;
     public List<Vector3Key> VectorKeys { get; set; } = new();
     public List<QuaternionKey> RotationKeys { get; set; } = new();
     public int KeyCount => VectorKeys.Count + RotationKeys.Count;

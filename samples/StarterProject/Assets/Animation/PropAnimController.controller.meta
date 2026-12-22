@@ -1,0 +1,14 @@
+{
+  "Guid": "88dd2c21ed6f44ce969989d0340c2e05",
+  "Importer": "AnimatorControllerImporter",
+  "ImporterVersion": 1,
+  "Settings": {
+    "$type": "native"
+  },
+  "Dependencies": [
+    "920b1c299e694a2e8412f8e17ba0e58b"
+  ],
+  "SourceHash": "b7f945a321598eb6aed42ae0c1b445d328666983ab2d6d2fc4c74f7e8838c0ae",
+  "ImportedAtUtc": "2026-12-21T04:32:48.8540947Z",
+  "CustomThumbnail": false
+}

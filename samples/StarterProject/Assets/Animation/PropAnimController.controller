@@ -1,0 +1,60 @@
+{
+  "Version": 1,
+  "Name": "PropAnimController",
+  "Parameters": [],
+  "Layers": [
+    {
+      "Name": "Base Layer",
+      "Weight": 1,
+      "BlendMode": "Override",
+      "DefaultStateId": 1,
+      "States": [
+        {
+          "Id": 1,
+          "Name": "Animate",
+          "Clip": "920b1c299e694a2e8412f8e17ba0e58b",
+          "Speed": 1,
+          "CycleOffset": 0,
+          "X": 232,
+          "Y": 124,
+          "WriteDefaultValues": true
+        }
+      ],
+      "Transitions": [],
+      "EntryX": 60,
+      "EntryY": 160,
+      "AnyX": 60,
+      "AnyY": 320,
+      "ExitX": 760,
+      "ExitY": 60
+    }
+  ],
+  "GraphPanX": 0,
+  "GraphPanY": 0,
+  "GraphZoom": 1,
+  "BaseLayer": {
+    "Name": "Base Layer",
+    "Weight": 1,
+    "BlendMode": "Override",
+    "DefaultStateId": 1,
+    "States": [
+      {
+        "Id": 1,
+        "Name": "Animate",
+        "Clip": "920b1c299e694a2e8412f8e17ba0e58b",
+        "Speed": 1,
+        "CycleOffset": 0,
+        "X": 232,
+        "Y": 124,
+        "WriteDefaultValues": true
+      }
+    ],
+    "Transitions": [],
+    "EntryX": 60,
+    "EntryY": 160,
+    "AnyX": 60,
+    "AnyY": 320,
+    "ExitX": 760,
+    "ExitY": 60
+  }
+}

@@ -5,7 +5,7 @@ using LinkEngine.Core;
 using LinkEngine.Rendering;
 using LinkEngine.Runtime;
 using LinkEngine.Scene;
-using LinkEngine.UI;
+using Color4 = LinkEngine.UI.Core.UiColor;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
@@ -49,7 +49,6 @@ public sealed partial class EditorApplication : GameWindow
     public RenderPipeline GamePipeline { get; private set; }
     public UiRenderer UiRenderer { get; private set; }
     public FontManager Fonts { get; private set; }
-    public UiContext Ui { get; private set; }
     public TextureCache Textures { get; private set; }
     public EditorOptions Options { get; }
     public int FrameIndex { get; private set; }
@@ -57,7 +56,6 @@ public sealed partial class EditorApplication : GameWindow
     public float Fps { get; private set; }
     public float FrameDelta { get; private set; }
 
-    private readonly UiInputState _uiInput = new();
     private RectF _renderSceneRect, _renderGameRect;
     private bool _renderSceneVisible, _renderGameVisible;
     private int _screenshotFrame = -1;
@@ -66,25 +64,12 @@ public sealed partial class EditorApplication : GameWindow
     private double _fpsAccum; private int _fpsFrames;
     private bool _firstFrameDone;
     private readonly string[] _menus = { "File", "Edit", "Assets", "GameObject", "Animation", "Window", "Help" };
-    private string _openMenuTitle = "";
-    // Last-frame panel rects used by global keyboard shortcuts (UiContext clears its layout registry at BeginFrame)
+    // Last-frame panel rects used by global keyboard shortcuts
     private RectF _lastHierListRect, _lastInspectorRect;
     // GameObject clipboard: detached snapshot templates (JSON-cloned at Copy/Cut time) instantiated with fresh ids on Paste
     private readonly List<GameObject> _objectClipboard = new();
     public int ClipboardObjectCount => _objectClipboard.Count;
     public bool ClipboardHasObjects => _objectClipboard.Count > 0;
-
-    // panel controller objects
-    private HierarchyPanel _hierarchyPanel;
-    private ScenePanel _scenePanel;
-    private InspectorPanel _inspectorPanel;
-    private ProjectPanel _projectPanel;
-    private ConsolePanel _consolePanel;
-    private RenderingPanel _renderingPanel;
-    private AnimatorPanel _animatorPanel;
-    private ShaderGraphPanel _shaderGraphPanel;
-    private PreferencesPanel _preferencesPanel;
-    private TagsAndLayersPanel _tagsPanel;
 
     public EditorApplication(EditorOptions options)
         : base(new GameWindowSettings { UpdateFrequency = 0.0 }, new NativeWindowSettings
@@ -107,12 +92,12 @@ public sealed partial class EditorApplication : GameWindow
 
     /// <summary>Engine input entry point shared by the OS window backend and automation scripts.</summary>
     public InputRouter Input { get; }
-    internal UiInputState UiInput => _uiInput;
 
-    /// <summary>Looks up a widget/panel rectangle recorded during the last rendered frame (see UiContext.RegisterRect).</summary>
+    /// <summary>Looks up a widget/panel rectangle published during the last Paper frame (string id or explicit Name).</summary>
     public bool TryGetRect(string id, out RectF rect)
     {
-        if (Ui != null) return Ui.TryGetRect(id, out rect);
+        var e = _paper.Find(id);
+        if (e.Found) { rect = e.Bounds; return true; }
         rect = default; return false;
     }
 
@@ -137,12 +122,9 @@ public sealed partial class EditorApplication : GameWindow
         GamePipeline = new RenderPipeline(Resources);
         Textures = new TextureCache();
         UiRenderer = new UiRenderer();
-        Fonts = new FontManager(State.StyleConfig.RegularFont, State.StyleConfig.BoldFont, State.StyleConfig.MonoFont, State.StyleConfig.MonoBoldFont);
-        Ui = new UiContext(UiRenderer, Fonts, State.Theme) { };
-        _uiInput.GetClipboard = () => { try { return System.Windows.Forms.Clipboard.GetText() ?? ""; } catch { return ""; } };
-        _uiInput.SetClipboard = s => { try { System.Windows.Forms.Clipboard.SetText(s ?? ""); } catch { } };
+        Fonts = new FontManager(UiRenderer, State.StyleConfig.RegularFont, State.StyleConfig.BoldFont, State.StyleConfig.MonoFont, State.StyleConfig.MonoBoldFont);
         if (Resources.Shaders.LastInitError.Length > 0) State.Hint("Built-in shader error, see Console");
-        RegisterPanels();
+        InitPaperUi();
         State.FocusObjectRequested = FocusObject;
         InitializeSceneAfterLoad();
         ApplyStartupOptions();
@@ -151,50 +133,8 @@ public sealed partial class EditorApplication : GameWindow
         UpdateWindowTitle();
     }
 
-    // clipboard bridge (WinForms clipboard is wired directly in OnLoad through _uiInput.SetClipboard/GetClipboard)
-
-    private void RegisterPanels()
-    {
-        _hierarchyPanel = new HierarchyPanel(this);
-        _scenePanel = new ScenePanel(this);
-        _inspectorPanel = new InspectorPanel(this);
-        _projectPanel = new ProjectPanel(this);
-        _consolePanel = new ConsolePanel(this);
-        _renderingPanel = new RenderingPanel(this);
-        _animatorPanel = new AnimatorPanel(this);
-        _shaderGraphPanel = new ShaderGraphPanel(this);
-        _preferencesPanel = new PreferencesPanel(this);
-        _tagsPanel = new TagsAndLayersPanel(this);
-        State.Workspace.RegisterPanel(new DockPanel { Id = "hierarchy", Title = "Hierarchy", Icon = "hierarchy", Closable = true, Draw = r => _hierarchyPanel.Draw(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "scene", Title = "Scene", Icon = "scene", Closable = false, Draw = r => _scenePanel.DrawScene(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "game", Title = "Game", Icon = "gamepad", Closable = false, Draw = r => _scenePanel.DrawGame(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "inspector", Title = "Inspector", Icon = "inspector", Closable = true, Draw = r => _inspectorPanel.Draw(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "project", Title = "Project", Icon = "folder-open", Closable = true, Draw = r => _projectPanel.Draw(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "console", Title = "Console", Icon = "console", Closable = true, Draw = r => _consolePanel.Draw(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "rendering", Title = "Rendering", Icon = "rendering", Closable = true, Draw = r => _renderingPanel.Draw(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "animator", Title = "Animator", Icon = "animator", Closable = true, Draw = r => _animatorPanel.Draw(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "shadergraph", Title = "Shader Graph", Icon = "shadergraph", Closable = true, Draw = r => _shaderGraphPanel.Draw(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "preferences", Title = "Preferences", Icon = "settings", Closable = true, Draw = r => _preferencesPanel.Draw(Ui, r) });
-        State.Workspace.RegisterPanel(new DockPanel { Id = "tags", Title = "Tags and Layers", Icon = "tag", Closable = true, Draw = r => _tagsPanel.Draw(Ui, r) });
-        BuildDefaultLayout();
-    }
-
     /// <summary>Default workspace: Hierarchy+Console | Scene/Game+Project | Inspector+Rendering.</summary>
-    public void BuildDefaultLayout()
-    {
-        var ws = State.Workspace;
-        ws.DefaultDockLeafId = "center";
-        var left = DockWorkspace.Split(false, (DockWorkspace.Leaf("leftTop", "hierarchy"), 0.56f), (DockWorkspace.Leaf("leftBottom", "console"), 0.44f));
-        var center = DockWorkspace.Split(false, (DockWorkspace.Leaf("center", "scene", "game"), 0.68f), (DockWorkspace.Leaf("centerBottom", "project"), 0.32f));
-        var right = DockWorkspace.Split(false, (DockWorkspace.Leaf("rightTop", "inspector"), 0.64f), (DockWorkspace.Leaf("rightBottom", "rendering"), 0.36f));
-        // symmetric side docks: the Scene/Game column lands on the exact window centre, so the title-bar play group
-        // and the main viewport share one vertical centre line
-        var root = DockWorkspace.Split(true, (left, 0.24f), (center, 0.52f), (right, 0.24f));
-        ws.SetLayout(root);
-        _ = ws.OpenPanel("hierarchy", "leftTop"); _ = ws.OpenPanel("console", "leftBottom");
-        _ = ws.OpenPanel("scene", "center"); _ = ws.OpenPanel("project", "centerBottom");
-        _ = ws.OpenPanel("inspector", "rightTop"); _ = ws.OpenPanel("rendering", "rightBottom");
-    }
+    public void BuildDefaultLayout() => BuildPaperDefaultLayout();
 
     private void InitializeSceneAfterLoad()
     {
@@ -236,9 +176,7 @@ public sealed partial class EditorApplication : GameWindow
         {
             var id = panel.ToLowerInvariant();
             if (id == "preferences") { OpenFloatingPanel("preferences"); continue; }
-            if (id == "animator" && _animatorPanel.CurrentController.IsEmpty) _animatorPanel.OpenFirstAvailable();
-            if (id == "shadergraph" && _shaderGraphPanel.CurrentGraph.IsEmpty) _shaderGraphPanel.OpenFirstAvailable();
-            State.Workspace.OpenPanel(id, "center");
+            OpenPanelById(id);
         }
         foreach (var spec in Options.OpenAssets) OpenAssetSpec(spec);
         if (Options.OpenPreferences) OpenFloatingPanel("preferences");
@@ -255,9 +193,10 @@ public sealed partial class EditorApplication : GameWindow
     {
         int c = spec.IndexOf(':');
         string kind = c > 0 ? spec[..c].ToLowerInvariant() : "panel"; string name = c > 0 ? spec[(c + 1)..] : spec;
-        if (kind == "panel") { State.Workspace.OpenPanel(name.ToLowerInvariant(), "center"); return; }
-        if (kind == "graph") { var a = Db.MainAssets.FirstOrDefault(x => x.Type == AssetType.ShaderGraph && x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)); if (a != null) _shaderGraphPanel.OpenGraph(new AssetRef(a.Guid)); else State.Hint($"Shader graph '{name}' not found"); return; }
-        if (kind == "animator") { var a = Db.MainAssets.FirstOrDefault(x => x.Type == AssetType.AnimatorController && x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)); if (a != null) _animatorPanel.OpenController(new AssetRef(a.Guid)); else State.Hint($"Animator controller '{name}' not found"); return; }
+        if (kind == "panel") { WsOpenPanel(name.ToLowerInvariant(), "center"); return; }
+        if (kind == "graph") { var a = Db.MainAssets.FirstOrDefault(x => x.Type == AssetType.ShaderGraph && x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)); if (a != null) OpenGraphInPanel(new AssetRef(a.Guid)); else State.Hint($"Shader graph '{name}' not found"); return; }
+        if (kind == "animator") { var a = Db.MainAssets.FirstOrDefault(x => x.Type == AssetType.AnimatorController && x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)); if (a != null) OpenAnimatorInPanel(new AssetRef(a.Guid)); else State.Hint($"Animator controller '{name}' not found"); return; }
+        if (kind == "animation") { var a = Db.MainAssets.FirstOrDefault(x => x.Type == AssetType.AnimationClip && x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)); if (a != null) OpenAnimationInPanel(new AssetRef(a.Guid)); else State.Hint($"Animation clip '{name}' not found"); return; }
         if (kind == "asset")
         {
             var a = Db.MainAssets.FirstOrDefault(x => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) ?? Db.AllAssets.FirstOrDefault(x => x.DisplayName.Equals(name, StringComparison.OrdinalIgnoreCase));
@@ -296,7 +235,7 @@ public sealed partial class EditorApplication : GameWindow
         if (_fpsAccum >= 0.25) { Fps = (float)(_fpsFrames / _fpsAccum); _fpsAccum = 0; _fpsFrames = 0; }
         // Gameplay input is only live while the Game tab is active and playing. Set it before cursor-capture edge checks
         // so a click or Esc arriving between frames is visible to IsMousePressed/IsKeyPressed on this update.
-        bool gameInput = State.GameViewActiveTab && !Ui.IsEditing && State.PlayState == PlayState.Playing;
+        bool gameInput = State.GameViewActiveTab && !_paper.IsEditing && State.PlayState == PlayState.Playing;
         InputState.Enabled = gameInput;
         // First-person cursor capture: click the active Game view to lock the pointer, Esc releases it.
         UpdateGameMouseCapture();
@@ -309,7 +248,8 @@ public sealed partial class EditorApplication : GameWindow
         else
         {
             InputState.Enabled = false;
-            if (State.Scene != null) RuntimeWorld.UpdatePreviewAnimators(State.Scene, FrameDelta);
+            if (State.Scene != null) RuntimeWorld.UpdatePreviewAnimators(State.Scene, FrameDelta, go => _pAnimationPanel.SuppressesAnimatorPreview(go));
+            if (State.Scene != null) _pAnimationPanel.TickPreview(State.Scene, FrameDelta);
         }
         State.PruneSelection();
     }
@@ -317,14 +257,14 @@ public sealed partial class EditorApplication : GameWindow
     private void UpdateGameMouseCapture()
     {
         var runtime = State.Runtime;
-        bool fpsPlay = State.PlayState == PlayState.Playing && runtime != null && runtime.HasFirstPerson && State.GameViewActiveTab && !Ui.IsEditing && !Ui.HasPopup;
+        bool fpsPlay = State.PlayState == PlayState.Playing && runtime != null && runtime.HasFirstPerson && State.GameViewActiveTab && !_paper.IsEditing && !_paper.HasBackdrop;
         if (InputState.MouseCaptured)
         {
             // Esc only releases the pointer; it never closes the editor or stops play mode on the same press.
             if (!fpsPlay || State.PlayState != PlayState.Playing || InputState.IsKeyPressed(Key.Escape))
                 SetGameMouseCapture(false);
         }
-        else if (fpsPlay && State.GameViewRect.W > 8 && State.GameViewRect.Contains(_uiInput.Mouse) && InputState.IsMousePressed(Core.MouseButton.Left))
+        else if (fpsPlay && State.GameViewRect.W > 8 && State.GameViewRect.Contains(_paper.PointerPosition) && InputState.IsMousePressed(Core.MouseButton.Left))
         {
             SetGameMouseCapture(true);
         }
@@ -343,11 +283,11 @@ public sealed partial class EditorApplication : GameWindow
             if (!InputState.MouseCaptured && (Options.Automation || CursorState == CursorState.Normal)) return;
             InputState.MouseCaptured = false;
             if (!Options.Automation) CursorState = CursorState.Normal;
-            // After the virtual cursor moved during capture, re-seed both input layers at the Game view centre.
+            // After the virtual cursor moved during capture, re-seed the pointer at the Game view centre.
             if (State.GameViewRect.W > 8)
             {
                 var p = State.GameViewRect.Center;
-                _uiInput.OnMouseMove(p.X, p.Y); InputState.OnMouseMove(p.X, p.Y);
+                InputState.OnMouseMove(p.X, p.Y);
             }
         }
     }
@@ -419,48 +359,7 @@ public sealed partial class EditorApplication : GameWindow
     };
 
     // ================================================================ frame rendering
-    private void RenderEditorFrame()
-    {
-        var fb = FramebufferSize; var client = ClientSize;
-        if (fb.X <= 0 || fb.Y <= 0 || client.X <= 0 || client.Y <= 0) return;
-        float logicalW = client.X, logicalH = client.Y;
-        float pixelRatio = fb.X / logicalW;
-        // ---- offscreen 3D viewports (using last frame's panel rectangles)
-        RenderViewports(fb.X, fb.Y, pixelRatio);
-        // ---- full window UI
-        GL.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
-        GL.Viewport(0, 0, fb.X, fb.Y);
-        var bg = State.Theme.WindowBg;
-        GL.ClearColor(bg.R, bg.G, bg.B, 1f); GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
-        _uiInput.BeginFrame();
-        UiRenderer.Begin((int)logicalW, (int)logicalH, fb.X, fb.Y);
-        Ui.BeginFrame(_uiInput, pixelRatio);
-        State.SceneViewVisible = false; State.GameViewVisible = false; State.SceneViewActiveTab = false; State.GameViewActiveTab = false;
-        DrawEditorUi(logicalW, logicalH);
-        Ui.EndFrame();
-        UiRenderer.End();
-        // remember viewport rects for next frame
-        _renderSceneRect = State.SceneViewRect; _renderSceneVisible = State.SceneViewVisible;
-        _renderGameRect = State.GameViewRect; _renderGameVisible = State.GameViewVisible;
-        if (Ui.TryGetRect("hier_list", out var hlRect)) _lastHierListRect = hlRect;
-        if (Ui.TryGetRect("inspector", out var insRect)) _lastInspectorRect = insRect;
-        // ---- automated capture + per-frame test hook
-        FrameIndex++;
-        Options.FrameScript?.Invoke(FrameIndex);
-        if (_screenshotFrame > 0 && FrameIndex >= _screenshotFrame)
-        {
-            try
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(Options.CapturePath))!);
-                SaveFramebuffer(Options.CapturePath, fb.X, fb.Y);
-                Console.WriteLine($"CAPTURE_SAVED {Options.CapturePath} ({fb.X}x{fb.Y}) frame={FrameIndex} fps={Fps:F1}");
-            }
-            catch (Exception ex) { Console.Error.WriteLine("Capture failed: " + ex); }
-            _screenshotFrame = -1;
-            Close();
-        }
-        SwapBuffers();
-    }
+    private void RenderEditorFrame() => RenderEditorFramePaper();
 
     private void RenderViewports(int fbW, int fbH, float ratio)
     {
@@ -490,208 +389,30 @@ public sealed partial class EditorApplication : GameWindow
         var img = new RawImage(w, h, data); ImageUtil.FlipY(img); ImageUtil.SavePng(path, img);
     }
 
-    // ================================================================ top-level UI chrome
-    private void DrawEditorUi(float w, float h)
-    {
-        var ui = Ui; var t = ui.Theme;
-        // global shortcuts
-        if (!ui.IsEditing)
-        {
-            if (_uiInput.Ctrl && _uiInput.KeyPressed(Key.S)) SaveScene(_uiInput.Shift);
-            if (_uiInput.KeyPressed(Key.F5)) TogglePlay();
-            if (!ui.HasPopup && PointerOverScenePanels())
-            {
-                if (_uiInput.Ctrl && _uiInput.KeyPressed(Key.D)) DuplicateSelection();
-                else if (_uiInput.Ctrl && _uiInput.KeyPressed(Key.C)) CopySelection();
-                else if (_uiInput.Ctrl && _uiInput.KeyPressed(Key.X)) CutSelection();
-                else if (_uiInput.Ctrl && _uiInput.KeyPressed(Key.V)) PasteClipboard();
-                else if (_uiInput.Ctrl && _uiInput.KeyPressed(Key.A)) SelectAllObjects();
-                else if (_uiInput.KeyPressed(Key.Delete)) DeleteSelection();
-            }
-        }
-        ui.PushOwner("chrome", 0);
-        DrawMenuBar(ui, w);
-        var wsBounds = new RectF(0, MenuBarH, w, MathF.Max(50, h - MenuBarH - StatusBarH));
-        State.Workspace.Draw(ui, wsBounds);
-        DrawStatusBar(ui, w, h);
-        if (ShowIconSheet) DrawIconSheet(ui, w, h);
-        ui.PopOwner();
-    }
-
     /// <summary>When true, an overlay card previews the whole vector icon family (used by --demo-ui 20).</summary>
     public bool ShowIconSheet { get; set; }
-
-    private void DrawIconSheet(UiContext ui, float w, float h)
-    {
-        var t = ui.Theme; var names = UiContext.IconNames;
-        const int cols = 10; const float cellW = 100f, cellH = 76f, pad = 26f, headerH = 74f;
-        int rows = (names.Length + cols - 1) / cols;
-        float cardW = MathF.Min(w - 40f, cols * cellW + pad * 2f), cardH = MathF.Min(h - 40f, headerH + rows * cellH + pad);
-        float cx0 = MathF.Round((w - cardW) * 0.5f), cy0 = MathF.Round((h - cardH) * 0.5f);
-        ui.Renderer.DrawRect(0, 0, w, h, new Color4(0.02f, 0.03f, 0.05f, 0.72f));
-        ui.Renderer.DrawShadow(cx0, cy0, cardW, cardH, 14f, 22f, 0.9f);
-        ui.Renderer.DrawRect(cx0, cy0, cardW, cardH, t.PanelBg, 14f);
-        ui.Renderer.DrawStroke(cx0 + 0.5f, cy0 + 0.5f, cardW - 1, cardH - 1, t.BorderStrong, 1f, 14f);
-        ui.Label("Icon set", cx0 + pad, cy0 + 16f, cardW - pad * 2, t.Text, 16f, true);
-        ui.Label("LE Line · 24-grid · 2 px round stroke · every glyph centred on its 24×24 box", cx0 + pad, cy0 + 40f, cardW - pad * 2, t.TextDim, 11.5f, false, true);
-        float gx0 = cx0 + (cardW - cols * cellW) * 0.5f, gy0 = cy0 + headerH;
-        for (int i = 0; i < names.Length; i++)
-        {
-            int c = i % cols, r = i / cols;
-            float cellX = gx0 + c * cellW, cellY = gy0 + r * cellH;
-            if (cellY + cellH > cy0 + cardH) break;
-            ui.DrawIcon(names[i], cellX + cellW * 0.5f - 14f, cellY + 12f, 28f, t.Text);
-            ui.Label(names[i], cellX, cellY + 48f, cellW, t.TextDim, 10.5f, false, true, 1, false);
-        }
-    }
-
-    private void DrawMenuBar(UiContext ui, float w)
-    {
-        var t = ui.Theme; float h = MenuBarH;
-        ui.RegisterRect("chrome.menubar", new RectF(0, 0, w, h));
-        ui.Renderer.DrawRect(0, 0, w, h, t.ToolbarBg);
-        ui.Renderer.DrawRect(0, h - 1, w, 1, t.Border);
-        // menus start at the left edge (no app title / logo), the play group is centred
-        float bx = 12;
-        for (int i = 0; i < _menus.Length; i++)
-        {
-            string title = _menus[i]; float tw = ui.TextWidth(title, 14.5f) + 20; var r = new RectF(bx, 2, tw, h - 4);
-            ui.RegisterRect("menubar." + title, r);
-            bool hover = r.Contains(ui.Input.Mouse) && !ui.HasPopup;
-            if (hover || (_openMenuTitle == title && ui.HasPopup)) ui.Renderer.DrawRect(r.X, r.Y, r.W, r.H, t.Hover, 5f);
-            ui.Label(title, bx + 10, r.Y + (r.H - ui.Fonts.Get(14.5f).LineHeight) * 0.5f, 0, t.Text, 14.5f);
-            if (hover && ui.Input.LeftPressed) { OpenTitleMenu(title, bx, h); _openMenuTitle = title; }
-            bx += tw + 1;
-        }
-        // play / pause / step / stop group centred in the title row
-        const float groupW = 158f, groupH = 24f;
-        float gx = MathF.Round((w - groupW) * 0.5f), gy = (h - groupH) * 0.5f;
-        ui.RegisterRect("chrome.playgroup", new RectF(gx, gy, groupW, groupH));
-        ui.Renderer.DrawRect(gx, gy, groupW, groupH, t.InputBg, 7f);
-        ui.Renderer.DrawStroke(gx + 0.5f, gy + 0.5f, groupW - 1, groupH - 1, t.Border, 1f, 7f);
-        float by = gy + 2f, bh = groupH - 4f;
-        bool playActive = State.PlayState == PlayState.Playing;
-        if (ui.IconButton("tb_play", new RectF(gx + 5, by, 34, bh), "play", playActive, true, playActive ? t.Success : t.Text, 14, State.IsPlaying ? "Stop playing (F5)" : "Play (F5)")) TogglePlay();
-        if (ui.IconButton("tb_pause", new RectF(gx + 41, by, 34, bh), "pause", State.PlayState == PlayState.Paused, State.PlayState != PlayState.Stopped, State.PlayState == PlayState.Paused ? t.Warning : t.Text, 13, "Pause / Resume")) TogglePause();
-        if (ui.IconButton("tb_step", new RectF(gx + 77, by, 34, bh), "step", false, State.PlayState == PlayState.Paused, t.Text, 13, "Step one frame")) StepPlay();
-        if (ui.IconButton("tb_stop", new RectF(gx + 113, by, 34, bh), "stop", false, State.PlayState != PlayState.Stopped, t.Danger, 12, "Stop")) StopPlay();
-        // scene name + dirty marker, right-aligned at the far right of the title row
-        string sceneText = (State.Scene?.Name ?? "No Scene") + (State.Scene?.IsDirty == true ? " *" : "") + (State.IsPlaying ? "   [PLAY MODE]" : "");
-        ui.Label(sceneText, w - 372, 6, 360, State.IsPlaying ? t.Success : t.TextDim, 14f, State.IsPlaying, false, 2);
-    }
-
-    private void OpenTitleMenu(string title, float x, float y)
-    {
-        var t = Ui.Theme; var items = new List<UiMenuItem>();
-        switch (title)
-        {
-            case "File":
-                items.Add(new("New Scene", () => NewScene()) { Icon = "scene", Shortcut = "Ctrl+N" });
-                items.Add(new("Save Scene", () => SaveScene(false)) { Icon = "save", Shortcut = "Ctrl+S" });
-                items.Add(new("Save Scene As…", () => SaveScene(true)) { Icon = "save" });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Open Project Folder", () => { try { Process.Start(new ProcessStartInfo("explorer.exe", State.ProjectRoot) { UseShellExecute = true }); } catch { } }) { Icon = "folder-open" });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Exit", Close) { Icon = "close", Shortcut = "Alt+F4" });
-                break;
-            case "Edit":
-                items.Add(new("Cut", CutSelection) { Icon = "cut", Shortcut = "Ctrl+X", Enabled = State.Selection.Count > 0 });
-                items.Add(new("Copy", CopySelection) { Icon = "copy", Shortcut = "Ctrl+C", Enabled = State.Selection.Count > 0 });
-                items.Add(new("Paste", PasteClipboard) { Icon = "paste", Shortcut = "Ctrl+V", Enabled = ClipboardHasObjects });
-                items.Add(new("Duplicate", DuplicateSelection) { Icon = "duplicate", Shortcut = "Ctrl+D", Enabled = State.Selection.Count > 0 });
-                items.Add(new("Delete", DeleteSelection) { Icon = "trash", Shortcut = "Del", Enabled = State.Selection.Count > 0 });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Select All", SelectAllObjects) { Icon = "check", Shortcut = "Ctrl+A", Enabled = State.Scene?.RootObjects.Count > 0 });
-                items.Add(new("Select None", () => { State.ClearSelection(); State.SelectedAsset = AssetRef.None; }) { Icon = "close", Enabled = State.Selection.Count > 0 });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Preferences…", () => OpenFloatingPanel("preferences")) { Icon = "settings", Shortcut = "Ctrl+," });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Tags and Layers…", () => OpenFloatingPanel("tags")) { Icon = "tag" });
-                break;
-            case "Assets":
-                items.Add(new("Create Material", CreateMaterialAsset) { Icon = "material" });
-                items.Add(new("Create Shader Graph", CreateShaderGraphAsset) { Icon = "shader" });
-                items.Add(new("Create Animator Controller", CreateAnimatorAsset) { Icon = "animator" });
-                items.Add(new("Create Folder", CreateFolderAsset) { Icon = "folder-plus" });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Refresh Assets", () => { Db.Scan(); State.Hint("Assets rescanned"); }) { Icon = "refresh", Shortcut = "Ctrl+R" });
-                items.Add(new("Reimport All", () => { Db.Scan(true); State.Hint("All assets reimported"); }) { Icon = "refresh" });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Open Project in Explorer", () => { try { Process.Start(new ProcessStartInfo("explorer.exe", Path.Combine(State.ProjectRoot, "Assets")) { UseShellExecute = true }); } catch { } }) { Icon = "folder-open" });
-                break;
-            case "GameObject":
-                items.Add(new("Create Empty", () => CreateEmptyObject()) { Icon = "plus" });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("3D Object/Cube", () => CreatePrimitive(BuiltinMesh.Cube, "Cube")) { Icon = "cube" });
-                items.Add(new("3D Object/Sphere", () => CreatePrimitive(BuiltinMesh.Sphere, "Sphere")) { Icon = "sphere" });
-                items.Add(new("3D Object/Plane", () => CreatePrimitive(BuiltinMesh.Plane, "Plane")) { Icon = "grid" });
-                items.Add(new("3D Object/Cylinder", () => CreatePrimitive(BuiltinMesh.Cylinder, "Cylinder")) { Icon = "cube" });
-                items.Add(new("3D Object/Cone", () => CreatePrimitive(BuiltinMesh.Cone, "Cone")) { Icon = "cube" });
-                items.Add(new("3D Object/Torus", () => CreatePrimitive(BuiltinMesh.Torus, "Torus")) { Icon = "sphere" });
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Light/Directional Light", () => CreateLight(LightType.Directional)) { Icon = "sun" });
-                items.Add(new("Light/Point Light", () => CreateLight(LightType.Point)) { Icon = "light" });
-                items.Add(new("Light/Spot Light", () => CreateLight(LightType.Spot)) { Icon = "light" });
-                items.Add(new("Camera", () => CreateCameraObject()) { Icon = "camera" });
-                break;
-            case "Animation":
-                items.Add(new("Animator Panel", () => State.Workspace.OpenPanel("animator", "center")) { Icon = "animator" });
-                items.Add(new("Create Animator Controller", CreateAnimatorAsset) { Icon = "animator" });
-                break;
-            case "Window":
-                foreach (var p in State.Workspace.Panels)
-                {
-                    if (p.Id is "scene" or "game") continue;
-                    var pid = p.Id;
-                    items.Add(new(p.Title, () => { if (State.Workspace.IsPanelOpen(pid)) State.Workspace.ClosePanel(pid); else OpenFloatingOrDock(pid); }) { Icon = p.Icon, Checked = () => State.Workspace.IsPanelOpen(pid) });
-                }
-                items.Add(UiMenuItem.Sep());
-                items.Add(new("Reset Layout", BuildDefaultLayout) { Icon = "refresh" });
-                break;
-            case "Help":
-                items.Add(new("About LinkEngine", () => { State.Workspace.OpenPanel("console", "leftBottom"); Logger.Info("LinkEngine — pure C# game engine. Forward+ OpenGL 4.5 renderer, BEPU physics, shader graph and Unity-style animator.", "Editor"); }) { Icon = "info" });
-                items.Add(new("Controls Cheat Sheet", () => { State.Workspace.OpenPanel("console", "leftBottom"); Logger.Info("Scene: RMB look + WASD/QE fly, Alt+LMB orbit, MMB pan, wheel zoom, F focus, W/E/R/Q tools. Graphs: RMB menu, Space+LMB/Alt+LMB pan, wheel zoom, F fit, Del delete.", "Editor"); }) { Icon = "info" });
-                break;
-        }
-        Ui.OpenMenu(x, y, items, 260);
-    }
-
-    private void OpenFloatingOrDock(string id) => OpenPanelById(id);
 
     /// <summary>Opens a panel by id the same way the Window menu does (animator/shadergraph load their first asset).</summary>
     public void OpenPanelById(string id)
     {
         id = id.ToLowerInvariant();
         if (id == "preferences") { OpenFloatingPanel("preferences"); return; }
-        if (id == "animator" && _animatorPanel.CurrentController.IsEmpty) _animatorPanel.OpenFirstAvailable();
-        if (id == "shadergraph" && _shaderGraphPanel.CurrentGraph.IsEmpty) _shaderGraphPanel.OpenFirstAvailable();
-        State.Workspace.OpenPanel(id, "center");
+        if (id == "animator" && _pAnimatorPanel.CurrentController.IsEmpty) _pAnimatorPanel.OpenFirstAvailable();
+        if (id == "animation" && _pAnimationPanel.CurrentClip.IsEmpty) _pAnimationPanel.OpenFirstAvailable();
+        if (id == "shadergraph" && _pShaderGraphPanel.CurrentGraph.IsEmpty) _pShaderGraphPanel.OpenFirstAvailable();
+        WsOpenPanel(id, "center");
     }
 
     public void OpenFloatingPanel(string id)
     {
-        if (State.Workspace.IsPanelOpen(id)) { State.Workspace.ActivatePanel(id); return; }
+        if (WsIsPanelOpen(id)) { WsActivatePanel(id); return; }
         float w = id == "preferences" ? 760 : 640, h = id == "preferences" ? 720 : id == "tags" ? 700 : 560;
-        State.Workspace.OpenPanelFloating(id, new RectF(ClientSize.X * 0.5f - w * 0.5f, ClientSize.Y * 0.5f - h * 0.5f, w, h));
+        WsOpenPanelFloating(id, new RectF(ClientSize.X * 0.5f - w * 0.5f, ClientSize.Y * 0.5f - h * 0.5f, w, h));
     }
 
-    private void DrawStatusBar(UiContext ui, float w, float h)
-    {
-        var t = ui.Theme; float y = h - StatusBarH;
-        ui.RegisterRect("chrome.statusbar", new RectF(0, y, w, StatusBarH));
-        ui.Renderer.DrawRect(0, y, w, StatusBarH, t.ToolbarBg); ui.Renderer.DrawRect(0, y, w, 1, t.Border);
-        float textY = y + (StatusBarH - ui.Fonts.Get(13f).LineHeight) * 0.5f;
-        ui.Label(State.GetSelectionTitle(), 12, textY, 300, t.TextDim, 13f);
-        ui.Label(State.StatusMessage, 330, textY, w - 760, t.TextDim, 13f);
-        var sr = State.SceneResult?.Stats;
-        string info = State.PlayState switch { PlayState.Playing => "● Playing", PlayState.Paused => "❚❚ Paused", _ => "Edit Mode" };
-        ui.Label(info, w - 730, textY, 100, State.PlayState == PlayState.Playing ? t.Success : (State.PlayState == PlayState.Paused ? t.Warning : t.TextDim), 13f, State.IsPlaying);
-        if (sr != null)
-        {
-            string stats = $"Calls {sr.DrawCalls}   Tris {sr.Triangles:N0}   Lights {sr.LocalLights}   GPU {sr.GpuTotalMs:F2} ms   {(sr.InternalWidth)}×{sr.InternalHeight}";
-            ui.Label(stats, w - 610, textY, 596, t.TextDim, 13f, false, true, 2);
-        }
-    }
+    private void OpenGraphInPanel(AssetRef r) => _pShaderGraphPanel.OpenGraph(r);
+    private void OpenAnimatorInPanel(AssetRef r) => _pAnimatorPanel.OpenController(r);
+    private void OpenAnimationInPanel(AssetRef r) => _pAnimationPanel.OpenClip(r);
 
     // ================================================================ scene / asset operations
     public void OpenScene(string fullPath, bool addHistory = true)
@@ -773,7 +494,7 @@ public sealed partial class EditorApplication : GameWindow
         _sceneSnapshot = SceneSerializer.ToJson(State.Scene); _snapshotValid = true;
         State.Runtime = new RuntimeWorld(State.Scene, Db);
         State.PlayState = PlayState.Playing;
-        State.Workspace.OpenPanel("game", "center"); State.Workspace.ActivatePanel("game");
+        WsOpenPanel("game", "center"); WsActivatePanel("game");
         State.Hint("Play mode started");
     }
     public void TogglePause()
@@ -864,8 +585,8 @@ public sealed partial class EditorApplication : GameWindow
         if (parent == null) { var fp = State.SceneCamera.FocusPoint; go.Position = fp + new Vector3(0, type == LightType.Directional ? 5f : 2.2f, 0); }
         var l = go.AddComponent<Light>(); l.Type = type;
         if (type == LightType.Directional) { l.Intensity = 1.5f; go.Transform.LookAt(go.Position + MathUtil.SafeNormalize(new Vector3(0.35f, -0.75f, -0.55f)), Vector3.UnitY); }
-        else if (type == LightType.Point) { l.Intensity = 1.4f; l.Range = 7f; l.Color = new Color4(1f, 0.72f, 0.4f, 1f); }
-        else { l.Intensity = 1.6f; l.Range = 10f; l.SpotAngle = 42f; l.InnerSpotAngle = 24f; l.Color = new Color4(0.55f, 0.8f, 1f, 1f); go.Transform.LookAt(go.Position + Vector3.Normalize(new Vector3(0.2f, -0.8f, -0.5f)), Vector3.UnitY); }
+        else if (type == LightType.Point) { l.Intensity = 1.4f; l.Range = 7f; l.Color = new LinkEngine.Core.Color4(1f, 0.72f, 0.4f, 1f); }
+        else { l.Intensity = 1.6f; l.Range = 10f; l.SpotAngle = 42f; l.InnerSpotAngle = 24f; l.Color = new LinkEngine.Core.Color4(0.55f, 0.8f, 1f, 1f); go.Transform.LookAt(go.Position + Vector3.Normalize(new Vector3(0.2f, -0.8f, -0.5f)), Vector3.UnitY); }
         State.SelectSingle(go); State.SelectedAsset = AssetRef.None; State.Scene.NotifyHierarchyChanged();
         return go;
     }
@@ -880,7 +601,7 @@ public sealed partial class EditorApplication : GameWindow
     /// <summary>True while the pointer is over a panel whose content supports GameObject editing shortcuts.</summary>
     private bool PointerOverScenePanels()
     {
-        var m = _uiInput.Mouse;
+        var m = _paper.PointerPosition;
         if (_lastHierListRect.W > 0 && _lastHierListRect.Contains(m)) return true;
         if (_renderSceneVisible && _renderSceneRect.W > 8 && _renderSceneRect.Contains(m)) return true;
         if (_lastInspectorRect.W > 0 && _lastInspectorRect.Contains(m)) return true;
@@ -982,7 +703,7 @@ public sealed partial class EditorApplication : GameWindow
     public string CurrentProjectFolder()
     {
         var info = Db.GetInfo(State.SelectedAsset); if (info != null && info.RelativeFolder.StartsWith("Assets")) return info.RelativeFolder;
-        return _projectPanel?.CurrentFolder ?? "Assets";
+        return _pProjectPanel?.CurrentFolder ?? "Assets";
     }
     public void CreateMaterialAsset()
     {
@@ -994,18 +715,22 @@ public sealed partial class EditorApplication : GameWindow
     public void CreateShaderGraphAsset()
     {
         var g = ShaderGraphTemplates.CreateEmpty("NewShaderGraph"); var r = Db.CreateShaderGraph(CurrentProjectFolder(), "NewShaderGraph", g);
-        State.SelectedAsset = r; State.Hint("Shader Graph created"); RefreshProjectAndInspector(); _shaderGraphPanel.OpenGraph(r);
+        State.SelectedAsset = r; State.Hint("Shader Graph created"); RefreshProjectAndInspector(); OpenGraphInPanel(r);
     }
     public void CreateAnimatorAsset()
     {
-        var r = Db.CreateAnimatorController(CurrentProjectFolder(), "NewAnimatorController"); State.SelectedAsset = r; State.Hint("Animator Controller created"); RefreshProjectAndInspector(); _animatorPanel.OpenController(r);
+        var r = Db.CreateAnimatorController(CurrentProjectFolder(), "NewAnimatorController"); State.SelectedAsset = r; State.Hint("Animator Controller created"); RefreshProjectAndInspector(); OpenAnimatorInPanel(r);
+    }
+    public void CreateAnimationClipAsset()
+    {
+        var r = Db.CreateAnimationClip(CurrentProjectFolder(), "NewAnimationClip"); State.SelectedAsset = r; State.Hint("Animation Clip created"); RefreshProjectAndInspector(); OpenAnimationInPanel(r);
     }
     public void CreateFolderAsset()
     {
         string folder = CurrentProjectFolder(); string name = folder == "Assets" ? "NewFolder" : Path.GetFileName(folder) + "_New";
         var rel = Db.CreateFolder(folder, "New Folder"); State.Hint("Folder created: " + rel); RefreshProjectAndInspector();
     }
-    public void RefreshProjectAndInspector() { _projectPanel?.Invalidate(); }
+    public void RefreshProjectAndInspector() => _pProjectPanel?.Invalidate();
 
     /// <summary>
     /// Pings an asset in the Project panel: reveals its folder and highlights the card. The Inspector is deliberately
@@ -1013,8 +738,8 @@ public sealed partial class EditorApplication : GameWindow
     /// </summary>
     public void LocateAssetInProject(AssetRef r)
     {
-        _projectPanel?.Locate(r);
-        State.Workspace.OpenPanel("project", "centerBottom"); State.Workspace.ActivatePanel("project");
+        _pProjectPanel?.Locate(r);
+        WsOpenPanel("project", "centerBottom"); WsActivatePanel("project");
     }
 
     public void FocusObject(GameObject go)
@@ -1030,7 +755,7 @@ public sealed partial class EditorApplication : GameWindow
         Acc(go);
         if (!b.IsValid) { b.Encapsulate(go.Position - new Vector3(0.8f)); b.Encapsulate(go.Position + new Vector3(0.8f)); }
         State.SceneCamera.FocusBounds(b);
-        State.Workspace.ActivatePanel("scene");
+        WsActivatePanel("scene");
     }
 
     public void OpenAsset(AssetRef r, string locateInPanelOnly = null)
@@ -1040,9 +765,10 @@ public sealed partial class EditorApplication : GameWindow
         switch (info.Type)
         {
             case AssetType.Scene: OpenScene(info.FullPath); break;
-            case AssetType.ShaderGraph: _shaderGraphPanel.OpenGraph(new AssetRef(info.Guid)); break;
-            case AssetType.AnimatorController: _animatorPanel.OpenController(new AssetRef(info.Guid)); break;
-            case AssetType.Material: case AssetType.Model: case AssetType.Texture: case AssetType.AnimationClip: case AssetType.Mesh: break;
+            case AssetType.ShaderGraph: OpenGraphInPanel(new AssetRef(info.Guid)); break;
+            case AssetType.AnimatorController: OpenAnimatorInPanel(new AssetRef(info.Guid)); break;
+            case AssetType.AnimationClip: OpenAnimationInPanel(new AssetRef(info.Guid)); break;
+            case AssetType.Material: case AssetType.Model: case AssetType.Texture: case AssetType.Mesh: break;
         }
     }
 }

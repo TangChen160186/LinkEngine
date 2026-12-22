@@ -29,9 +29,11 @@ public static class AnimatorBinding
             foreach (var track in clip.Tracks)
             {
                 var kind = AnimPropertyTarget.PropertyToKind(track.Property);
-                if (kind == null || string.IsNullOrEmpty(track.Path)) continue;
-                if (!seen.Add((track.Path, kind.Value))) continue;
-                targets.Add(CreateTarget(go, track.Path, kind.Value));
+                if (kind == null) continue;
+                // an empty path addresses the Animator's own GameObject (Unity semantics)
+                string path = track.Path ?? "";
+                if (!seen.Add((path, kind.Value))) continue;
+                targets.Add(CreateTarget(go, path, kind.Value));
             }
         }
 

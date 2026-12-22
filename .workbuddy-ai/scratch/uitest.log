@@ -40,6 +40,13 @@ UI PASS: assets.animation-clips-are-standalone
 UI PASS: inspector.add-component-opens-browser
 UI PASS: inspector.add-component-search-filters
 UI PASS: inspector.add-component-adds-skinned-mesh-renderer
+UI PASS: animation.panel-opens-with-dope-sheet
+UI PASS: animation.add-property-popup-opens
+UI PASS: animation.add-property-creates-track
+UI PASS: animation.key-click-selects-key
+UI PASS: animation.key-value-field-edits
+UI PASS: animation.key-value-commit-updates-preview
+UI PASS: animation.edit-auto-saves-to-anim-asset
 UI PASS: dropdown.opens-from-press
 UI PASS: dropdown.item-selection-applies
 UI PASS: dropdown.preset-restored
@@ -202,5 +209,5 @@ UI PASS: dock.drop-on-guide-right-docks-panel
 UI PASS: dock.tab-context-menu-opens
 UI PASS: dock.context-menu-float-creates-window
 UI PASS: dock.release-away-from-guide-keeps-floating
-UI SUMMARY: 204 passed, 0 failed
+UI SUMMARY: 211 passed, 0 failed
 RESULT: PASS

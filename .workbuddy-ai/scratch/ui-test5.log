@@ -1,0 +1,481 @@
+UI PASS: titlebar.no-legacy-toolbar-row
+UI PASS: titlebar.play-group-centered-on-title-row
+UI PASS: titlebar.menus-start-at-left-edge
+UI PASS: layout.center-column-symmetric-and-centered
+UI PASS: hierarchy.add-button-opens-create-menu
+DBG tag hover=False pressed=False lm=(-1162.7,87.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: hierarchy.create-menu-cube-creates-object
+UI PASS: hierarchy.create-menu-fires-once
+DBG tag hover=False pressed=False lm=(-1259.7,17.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.quick-click-opens-menu
+DBG tag hover=False pressed=False lm=(-438.7,-48.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: popup.outside-click-closes
+DBG tag hover=False pressed=False lm=(-673.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene-toolbar.local-space-toggle
+DBG tag hover=False pressed=False lm=(-673.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene-toolbar.local-space-toggle-restore
+DBG tag hover=False pressed=False lm=(-791.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene-toolbar.rotate-tool-selects
+DBG tag hover=False pressed=False lm=(-821.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene-toolbar.move-tool-selects
+DBG tag hover=False pressed=False lm=(55.5,27.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: inspector.active-checkbox-toggles
+DBG tag hover=False pressed=False lm=(55.5,27.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: inspector.active-checkbox-restores
+DBG tag hover=False pressed=False lm=(228.6,24.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: inspector.name-field-click-enters-edit
+UI PASS: inspector.name-field-receives-typed-text
+UI PASS: inspector.name-field-commits-on-enter
+DBG tag hover=False pressed=False lm=(179.2,161.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: inspector.numeric-click-enters-edit
+UI PASS: inspector.numeric-typed-value-commits
+UI PASS: inspector.header-is-icon-checkbox-name
+UI PASS: inspector.component-enabled-checkbox-after-title
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=True lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI FAIL: inspector.tag-popup-opens
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI FAIL: inspector.tag-popup-selects-second-tag  (widget 'popup.root' was not laid out)
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=True pressed=False lm=(262.6,61.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(262.6,92.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI FAIL: inspector.layer-popup-opens
+UI FAIL: inspector.layer-popup-selects-second-layer  (widget 'popup.root' was not laid out)
+DBG tag hover=False pressed=False lm=(-1211.2,-48.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: tagsmenu.edit-menu-opens
+DBG tag hover=False pressed=False lm=(-1100.0,238.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: tagsmenu.tags-and-layers-opens-panel
+DBG tag hover=False pressed=False lm=(-679.6,410.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: tags.add-tag-adds-to-registry
+DBG tag hover=False pressed=False lm=(-552.4,403.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: tags.delete-tag-removes-from-registry
+DBG tag hover=False pressed=False lm=(-138.6,103.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: tags.close-button-closes-window
+UI PASS: inspector.skinned-renderer-has-mesh-field
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG tag hover=False pressed=False lm=(257.6,298.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=True lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI FAIL: inspector.mesh-field-click-opens-dropdown
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG tag hover=False pressed=False lm=(-438.7,-48.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-438.7,-48.0) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: inspector.mesh-dropdown-closes-on-outside-click
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG tag hover=False pressed=False lm=(257.6,298.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=True lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG tag hover=False pressed=False lm=(257.6,298.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=True lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: inspector.mesh-field-double-click-locates-asset
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: inspector.locate-keeps-inspector-on-object
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: inspector.renderer-shows-material-slots-only
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: inspector.renderer-sections-always-visible
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: assets.animation-clips-are-standalone
+DBG asset smr_mesh rawOver=True hover=True left=False lm=(257.6,298.5) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG tag hover=False pressed=False lm=(196.6,519.2) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: inspector.add-component-opens-browser
+DBG tag hover=False pressed=False lm=(160.0,283.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: inspector.add-component-search-filters
+DBG tag hover=False pressed=False lm=(158.0,319.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: inspector.add-component-adds-skinned-mesh-renderer
+UI PASS: animation.panel-opens-with-unity-layout
+DBG tag hover=False pressed=False lm=(-734.3,88.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.add-property-popup-opens
+DBG tag hover=False pressed=False lm=(-691.4,152.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.add-property-search-focus
+UI PASS: animation.add-property-search-filters
+UI PASS: animation.add-property-search-clears
+DBG tag hover=False pressed=False lm=(-691.4,191.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.add-property-creates-track
+DBG tag hover=False pressed=False lm=(-587.2,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(-587.2,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.key-double-click-opens-editor
+DBG tag hover=False pressed=False lm=(-471.2,201.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.key-value-field-edits
+UI PASS: animation.key-value-commit-updates-preview
+UI PASS: animation.key-popup-escape-closes
+DBG tag hover=False pressed=False lm=(-299.6,46.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.ruler-scrub-snaps-to-frame
+DBG tag hover=False pressed=False lm=(-693.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.previous-frame-steps-back
+DBG tag hover=False pressed=False lm=(-633.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.next-frame-steps-forward
+DBG tag hover=False pressed=False lm=(-723.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.first-frame-jumps-to-zero
+DBG tag hover=False pressed=False lm=(-603.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.last-frame-jumps-to-end
+DBG tag hover=False pressed=False lm=(-299.6,46.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.ruler-scrub-back-to-middle
+DBG tag hover=False pressed=False lm=(-544.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.frame-field-edits
+UI PASS: animation.frame-field-sets-playhead
+DBG tag hover=False pressed=False lm=(-299.6,46.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.ruler-scrub-reset-middle
+DBG tag hover=False pressed=False lm=(-827.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.preview-toggle-off
+DBG tag hover=False pressed=False lm=(-827.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.preview-toggle-on
+DBG tag hover=False pressed=False lm=(-663.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.play-button-starts-preview
+UI PASS: animation.play-advances-playhead
+DBG tag hover=False pressed=False lm=(-663.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.play-button-pauses-preview
+DBG tag hover=False pressed=False lm=(-299.6,46.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.ruler-scrub-before-add
+DBG tag hover=False pressed=False lm=(-615.2,46.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.add-key-at-playhead
+DBG tag hover=False pressed=False lm=(-281.6,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.box-select-selects-keys
+DBG tag hover=False pressed=False lm=(-301.6,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.group-drag-retimes-selection
+UI PASS: animation.group-drag-keys-shifted-together
+DBG tag hover=False pressed=False lm=(-763.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.record-toggle-on
+UI PASS: animation.record-keys-edit-at-playhead
+DBG tag hover=False pressed=False lm=(-763.4,16.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.record-toggle-off
+UI PASS: animation.record-creates-new-track
+DBG tag hover=False pressed=False lm=(-645.7,105.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.property-checkbox-disables-track
+DBG tag hover=False pressed=False lm=(-613.2,105.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.property-remove-button-deletes-track
+DBG tag hover=False pressed=False lm=(-765.3,45.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.clip-menu-opens
+DBG tag hover=False pressed=False lm=(-762.4,249.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.clip-settings-opens
+DBG tag hover=False pressed=False lm=(-838.9,174.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+DBG tag hover=False pressed=False lm=(-685.4,109.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.clip-name-field-edits
+UI PASS: animation.clip-settings-popup-closes
+UI PASS: animation.clip-settings-autosave
+DBG tag hover=False pressed=False lm=(-765.3,45.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.clip-menu-reopens
+DBG tag hover=False pressed=False lm=(-762.4,249.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.clip-settings-reopens
+DBG tag hover=False pressed=False lm=(-720.4,225.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.preview-target-dropdown-opens
+DBG tag hover=False pressed=False lm=(-720.4,257.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.preview-target-dropdown-selects
+DBG tag hover=False pressed=False lm=(-277.6,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(-277.6,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.double-click-row-adds-key
+DBG tag hover=False pressed=False lm=(-301.6,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(-301.6,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.key-popup-opens-for-delete
+DBG tag hover=False pressed=False lm=(-185.6,290.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: animation.key-popup-delete-removes-key
+DBG tag hover=False pressed=False lm=(-731.4,594.9) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.curves-tab-shows-curves
+DBG tag hover=False pressed=False lm=(-821.4,594.9) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.dopesheet-tab-restores-keys
+UI PASS: animation.tab-context-menu-opens
+DBG tag hover=False pressed=False lm=(-537.2,0.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.panel-floats-in-window
+DBG tag hover=False pressed=False lm=(-368.4,114.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.floating-key-click-selects
+DBG tag hover=False pressed=False lm=(-512.2,114.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.floating-property-row-click-works
+DBG tag hover=False pressed=False lm=(-392.2,81.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.floating-ruler-scrub-works
+DBG tag hover=False pressed=False lm=(-41.9,19.5) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: animation.floating-panel-docks-back
+DBG tag hover=False pressed=False lm=(134.8,661.7) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: dropdown.opens-from-press
+DBG tag hover=False pressed=False lm=(134.8,693.2) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: dropdown.item-selection-applies
+DBG tag hover=False pressed=False lm=(134.8,661.7) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(134.8,743.2) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: dropdown.preset-restored
+DBG tag hover=False pressed=False lm=(-1211.2,-48.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: menubar.edit-menu-opens
+DBG tag hover=False pressed=False lm=(-1100.0,164.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: menubar.select-none-clears-selection
+UI PASS: menubar.file-menu-opens
+UI PASS: menubar.outside-click-closes-popup
+UI PASS: dock.game-tab-activates
+UI PASS: dock.scene-tab-activates
+UI PASS: dock.splitter-drag-resizes-columns
+UI PASS: checkbox.rendering-hdr-toggles
+UI PASS: checkbox.rendering-hdr-restores
+UI PASS: checkbox.local-lights-toggles
+UI PASS: checkbox.local-lights-restores
+UI PASS: hierarchy.wheel-scrolls-list-to-top
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.row-click-selects
+UI PASS: hierarchy.row-selection-has-inspector
+DBG tag hover=False pressed=False lm=(-841.4,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.active-toggle-deactivates-row
+DBG tag hover=False pressed=False lm=(-841.4,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.active-toggle-reactivates-row
+DBG tag hover=False pressed=False lm=(-1265.7,47.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(-1265.7,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(-1265.7,85.2) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.model-objects-have-bone-children
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-1054.1,66.4) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: hierarchy.collapsed-row-shows-next-root
+DBG tag hover=False pressed=False lm=(-1265.7,104.1) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-1265.7,104.1) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+DBG tag hover=False pressed=False lm=(-1054.1,104.1) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.collapsed-root-list-order
+DBG tag hover=False pressed=False lm=(-1265.7,123.1) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(-1265.7,141.9) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(-1054.1,160.8) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.collapsed-list-exposes-main-camera
+DBG tag hover=False pressed=False lm=(-1054.1,47.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.click-selects-root
+UI PASS: hierarchy.down-key-moves-to-next-row
+UI PASS: hierarchy.up-key-moves-to-previous-row
+UI PASS: hierarchy.right-key-expands-row
+UI PASS: hierarchy.left-key-jumps-to-parent
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-1054.1,66.4) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: hierarchy.left-key-collapses-row
+DBG tag hover=False pressed=False lm=(-1043.1,17.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-1043.1,17.0) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: hierarchy.search-filters-to-matches
+DBG tag hover=False pressed=False lm=(-835.4,17.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-835.4,17.0) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: hierarchy.search-clear-button-restores-tree
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-1054.1,66.4) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: hierarchy.click-selects-for-rename
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-1054.1,66.4) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: hierarchy.click-again-enters-inline-rename
+UI PASS: hierarchy.inline-rename-commits
+DBG tag hover=False pressed=False lm=(-1054.1,85.2) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-1054.1,85.2) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=False
+UI PASS: hierarchy.drag-reorders-siblings
+DBG tag hover=False pressed=False lm=(-1054.1,160.8) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.drop-into-row-reparents
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.drop-into-row-expands-parent
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.drag-out-above-parent-moves-to-root
+DBG tag hover=False pressed=False lm=(-1265.7,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+DBG tag hover=False pressed=False lm=(-1054.1,47.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.drag-out-row0-is-ground
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.drag-out-row1-is-environment
+DBG tag hover=False pressed=False lm=(-1054.1,141.9) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.multi-select-first-row
+UI PASS: hierarchy.multi-select-ctrl-adds-row
+UI PASS: hierarchy.multi-select-ctrl-adds-third
+UI PASS: hierarchy.multi-select-drag-into-row-parents-group
+UI PASS: hierarchy.multi-select-keeps-group-selected
+UI PASS: hierarchy.drag-to-empty-area-moves-to-root
+DBG tag hover=False pressed=False lm=(-1054.1,66.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.select-env-before-root-create
+DBG tag hover=False pressed=False lm=(-1259.7,17.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.plus-menu-with-selection-opens
+DBG tag hover=False pressed=False lm=(-1162.7,87.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+DBG asset smr_mesh rawOver=False hover=False left=True lm=(-1162.7,87.0) rect=(142.0,285.0,231.3,27.0) openFor=False hasBackdrop=True
+UI PASS: hierarchy.plus-menu-creates-at-root-with-selection
+UI PASS: hierarchy.context-menu-opens-on-row
+UI PASS: hierarchy.context-create-cube-child
+DBG tag hover=False pressed=False lm=(-1054.1,85.2) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: hierarchy.context-create-expands-parent
+UI PASS: hierarchy.context-menu-opens-on-child
+DBG tag hover=False pressed=False lm=(-932.1,291.2) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: hierarchy.context-create-empty-child
+UI PASS: scene.actor-icons-visible-without-selection
+UI PASS: scene.click-mesh-selects-object
+DBG tag hover=False pressed=False lm=(-538.2,56.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.click-empty-space-clears-selection
+UI PASS: scene.click-mesh-reselects-object
+DBG tag hover=False pressed=False lm=(-791.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.view-tool-hides-gizmo
+DBG tag hover=False pressed=False lm=(-731.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.rotate-tool-shows-rings-only
+DBG tag hover=False pressed=False lm=(-701.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.scale-tool-shows-scale-handles-only
+DBG tag hover=False pressed=False lm=(-671.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.transform-tool-shows-combined-gizmo
+UI PASS: scene.hotkey-e-selects-rotate
+UI PASS: scene.hotkey-r-selects-scale
+UI PASS: scene.hotkey-y-selects-transform
+UI PASS: scene.hotkey-w-selects-move
+DBG tag hover=False pressed=False lm=(-494.7,321.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.move-gizmo-drag-translates-along-x
+DBG tag hover=False pressed=False lm=(-562.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-toggle-enables-move-snap
+DBG tag hover=False pressed=False lm=(-494.7,321.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.move-gizmo-snap-quantizes-to-0.25
+DBG tag hover=False pressed=False lm=(-562.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-toggle-off-for-rotate
+DBG tag hover=False pressed=False lm=(-731.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.rotate-tool-selects-for-drag
+DBG tag hover=False pressed=False lm=(-359.4,348.8) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.rotate-gizmo-drag-rotates-about-y
+DBG tag hover=False pressed=False lm=(-562.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-toggle-enables-rotate-snap
+DBG tag hover=False pressed=False lm=(-359.4,348.8) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.rotate-gizmo-snap-quantizes-to-15deg
+DBG tag hover=False pressed=False lm=(-562.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-toggle-off-for-scale
+DBG tag hover=False pressed=False lm=(-613.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.local-space-toggle-on-for-local-drag
+DBG tag hover=False pressed=False lm=(-761.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.move-tool-selects-for-local-drag
+DBG tag hover=False pressed=False lm=(-356.6,348.2) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.local-move-drag-follows-object-axis
+DBG tag hover=False pressed=False lm=(-613.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.local-space-toggle-off-restores-global
+DBG tag hover=False pressed=False lm=(-701.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.scale-tool-selects-for-drag
+DBG tag hover=False pressed=False lm=(-494.7,321.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.scale-gizmo-drag-scales-x-axis
+DBG tag hover=False pressed=False lm=(-671.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.transform-tool-selects-for-uniform-scale
+DBG tag hover=False pressed=False lm=(-408.7,321.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.transform-center-drag-uniform-scales
+UI PASS: scene.unselected-light-icon-visible-without-range
+UI PASS: scene.click-light-icon-selects-light
+DBG tag hover=False pressed=False lm=(-761.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.move-tool-selects-for-light-edit
+DBG tag hover=False pressed=False lm=(-494.7,321.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.light-gizmo-drag-edits-light-position
+UI PASS: scene.unselected-camera-icon-visible-without-frustum
+UI PASS: scene.click-camera-icon-selects-camera
+DBG tag hover=False pressed=False lm=(-494.7,321.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.camera-gizmo-drag-edits-camera-position
+UI PASS: scene.toolbar-docked-above-viewport
+UI PASS: scene.toolbar-has-all-scene-controls
+UI PASS: scene.toolbar-controls-laid-out-left-to-right
+UI PASS: scene.toolbar-camera-info-in-toolbar
+UI PASS: scene.hud-orientation-gizmo-at-top
+UI PASS: scene.stats-overlay-aligned-far-left
+UI PASS: scene.stats-overlay-default-on-inside-viewport
+DBG tag hover=False pressed=False lm=(-53.0,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.stats-toggle-hides-overlay
+DBG tag hover=False pressed=False lm=(-53.0,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.stats-toggle-shows-overlay
+UI PASS: scene.snap-settings-readout-visible
+DBG tag hover=False pressed=False lm=(-484.1,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-settings-click-opens-popup
+DBG tag hover=False pressed=False lm=(-370.4,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: scene.snap-move-field-click-enters-edit
+UI PASS: scene.snap-move-field-commits-new-increment
+DBG tag hover=False pressed=False lm=(-761.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: scene.snap-settings-popup-closes-on-outside-click
+DBG tag hover=False pressed=False lm=(-562.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-custom-toggle-on
+DBG tag hover=False pressed=False lm=(-494.7,321.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-move-uses-edited-0.35-increment
+DBG tag hover=False pressed=False lm=(-562.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-custom-toggle-off
+DBG tag hover=False pressed=False lm=(-484.1,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.snap-settings-reopen-popup
+DBG tag hover=False pressed=False lm=(-370.4,79.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: scene.snap-move-field-reedit
+UI PASS: scene.snap-move-field-restores-default
+DBG tag hover=False pressed=False lm=(-761.4,18.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=True
+UI PASS: scene.snap-settings-popup-closed
+UI PASS: tooltip.not-shown-before-delay
+UI PASS: tooltip.shown-after-hover-delay
+UI PASS: tooltip.hides-when-pointer-leaves
+UI PASS: tooltip.snap-settings-shows-current-increments
+UI PASS: tooltip.camera-info-shows-camera-help
+UI PASS: tooltip.button-shows-stats-description
+DBG tag hover=False pressed=False lm=(-317.3,321.4) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: scene.ctrl-click-multi-select
+UI PASS: clipboard.copy-multiple-objects
+UI PASS: clipboard.paste-multiple-objects-at-root
+UI PASS: clipboard.cut-multiple-objects-removes-originals
+UI PASS: clipboard.paste-after-cut-restores-objects
+UI PASS: clipboard.delete-key-removes-multi-selection
+UI PASS: clipboard.copy-single-object
+UI PASS: clipboard.paste-under-single-selection-creates-child
+UI PASS: clipboard.delete-pasted-child
+UI PASS: clipboard.duplicate-multiple-objects
+UI PASS: clipboard.duplicate-multiple-cleanup
+UI PASS: clipboard.select-all-selects-multiple-roots
+DBG tag hover=False pressed=False lm=(-1211.2,-48.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: edit-menu.shows-edit-and-clipboard-items
+DBG tag hover=False pressed=False lm=(-1100.0,15.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: edit-menu.copy-item-copies-selection
+DBG tag hover=False pressed=False lm=(-1211.2,-48.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: edit-menu.reopens-for-paste
+DBG tag hover=False pressed=False lm=(-1100.0,43.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI FAIL: edit-menu.paste-item-creates-child-of-selected
+UI PASS: edit-menu.paste-child-cleanup
+UI PASS: project.tree-click-navigates
+UI PASS: project.refresh-button-hints
+UI PASS: console.clear-button-clears-log
+UI PASS: preferences.edit-menu-opens
+DBG tag hover=False pressed=False lm=(-1100.0,201.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: preferences.menu-opens-floating-window
+UI PASS: preferences.style-page-has-controls
+DBG tag hover=False pressed=False lm=(-300.6,221.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: preferences.preset-light-applies-palette-and-accent
+DBG tag hover=False pressed=False lm=(-153.3,221.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: preferences.preset-high-contrast-applies
+DBG tag hover=False pressed=False lm=(-595.1,221.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: preferences.preset-graphite-restores
+DBG tag hover=False pressed=False lm=(-613.7,316.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: preferences.accent-swatch-applies
+DBG tag hover=False pressed=False lm=(-286.7,316.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: preferences.hex-field-applies-on-submit
+DBG tag hover=False pressed=False lm=(-649.7,316.0) rect=(142.0,48.0,241.3,27.0) root=(1278.7,63.0) backdrop=False
+UI PASS: preferences.accent-swatch-restores
+UI PASS: preferences.reset-restores-defaults
+UI PASS: preferences.fonts-page-opens
+UI PASS: preferences.font-field-commits-path
+UI PASS: preferences.font-reset-restores-default
+UI PASS: preferences.back-to-style-page
+UI PASS: preferences.close-button-closes-window
+UI PASS: playmode.play-button-starts-play
+UI PASS: playmode.pause-button-pauses
+UI PASS: playmode.pause-button-resumes
+UI PASS: playmode.stop-button-stops
+UI PASS: dock.detach-tab-by-dragging-out-leaves-floating
+UI PASS: dock.drag-over-leaf-shows-five-way-guide
+UI PASS: dock.drop-on-guide-right-docks-panel
+UI PASS: dock.tab-context-menu-opens
+UI PASS: dock.context-menu-float-creates-window
+UI PASS: dock.release-away-from-guide-keeps-floating
+UI SUMMARY: 253 passed, 6 failed
+RESULT: FAIL

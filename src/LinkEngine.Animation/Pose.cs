@@ -105,6 +105,8 @@ public static class PoseSampler
     /// <summary>Evaluates one track at <paramref name="time"/>; properties without keys keep the target's default value.</summary>
     public static AnimValue SampleTrack(AnimPropertyTrackData track, AnimPropertyKind kind, float time, AnimPropertyTarget target)
     {
+        if (track == null || !track.Enabled)
+            return new AnimValue { Vector = target.DefaultVector, Rotation = target.DefaultRotation };
         if (kind == AnimPropertyKind.LocalRotation)
             return new AnimValue { Rotation = track.RotationKeys.Count > 0 ? SampleQuaternion(track.RotationKeys, time, target.DefaultRotation) : target.DefaultRotation };
         return new AnimValue { Vector = track.VectorKeys.Count > 0 ? SampleVector(track.VectorKeys, time, target.DefaultVector) : target.DefaultVector };
