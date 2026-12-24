@@ -14,8 +14,9 @@
     <ProjectReference Include="..\LinkEngine.Physics\LinkEngine.Physics.csproj" />
     <ProjectReference Include="..\LinkEngine.Scene\LinkEngine.Scene.csproj" />
     <ProjectReference Include="..\LinkEngine.Runtime\LinkEngine.Runtime.csproj" />
-    <ProjectReference Include="..\..\ui\LinkEngine.UI.Core\LinkEngine.UI.Core.csproj" />
-    <ProjectReference Include="..\..\ui\LinkEngine.UI.Paper\LinkEngine.UI.Paper.csproj" />
+    <ProjectReference Include="..\..\ui\LinkEngine.UI.Foundation\LinkEngine.UI.Foundation.csproj" />
+    <ProjectReference Include="..\..\ui\LinkEngine.UI.Trellis\LinkEngine.UI.Trellis.csproj" />
+    <ProjectReference Include="..\..\ui\LinkEngine.UI.Trellis.Workspace\LinkEngine.UI.Trellis.Workspace.csproj" />
     <ProjectReference Include="..\..\ui\LinkEngine.UI.Text\LinkEngine.UI.Text.csproj" />
     <ProjectReference Include="..\..\ui\LinkEngine.UI.OpenGL\LinkEngine.UI.OpenGL.csproj" />
     <PackageReference Include="OpenTK" Version="4.9.4" />

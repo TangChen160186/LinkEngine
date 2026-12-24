@@ -5,6 +5,9 @@ using LinkEngine.Editor;
 using LinkEngine.Rendering;
 using LinkEngine.Runtime;
 using LinkEngine.Scene;
+using LinkEngine.UI.Foundation;
+using LinkEngine.UI.OpenGL;
+using LinkEngine.UI.Text;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
@@ -71,9 +74,9 @@ public static class PlayerHost
         using var pipeline = new RenderPipeline(resources);
         var world = new RuntimeWorld(scene, db) { FixedDeltaTime = EngineTime.FixedDeltaTime };
         var blit = new ScreenBlit();
-        using var hudRenderer = new UiRenderer();
-        using var hudFonts = new FontManager(hudRenderer, FontManager.FallbackFont(false), FontManager.FallbackFont(true), @"C:\Windows\Fonts\consola.ttf", @"C:\Windows\Fonts\consolab.ttf");
-        var hudList = new UiDrawList();
+        using var hudBackend = new UiBackend();
+        using var hudFonts = new FontManager(hudBackend, FontManager.FallbackFont(false), FontManager.FallbackFont(true), @"C:\Windows\Fonts\consola.ttf", @"C:\Windows\Fonts\consolab.ttf");
+        var hudBuffer = new UiFrameBuffer(); var hudPainter = new UiPainter();
 
         InputState.Reset(); InputState.Enabled = true; InputState.MouseCaptured = false;
         window.MouseDown += e => InputState.OnMouseDown(ConvertMouseButton(e.Button));
@@ -118,10 +121,11 @@ public static class PlayerHost
             blit.Draw(result.OutputTextureId, fw, fh);
             if (world.HasFirstPerson)
             {
-                var hudSurface = new UiSurfaceInfo(fw, fh, fw, fh);
-                hudList.Begin(hudSurface);
-                FpsHudRenderer.Draw(hudList, hudFonts, new RectF(0, 0, fw, fh), world.Hud);
-                hudRenderer.Render(hudList, hudSurface);
+                var hudSurface = new UiSurface(fw, fh, fw, fh);
+                hudBuffer.Begin(hudSurface);
+                hudPainter.Begin(hudBuffer, hudFonts, BuiltInIcons.EnsureDefault());
+                FpsHudRenderer.Draw(hudPainter, new RectF(0, 0, fw, fh), world.Hud);
+                hudBackend.Render(hudBuffer, hudSurface);
             }
 
             statTimer += args.Time;

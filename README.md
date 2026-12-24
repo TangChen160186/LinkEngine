@@ -22,15 +22,17 @@ src/
   LinkEngine.Editor             唯一可执行程序：编辑器 + 播放器 + 自测 + 截图/演示（Main(args) -> App.Run(args)）
                                 Automation/  按帧脚本、输入注入机器人、--ui-test/--input-test/--player-test、--demo-ui
                                 SelfTests/   72 个逻辑自检用例（内置 xunit 兼容垫片，--selftest 无窗口运行）
-ui/                             通用 Paper UI 套件（解决方案文件夹 UI，详见 ui/README.md；不依赖引擎/图形后端/窗口）
-  LinkEngine.UI.Core            契约与基元：UiColor/UiRect/UiKey/UiMouseButton/UiDrawList（帧显示列表）/IUiRenderer（单方法 Render）/UiSdfBatcher/IUiFontProvider/UiIconRegistry/LE Line 内置图标数据 BuiltInIcons
-  LinkEngine.UI.Paper           Paper UI 框架（参考 Prowl PaperUI，仅依赖 Core）：PaperUi 自有输入设备 + 即时元素树 UiBuilder + UiLayoutTree/UnitValue 布局 + 状态样式/过渡 + 控件 + 纯元素 overlay + PaperTheme + PaperDockWorkspace（见 ui/LinkEngine.UI.Paper/README.md）
+ui/                             通用 Trellis UI 套件（解决方案文件夹 UI，详见 ui/README.md；不依赖引擎/图形后端/窗口）
+  LinkEngine.UI.Foundation      零依赖契约层：UiColor/UiRect/UiEdges/UiKey/UiMouseButton/UiModifiers/UiCursor、UiFrameBuffer（帧命令缓冲）、IUiBackend（单方法 Render）/IUiTextureService/UiSurface、UiPainter、IUiFont/IFontProvider、UiIconRegistry + BuiltInIcons（LE Line 图标族）
+  LinkEngine.UI.Trellis         自研保留模式 UI 框架：UiRuntime（输入→绑定→Tick→布局→绘制→区域发布）、Widget/Panel 布局协议、StackPanel/WrapPanel/GridPanel/FreePanel/ScrollView/KeyedList/KeyedWrap、OverlayService、UiTheme、Anim、TextEdit、控件（Button/IconButton/Checkbox/Slider/ProgressBar/TextField/NumericField/Dropdown/Label）、MenuPopup、Dialogs（见 ui/LinkEngine.UI.Trellis/README.md；使用文档 Wiki：ui/LinkEngine.UI.Trellis/wiki/Home.md）
+  LinkEngine.UI.Trellis/wiki    Trellis 使用文档（GitHub Wiki 风格 16 篇：快速开始/核心概念/布局/控件/自定义控件/主题/输入/浮层/文本图标/渲染后端/Dock/测试/FAQ/API 速查，入口 Home.md，侧边栏 _Sidebar.md）
+  LinkEngine.UI.Trellis.Workspace  Dock 模块：DockWorkspace（分割树/标签井/分割条/浮动窗口/五向停靠引导/布局 JSON）
   LinkEngine.UI.Text            TrueType 字形图集 FontManager/UiFont（StbTrueTypeSharp，经 IUiTextureService 上传）
-  LinkEngine.UI.OpenGL          OpenGL 4.5 后端 UiRenderer（消费 UiDrawList + 纹理服务，仅 OpenTK）
-  LinkEngine.UI.Paper.Tests     无窗口测试（233 项断言：布局/样式过渡/事件/控件/overlay/文本/主题/Dock/编辑器语义色）
-  LinkEngine.UI.Paper.Gallery   独立可执行示例：Paper 组件画廊（OpenGL 窗口，--state default|menu|dialog|light，支持 --capture 截图）
-  LinkEngine.UI.Paper.Demo      独立可执行示例：Paper Assets 资产库小应用（--state default|menu|delete|about|light，支持 --capture 截图）
-  Shared/PaperAppHost.cs        Gallery/Demo 共用的最小 OpenGL 宿主（GameWindow + UiRenderer + FontManager + 直连 PaperUi 输入设备 + PNG 捕获）
+  LinkEngine.UI.OpenGL          OpenGL 4.5 后端 UiBackend（SDF 批渲染，消费 UiFrameBuffer + 纹理服务，仅 OpenTK）
+  LinkEngine.UI.Trellis.Tests   无窗口测试（134 项断言：布局/控件/运行时/TextEdit/主题动画/Dock）
+  LinkEngine.UI.Trellis.Gallery 独立可执行示例：Trellis 组件画廊（OpenGL 窗口，--state default|menu|dialog|light，支持 --capture 截图）
+  LinkEngine.UI.Trellis.Demo    独立可执行示例："Trellis Assets" 资产库小应用（--state default|menu|delete|about|light，支持 --capture 截图）
+  Shared/UiAppHost.cs           Gallery/Demo 共用的最小 OpenGL 宿主（UiAppWindow：UiRuntime + UiBackend + FontManager + PNG 捕获）
 samples/
   StarterProject               开箱即用的示例工程（Fox 骨骼动画角色、PBR/全息材质、第三人称 Playground 与第一人称 FPSRange 场景）
 docs/                          架构与使用文档
@@ -39,9 +41,9 @@ docs/                          架构与使用文档
 ### 依赖方向（自上而下，无环）
 
 ```
-Editor  →  Paper, UI.Core, UI.Text, UI.OpenGL, Runtime, Rendering, Scene, Animation, Physics, Assets, Core   （含播放器/测试/自动化；全部面板与 Dock 运行在 Paper 上）
-Paper.Gallery / Paper.Demo → Paper, UI.OpenGL, UI.Text, Core（+ OpenTK）  （独立示例宿主，不依赖 Editor）
-Paper   →  Core               （仅依赖 Core；Text/OpenGL 后端由宿主接线）
+Editor  →  Trellis, Trellis.Workspace, Foundation, UI.Text, UI.OpenGL, Runtime, Rendering, Scene, Animation, Physics, Assets, Core   （含播放器/测试/自动化；全部面板与 Dock 运行在 Trellis 上）
+Trellis.Gallery / Trellis.Demo → Trellis, Trellis.Workspace, Foundation, UI.OpenGL, UI.Text（+ OpenTK）  （独立示例宿主，不依赖 Editor）
+Trellis → Foundation；Trellis.Workspace → Trellis, Foundation   （UI 套件不引用引擎类型；Text/OpenGL 后端由宿主接线）
 Runtime →  Rendering, Scene, Animation, Physics, Assets, Core
 Scene   →  Animation, Physics, Assets, Core
 Rendering → Assets, Core      （不引用 Scene：通过 RenderSceneSnapshot 解耦）
@@ -82,9 +84,9 @@ EXE --player --project samples/StarterProject --scene FPSRange
 # 截图 / 演示状态（全程无需手动操作窗口）
 EXE --project samples/StarterProject --scene Playground --demo-ui 3 --capture out.png --frames 30
 
-# Paper UI 独立示例（两个独立可执行工程，不依赖编辑器）
-dotnet run --project ui/LinkEngine.UI.Paper.Gallery -- --state default
-dotnet run --project ui/LinkEngine.UI.Paper.Demo -- --state default
+# Trellis UI 独立示例（两个独立可执行工程，不依赖编辑器）
+dotnet run --project ui/LinkEngine.UI.Trellis.Gallery -- --state default
+dotnet run --project ui/LinkEngine.UI.Trellis.Demo -- --state default
 ```
 
 其中 `EXE = src/LinkEngine.Editor/bin/Debug/net11.0-windows/LinkEngine.Editor.exe`，也可用
@@ -176,18 +178,18 @@ dotnet run --project ui/LinkEngine.UI.Paper.Demo -- --state default
 
 ![FPSRange gameplay](docs/images/fps-range.png)
 
-![Paper UI gallery — standalone LinkEngine.UI.Paper.Gallery](docs/images/paper-ui-gallery.png)
+![Trellis UI gallery — standalone LinkEngine.UI.Trellis.Gallery](docs/images/paper-ui-gallery.png)
 
-![Paper UI demo — standalone LinkEngine.UI.Paper.Demo ("Paper Assets")](docs/images/paper-ui-demo.png)
+![Trellis UI demo — standalone LinkEngine.UI.Trellis.Demo ("Trellis Assets")](docs/images/paper-ui-demo.png)
 
-上图分别为独立示例工程 `LinkEngine.UI.Paper.Gallery`（组件画廊）与 `LinkEngine.UI.Paper.Demo`（Paper Assets 资产库小应用）的整窗截图，两者只依赖 `LinkEngine.UI.Paper`/Core/Text/OpenGL，不经过编辑器。
+上图分别为独立示例工程 `LinkEngine.UI.Trellis.Gallery`（组件画廊）与 `LinkEngine.UI.Trellis.Demo`（Trellis Assets 资产库小应用）的整窗截图，两者只依赖 `LinkEngine.UI.Trellis`/Workspace/Foundation/Text/OpenGL，不经过编辑器。
 
 ### 3.5 编辑器
 
-- **Paper UI 框架 `LinkEngine.UI.Paper`**（`ui/LinkEngine.UI.Paper/README.md`）：参考 Prowl 的 PaperUI 设计——框架自己持有输入设备（`SetResolution/SetPointerPosition/SetPointerButton/SetPointerWheel/SetKey/AddInputCharacter/SetModifiers`，每帧 `BeginFrame(dt)/EndFrame()`），流式 `UiBuilder` 构造即时元素树（`Box/Row/Column/Grid/Overlay` 容器、稳定 ID、`using (...Enter())` 作用域、`MoveToRoot()`），`UnitValue` 复合单位（px/%/Grow/Auto/Shrink）+ 一次遍历的 `UiLayoutTree`（Flex 主轴分配与冻结、Wrap、Grid、Overlay、绝对锚定、裁剪/滚动），声明式样式与 `Normal/Hovered/Active/Focused/If` 状态链、逐属性 `Transition` 过渡、`AnimateFloat/Bool/Color` 辅助、冒泡事件（点击/双击/右键/拖拽状态机/滚轮/键盘/文本/焦点/Tab）、`Name/Find` 元素查找与 `PublishNamedRect`、语义属性 `PaperTheme`（Graphite/Midnight/HighContrast/Light 预设 + Dock/编辑器语义色 + `WithAccent`）、overlay 全部是普通元素（`Backdrop` 护盾、`PopupPanel`、`MenuItem`、`Dropdown`、Tooltip；没有弹窗管理器/菜单队列）、内置控件（Button/IconButton/Checkbox·Switch/Slider/ProgressBar/TextField/NumericField/Dropdown/Scroll/Label）与 Paper 原生 Dock 工作区 `PaperDockWorkspace`（分栏/标签页/浮动窗口/五向引导），仍输出同一份 `UiDrawList`。**编辑器本体完全运行在 Paper 上**：`EditorApplication.Paper.cs` 构成外壳，`Paper/*.cs` 为全部面板，`EditorStyleConfig` 经 `EditorPaperTheme.Create` 映射为 `PaperTheme`。框架另附两个独立可执行示例工程（解决方案文件夹 UI，共用 `ui/Shared/PaperAppHost.cs` 最小 OpenGL 宿主）：`LinkEngine.UI.Paper.Gallery`（组件画廊：控件、状态样式、过渡与动画、列表，`--state default|menu|dialog|light`）与 `LinkEngine.UI.Paper.Demo`（Paper Assets 资产库：菜单栏、搜索、换行网格、Inspector、对话框、快捷键、主题切换，`--state default|menu|delete|about|light`）；两者均支持 `--capture out.png --frames N` 隐藏窗口截图，且不依赖 `LinkEngine.Editor`。无窗口测试 `dotnet run --project ui/LinkEngine.UI.Paper.Tests`（233 项断言）。
+- **Trellis UI 框架（概览 `ui/LinkEngine.UI.Trellis/README.md`，完整使用文档 Wiki `ui/LinkEngine.UI.Trellis/wiki/Home.md`）**：自研保留模式框架——`Widget` 持久对象树，`UiRuntime.RunFrame(dt)` 固定管线（输入队列 → 拉取绑定 → Tick → 布局 → 悬停/提示 → 绘制 → 区域发布）；`Measure/Arrange` 约束布局与 `Length = Auto/Px/Percent/Fill`；`StackPanel/WrapPanel/GridPanel/FreePanel/ScrollView/KeyedList/KeyedWrap`；`UiPainter → UiFrameBuffer → IUiBackend` 单方法绘制契约（OpenGL 后端 SDF 批渲染）；`OverlayService`（Dismissable/Modal/Passive/Window、锚点/翻转/夹取/显式矩形/焦点恢复）；`UiTheme` 语义色 + 预设（Graphite/Midnight/HighContrast/Light）+ `WithAccent/InkOn`；控件（Button/IconButton/Checkbox/Slider/ProgressBar/TextField/NumericField/Dropdown/Label）、`MenuPopup`、`Dialogs`；独立 Dock 模块 `LinkEngine.UI.Trellis.Workspace`（分割树/标签井/分割条拖动/标签拖出浮动窗口/五向停靠引导/布局 JSON 序列化）。**编辑器本体完全运行在 Trellis 上**：`EditorApplication.Trellis.cs` 构成外壳（菜单栏/播放组/状态栏/快捷键/图标总览），`Trellis/*.cs` 为全部面板，`EditorStyleConfig` 经 `EditorTheme.Create` 映射为 `UiTheme`。框架另附两个独立可执行示例工程（共用 `ui/Shared/UiAppHost.cs` 最小宿主）：`LinkEngine.UI.Trellis.Gallery`（`--state default|menu|dialog|light`）与 `LinkEngine.UI.Trellis.Demo`（Trellis Assets 资产库，`--state default|menu|delete|about|light`），均支持 `--capture out.png --frames N`，不依赖 `LinkEngine.Editor`。无窗口测试 `dotnet run --project ui/LinkEngine.UI.Trellis.Tests`（134 项断言）。
 - 自研渲染：16 float/顶点 SDF 批处理（圆角矩形、软阴影、描边、纹理、R8 字形、纯色三角统一批次），StbTrueTypeSharp 动态字形图集（默认 16 号 Segoe UI，可配置字体）。
 - 图标：统一 **LE Line 图标族**（24×24 网格、2 单位圆头描边、3..21 光学居中，全部数据化定义，可注册自定义图标，`--demo-ui 20` 可预览整套）。
-- Dock 工作区（`PaperDockWorkspace`）：默认布局左右侧栏等宽（各 24%）、中央 Scene/Game 栏 52%，中央视口与标题栏播放控制组同轴位于窗口正中心；可拖拽分割条、标签拖出为跟随鼠标的浮动窗口、投放方向提示（左/右/上/下/中心箭头 + 文字胶囊 + 预览高亮）、浮动窗口标题栏拖动/双击回停靠/停靠按钮/关闭/右下角缩放。
+- Dock 工作区（`DockWorkspace`）：默认布局左右侧栏等宽（各 24%）、中央 Scene/Game 栏 52%，中央视口与标题栏播放控制组同轴位于窗口正中心；可拖拽分割条、标签拖出为跟随鼠标的浮动窗口、投放方向提示（左/右/上/下/中心箭头 + 文字胶囊 + 预览高亮）、浮动窗口标题栏拖动/双击回停靠/停靠按钮/关闭/右下角缩放。
 - 面板：Hierarchy、Scene、Game、Inspector、Project、Console、Rendering、Animator、Animation、Shader Graph、Preferences、Tags and Layers。
 - 主题风格：Graphite / Midnight / Light / High Contrast 预设、强调色、字号、圆角、密度，实时生效并保存到 `ProjectSettings/EditorStyle.json`；渲染设置保存到 `ProjectSettings/RenderSettings.json`。
 - 场景编辑（对齐 Unity）：Scene 面板顶部是固定在视口上方的 Unity 风格工具栏行（不遮挡 3D 画面）——左侧 Q/W/E/R/Y 工具（View/Move/Rotate/Scale/Transform 组合）、Local/Global、Snap 吸附开关与 Snap 增量显示框（默认 0.25 m / 15° / 0.1，点击弹出 `Snap increments` 设置窗分别编辑 Move/Rotate/Scale 增量）、Gizmos/Grid/光照热力图开关，右侧相机信息（`FOV …° · x, y, z`，播放时带 `PLAYING/PAUSED` 徽章）与 Stats 开关；所有面板控件悬停约 0.35 s 显示 tooltip；视口内 HUD 位于顶部：最左侧（左上角）为 Statistics 面板（FPS、Draw calls、Triangles、local lights、GPU、pass 链，由工具栏 Stats 开关控制），右上角为方向指示器（带 Persp 标签），光照复杂度热力图开启时图例在左上角 Statistics 下方；视口左键点选（图标优先 + 网格三角形精确射线，Ctrl/Shift 加选构成多选、空点清选）；Hierarchy/Scene/Inspector 支持全局编辑快捷键与 Edit 菜单：Ctrl+C / Ctrl+X / Ctrl+V 复制 / 剪切 / 粘贴（整组含子级与组件，选中单一对象时粘贴为其子级，否则粘贴到根，粘贴后自动选中新对象）、Ctrl+D 复制、Ctrl+A 全选根对象、Delete 删除；选中对象绘制橙色网格轮廓线（silhouette，非包围盒）与 Transform Gizmo（箭头/平面方块、三轴圆环+视角环、轴方块/中心统一缩放）；相机/灯光图标始终显示可点选，其范围（灯光范围球/聚光锥、相机视锥）与碰撞体线框仅选中时显示，选中后可直接在 Scene 中用 Gizmo 编辑；RMB 飞行、Alt+LMB 环绕、MMB 平移、滚轮缩放、F 聚焦；打开场景时场景相机自动对齐主相机。
@@ -218,8 +220,8 @@ dotnet run --project ui/LinkEngine.UI.Paper.Demo -- --state default
 ## 5. 测试与自动化验证
 
 编辑器只有一个可执行程序，不另建测试工程：逻辑自检、交互回归、截图与演示全部经由命令行开关驱动，
-详见 [docs/Automation.md](docs/Automation.md)。UI 套件自带独立无窗口测试工程 `ui/LinkEngine.UI.Paper.Tests`（233 项），
-Paper 的两个可执行示例工程（`LinkEngine.UI.Paper.Gallery` / `LinkEngine.UI.Paper.Demo`）各有 `--state` / `--capture` 参数。
+详见 [docs/Automation.md](docs/Automation.md)。UI 套件自带独立无窗口测试工程 `ui/LinkEngine.UI.Trellis.Tests`（134 项），
+Trellis 的两个可执行示例工程（`LinkEngine.UI.Trellis.Gallery` / `LinkEngine.UI.Trellis.Demo`）各有 `--state` / `--capture` 参数。
 
 ```
 LinkEngine.Editor.exe --selftest        # 逻辑用例，无窗口
@@ -227,8 +229,8 @@ LinkEngine.Editor.exe --input-test      # 输入状态机回归
 LinkEngine.Editor.exe --ui-test         # 编辑器 UI 交互回归（注入输入 + TryGetRect 定位控件）
 LinkEngine.Editor.exe --player-test     # 第一人称玩法回归
 LinkEngine.Editor.exe --demo-ui 8 --capture demo8.png --frames 30
-dotnet run --project ui/LinkEngine.UI.Paper.Gallery -- --state dialog --capture gallery.png --frames 40
-dotnet run --project ui/LinkEngine.UI.Paper.Demo    -- --state delete --capture demo.png --frames 40
+dotnet run --project ui/LinkEngine.UI.Trellis.Gallery -- --state dialog --capture gallery.png --frames 40
+dotnet run --project ui/LinkEngine.UI.Trellis.Demo    -- --state delete --capture demo.png --frames 40
 ```
 
 覆盖：数学约定（Compose/Decompose、LookRotation、欧拉角往返、四元数层级组合、透视投影、射线/三角形/Bounds、Transform 层级与新对象父子关系）、`InputState` 边沿/鼠标增量/滚轮跨帧语义、BC1/BC3/BC5 编解码与法线重建、ShaderGraph 各模板与 pass 编译产物、资产库导入/重导入/索引稳定性/依赖/重命名删除/场景缩略图生成器/模型子资产、AnimatorRuntime（状态切换、循环时间、触发器等、Mute、CrossFade、RootMotion、姿态混合与叠加）、BEPU 物理（落体静止、射线、运动学、逐刚体摩擦覆盖、移除）、RuntimeWorld 无头玩法模拟（行走、撞墙、跳跃、推箱子、Rotator、运动学刚体）、第一人称玩法（移动/冲刺/跳跃/FOV、每帧单次鼠标视角、捕获点击不误开火、射击/击杀/计分/自动与手动换弹/靶标重生、动态刚体冲量、FPSRange 场景资产/视模/枪口闪光集成）、RenderGraph 裁剪与副作用 pass。

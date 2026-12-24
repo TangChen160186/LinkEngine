@@ -1,6 +1,6 @@
 {
-  "Preset": "HighContrast",
-  "AccentHex": "#F2A93B",
+  "Preset": "Graphite",
+  "AccentHex": "#4C9AFF",
   "FontSize": 16,
   "CornerRadius": 1,
   "Density": 0.9,

@@ -2,10 +2,10 @@
   <PropertyGroup>
     <RootNamespace>LinkEngine.UI.OpenGL</RootNamespace>
     <AssemblyName>LinkEngine.UI.OpenGL</AssemblyName>
-    <Description>OpenGL 4.5 Core SDF-batched backend for the LinkEngine Paper UI toolkit (OpenTK only, independent of the engine renderer).</Description>
+    <Description>OpenGL 4.5 Core SDF-batched backend for the Trellis UI framework (OpenTK only, independent of the engine renderer).</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\LinkEngine.UI.Core\LinkEngine.UI.Core.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Foundation\LinkEngine.UI.Foundation.csproj" />
     <PackageReference Include="OpenTK" Version="4.9.4" />
   </ItemGroup>
 </Project>

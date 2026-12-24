@@ -1,16 +1,14 @@
 using System.Numerics;
 using LinkEngine.Core;
-using LinkEngine.UI.Core;
-using LinkEngine.UI.Paper;
+using LinkEngine.UI.Foundation;
 
 namespace LinkEngine.Editor;
 
 /// <summary>
 /// Single input entry point of the editor. The OS window backend (EditorApplication.OnMouse*/OnKey*) and automation
-/// scripts both dispatch through this class, so an injected event travels the exact same path as a real one:
-/// latched into the engine input state and forwarded to the Paper UI input device, then resolved by the framework's
-/// hit-testing, focus and callback logic on the next frame. Engine key/mouse enums are translated to the UI layer's
-/// own enums here — the engine core and the UI layer share no input types.
+/// scripts both dispatch through this class, so an injected event travels the exact same path as a real one: latched
+/// into the engine input state and queued into the Trellis runtime, then routed by the framework's hit testing,
+/// capture, focus and shortcut logic on the next frame. Engine enums are translated to UI layer enums here.
 /// </summary>
 public sealed class InputRouter
 {
@@ -20,7 +18,7 @@ public sealed class InputRouter
 
     internal InputRouter(EditorApplication app) { _app = app; }
 
-    private PaperUi Paper => _app.Paper;
+    private UiRuntime Runtime => _app.Ui;
 
     private static Dictionary<Key, UiKey> BuildKeyMap()
     {
@@ -36,7 +34,7 @@ public sealed class InputRouter
     /// <summary>Moves the pointer to a logical client-space position.</summary>
     public void SetMouse(Vector2 pos)
     {
-        Paper?.SetPointerPosition(pos.X, pos.Y);
+        Runtime?.SetPointerPosition(pos.X, pos.Y);
         InputState.OnMouseMove(pos.X, pos.Y);
     }
 
@@ -44,20 +42,20 @@ public sealed class InputRouter
 
     public void MouseDown(MouseButton btn)
     {
-        Paper?.SetPointerButton(ToUiButton(btn), true);
+        Runtime?.SetPointerButton(ToUiButton(btn), true);
         InputState.OnMouseDown(btn);
     }
 
     public void MouseUp(MouseButton btn)
     {
-        Paper?.SetPointerButton(ToUiButton(btn), false);
+        Runtime?.SetPointerButton(ToUiButton(btn), false);
         InputState.OnMouseUp(btn);
     }
 
     /// <summary>Wheel delta; positive dy scrolls content up (wheel away from the user). dx is the horizontal wheel.</summary>
     public void Scroll(float dy, float dx = 0f)
     {
-        Paper?.SetPointerWheel(dy, dx);
+        Runtime?.SetPointerWheel(dy, dx);
         InputState.OnScroll(dx, dy);
     }
 
@@ -66,7 +64,7 @@ public sealed class InputRouter
         if (key == Key.Unknown) return;
         UpdateModifiers(key, true);
         var uk = ToUiKey(key);
-        if (uk != UiKey.Unknown) Paper?.SetKey(uk, true);
+        if (uk != UiKey.Unknown) Runtime?.SetKey(uk, true);
         InputState.OnKeyDown(key);
     }
 
@@ -75,7 +73,7 @@ public sealed class InputRouter
         if (key == Key.Unknown) return;
         UpdateModifiers(key, false);
         var uk = ToUiKey(key);
-        if (uk != UiKey.Unknown) Paper?.SetKey(uk, false);
+        if (uk != UiKey.Unknown) Runtime?.SetKey(uk, false);
         InputState.OnKeyUp(key);
     }
 
@@ -83,16 +81,16 @@ public sealed class InputRouter
     public void Text(string text)
     {
         if (string.IsNullOrEmpty(text)) return;
-        Paper?.AddInputCharacter(text);
+        Runtime?.AddInputCharacter(text);
     }
 
     public void SetModifiers(bool shift, bool ctrl, bool alt)
     {
         _shift = shift; _ctrl = ctrl; _alt = alt;
-        Paper?.SetModifiers(_shift, _ctrl, _alt);
+        Runtime?.SetModifiers(_shift, _ctrl, _alt);
     }
 
-    public Vector2 MousePosition => Paper != null ? Paper.PointerPosition : Vector2.Zero;
+    public Vector2 MousePosition => Runtime != null ? Runtime.PointerPosition : Vector2.Zero;
 
     private void UpdateModifiers(Key key, bool down)
     {
@@ -103,6 +101,6 @@ public sealed class InputRouter
             case Key.LeftAlt: case Key.RightAlt: _alt = down; break;
             default: return;
         }
-        Paper?.SetModifiers(_shift, _ctrl, _alt);
+        Runtime?.SetModifiers(_shift, _ctrl, _alt);
     }
 }

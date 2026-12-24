@@ -5,7 +5,6 @@ using LinkEngine.Core;
 using LinkEngine.Rendering;
 using LinkEngine.Runtime;
 using LinkEngine.Scene;
-using Color4 = LinkEngine.UI.Core.UiColor;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
@@ -47,7 +46,6 @@ public sealed partial class EditorApplication : GameWindow
     public RenderResourceManager Resources { get; private set; }
     public RenderPipeline ScenePipeline { get; private set; }
     public RenderPipeline GamePipeline { get; private set; }
-    public UiRenderer UiRenderer { get; private set; }
     public FontManager Fonts { get; private set; }
     public TextureCache Textures { get; private set; }
     public EditorOptions Options { get; }
@@ -93,11 +91,10 @@ public sealed partial class EditorApplication : GameWindow
     /// <summary>Engine input entry point shared by the OS window backend and automation scripts.</summary>
     public InputRouter Input { get; }
 
-    /// <summary>Looks up a widget/panel rectangle published during the last Paper frame (string id or explicit Name).</summary>
+    /// <summary>Looks up a widget/panel rectangle published during the last Trellis frame (widget Name or explicit region id).</summary>
     public bool TryGetRect(string id, out RectF rect)
     {
-        var e = _paper.Find(id);
-        if (e.Found) { rect = e.Bounds; return true; }
+        if (_ui != null && _ui.TryGetRect(id, out rect)) return true;
         rect = default; return false;
     }
 
@@ -121,10 +118,10 @@ public sealed partial class EditorApplication : GameWindow
         ScenePipeline = new RenderPipeline(Resources);
         GamePipeline = new RenderPipeline(Resources);
         Textures = new TextureCache();
-        UiRenderer = new UiRenderer();
-        Fonts = new FontManager(UiRenderer, State.StyleConfig.RegularFont, State.StyleConfig.BoldFont, State.StyleConfig.MonoFont, State.StyleConfig.MonoBoldFont);
+        _uiBackend = new UiBackend();
+        Fonts = new FontManager(_uiBackend, State.StyleConfig.RegularFont, State.StyleConfig.BoldFont, State.StyleConfig.MonoFont, State.StyleConfig.MonoBoldFont);
         if (Resources.Shaders.LastInitError.Length > 0) State.Hint("Built-in shader error, see Console");
-        InitPaperUi();
+        InitTrellisUi();
         State.FocusObjectRequested = FocusObject;
         InitializeSceneAfterLoad();
         ApplyStartupOptions();
@@ -134,7 +131,7 @@ public sealed partial class EditorApplication : GameWindow
     }
 
     /// <summary>Default workspace: Hierarchy+Console | Scene/Game+Project | Inspector+Rendering.</summary>
-    public void BuildDefaultLayout() => BuildPaperDefaultLayout();
+    public void BuildDefaultLayout() => BuildTrellisDefaultLayout();
 
     private void InitializeSceneAfterLoad()
     {
@@ -209,7 +206,7 @@ public sealed partial class EditorApplication : GameWindow
     protected override void OnUnload()
     {
         try { StopPlayInternal(false); } catch { }
-        Resources?.Dispose(); ScenePipeline?.Dispose(); GamePipeline?.Dispose(); UiRenderer?.Dispose(); Fonts?.Dispose(); Textures?.Dispose();
+        Resources?.Dispose(); ScenePipeline?.Dispose(); GamePipeline?.Dispose(); _uiBackend?.Dispose(); Fonts?.Dispose(); Textures?.Dispose();
         _clock.Stop();
         base.OnUnload();
     }
@@ -235,7 +232,7 @@ public sealed partial class EditorApplication : GameWindow
         if (_fpsAccum >= 0.25) { Fps = (float)(_fpsFrames / _fpsAccum); _fpsAccum = 0; _fpsFrames = 0; }
         // Gameplay input is only live while the Game tab is active and playing. Set it before cursor-capture edge checks
         // so a click or Esc arriving between frames is visible to IsMousePressed/IsKeyPressed on this update.
-        bool gameInput = State.GameViewActiveTab && !_paper.IsEditing && State.PlayState == PlayState.Playing;
+        bool gameInput = State.GameViewActiveTab && _ui != null && !_ui.IsEditing && State.PlayState == PlayState.Playing;
         InputState.Enabled = gameInput;
         // First-person cursor capture: click the active Game view to lock the pointer, Esc releases it.
         UpdateGameMouseCapture();
@@ -248,8 +245,8 @@ public sealed partial class EditorApplication : GameWindow
         else
         {
             InputState.Enabled = false;
-            if (State.Scene != null) RuntimeWorld.UpdatePreviewAnimators(State.Scene, FrameDelta, go => _pAnimationPanel.SuppressesAnimatorPreview(go));
-            if (State.Scene != null) _pAnimationPanel.TickPreview(State.Scene, FrameDelta);
+            if (State.Scene != null) RuntimeWorld.UpdatePreviewAnimators(State.Scene, FrameDelta, go => _animationPanel.SuppressesAnimatorPreview(go));
+            if (State.Scene != null) _animationPanel.TickPreview(State.Scene, FrameDelta);
         }
         State.PruneSelection();
     }
@@ -257,14 +254,14 @@ public sealed partial class EditorApplication : GameWindow
     private void UpdateGameMouseCapture()
     {
         var runtime = State.Runtime;
-        bool fpsPlay = State.PlayState == PlayState.Playing && runtime != null && runtime.HasFirstPerson && State.GameViewActiveTab && !_paper.IsEditing && !_paper.HasBackdrop;
+        bool fpsPlay = State.PlayState == PlayState.Playing && runtime != null && runtime.HasFirstPerson && State.GameViewActiveTab && _ui != null && !_ui.IsEditing && !_ui.HasBlockingOverlay;
         if (InputState.MouseCaptured)
         {
             // Esc only releases the pointer; it never closes the editor or stops play mode on the same press.
             if (!fpsPlay || State.PlayState != PlayState.Playing || InputState.IsKeyPressed(Key.Escape))
                 SetGameMouseCapture(false);
         }
-        else if (fpsPlay && State.GameViewRect.W > 8 && State.GameViewRect.Contains(_paper.PointerPosition) && InputState.IsMousePressed(Core.MouseButton.Left))
+        else if (fpsPlay && State.GameViewRect.W > 8 && State.GameViewRect.Contains(_ui.PointerPosition) && InputState.IsMousePressed(Core.MouseButton.Left))
         {
             SetGameMouseCapture(true);
         }
@@ -359,7 +356,7 @@ public sealed partial class EditorApplication : GameWindow
     };
 
     // ================================================================ frame rendering
-    private void RenderEditorFrame() => RenderEditorFramePaper();
+    private void RenderEditorFrame() => RenderEditorFrameTrellis();
 
     private void RenderViewports(int fbW, int fbH, float ratio)
     {
@@ -397,9 +394,9 @@ public sealed partial class EditorApplication : GameWindow
     {
         id = id.ToLowerInvariant();
         if (id == "preferences") { OpenFloatingPanel("preferences"); return; }
-        if (id == "animator" && _pAnimatorPanel.CurrentController.IsEmpty) _pAnimatorPanel.OpenFirstAvailable();
-        if (id == "animation" && _pAnimationPanel.CurrentClip.IsEmpty) _pAnimationPanel.OpenFirstAvailable();
-        if (id == "shadergraph" && _pShaderGraphPanel.CurrentGraph.IsEmpty) _pShaderGraphPanel.OpenFirstAvailable();
+        if (id == "animator" && !_animatorPanel.HasController) _animatorPanel.OpenFirstAvailable();
+        if (id == "animation" && !_animationPanel.HasClip) _animationPanel.OpenFirstAvailable();
+        if (id == "shadergraph" && !_shaderGraphPanel.HasGraph) _shaderGraphPanel.OpenFirstAvailable();
         WsOpenPanel(id, "center");
     }
 
@@ -410,9 +407,9 @@ public sealed partial class EditorApplication : GameWindow
         WsOpenPanelFloating(id, new RectF(ClientSize.X * 0.5f - w * 0.5f, ClientSize.Y * 0.5f - h * 0.5f, w, h));
     }
 
-    private void OpenGraphInPanel(AssetRef r) => _pShaderGraphPanel.OpenGraph(r);
-    private void OpenAnimatorInPanel(AssetRef r) => _pAnimatorPanel.OpenController(r);
-    private void OpenAnimationInPanel(AssetRef r) => _pAnimationPanel.OpenClip(r);
+    private void OpenGraphInPanel(AssetRef r) => _shaderGraphPanel.OpenGraph(r);
+    private void OpenAnimatorInPanel(AssetRef r) => _animatorPanel.OpenController(r);
+    private void OpenAnimationInPanel(AssetRef r) => _animationPanel.OpenClip(r);
 
     // ================================================================ scene / asset operations
     public void OpenScene(string fullPath, bool addHistory = true)
@@ -601,7 +598,7 @@ public sealed partial class EditorApplication : GameWindow
     /// <summary>True while the pointer is over a panel whose content supports GameObject editing shortcuts.</summary>
     private bool PointerOverScenePanels()
     {
-        var m = _paper.PointerPosition;
+        var m = _ui.PointerPosition;
         if (_lastHierListRect.W > 0 && _lastHierListRect.Contains(m)) return true;
         if (_renderSceneVisible && _renderSceneRect.W > 8 && _renderSceneRect.Contains(m)) return true;
         if (_lastInspectorRect.W > 0 && _lastInspectorRect.Contains(m)) return true;
@@ -703,7 +700,7 @@ public sealed partial class EditorApplication : GameWindow
     public string CurrentProjectFolder()
     {
         var info = Db.GetInfo(State.SelectedAsset); if (info != null && info.RelativeFolder.StartsWith("Assets")) return info.RelativeFolder;
-        return _pProjectPanel?.CurrentFolder ?? "Assets";
+        return _projectPanel?.CurrentFolder ?? "Assets";
     }
     public void CreateMaterialAsset()
     {
@@ -730,7 +727,7 @@ public sealed partial class EditorApplication : GameWindow
         string folder = CurrentProjectFolder(); string name = folder == "Assets" ? "NewFolder" : Path.GetFileName(folder) + "_New";
         var rel = Db.CreateFolder(folder, "New Folder"); State.Hint("Folder created: " + rel); RefreshProjectAndInspector();
     }
-    public void RefreshProjectAndInspector() => _pProjectPanel?.Invalidate();
+    public void RefreshProjectAndInspector() => _projectPanel?.Invalidate();
 
     /// <summary>
     /// Pings an asset in the Project panel: reveals its folder and highlights the card. The Inspector is deliberately
@@ -738,7 +735,7 @@ public sealed partial class EditorApplication : GameWindow
     /// </summary>
     public void LocateAssetInProject(AssetRef r)
     {
-        _pProjectPanel?.Locate(r);
+        _projectPanel?.Locate(r);
         WsOpenPanel("project", "centerBottom"); WsActivatePanel("project");
     }
 

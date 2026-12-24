@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LinkEngine.UI.Trellis</RootNamespace>
+    <AssemblyName>LinkEngine.UI.Trellis</AssemblyName>
+    <Description>Trellis UI framework: retained widget tree, constraint layout, pull bindings, explicit input routing, overlay service, focus/shortcuts, theme and controls.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.UI.Foundation\LinkEngine.UI.Foundation.csproj" />
+  </ItemGroup>
+</Project>

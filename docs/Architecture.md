@@ -27,26 +27,25 @@
 - **Rendering**：只依赖 Core 与 Assets。**不引用 Scene**；管线入口是纯数据 `RenderSceneSnapshot`（由 Runtime 的 `SceneRenderExtractor` 从场景构建），因此渲染层可独立测试与复用。
 - **Scene**：场景对象模型与内置组件；引用 Assets（资产引用）、Animation（Animator 组件运行时）、Physics（碰撞体到物理形状）。`AnimatorBinding` 按对象路径把 clip 属性轨道绑定到场景 Transform。不引用 Rendering。
 - **Runtime**：`RuntimeWorld`（模拟）与 `SceneRenderExtractor`（场景→渲染快照），把 Scene/Animation/Physics 与 Rendering 粘合起来；编辑器 Play Mode 与 Player 使用同一实现。
-- **UI 套件（`ui/`，解决方案文件夹 UI）**：通用、与引擎/图形后端/窗口解耦的多项目库（详见 `ui/README.md` 与 `ui/LinkEngine.UI.Paper/README.md`）。
-  `LinkEngine.UI.Core`（无项目依赖）：`UiColor`/`UiRect`/`UiKey`/`UiMouseButton`/`UiDrawList`（后端无关的帧显示列表：纯数据命令 + 有效裁剪 + 自定义载荷）/
-  `UiSdfBatcher`/`IUiRenderer`（单方法 `Render(UiDrawList, UiSurfaceInfo)`）/`IUiFontProvider`/`IUiTextureService`/图标注册表（LE Line 图标数据 `BuiltInIcons`）。
-  `LinkEngine.UI.Paper`（仅依赖 Core）：参考 Prowl PaperUI 的即时元素树 UI 框架——`PaperUi` 管理帧生命周期并**自己持有输入设备**
-  （`SetResolution/SetPointerPosition/SetPointerButton/SetPointerWheel/SetKey/AddInputCharacter/SetModifiers` → `BeginFrame(dt)/EndFrame()`），
-  调用方每帧用流式 `UiBuilder` 声明元素树（`Box/Row/Column/Grid/Overlay`、`Enter()` 作用域、`MoveToRoot()`、`Normal/Hovered/Active/Focused/If` 状态链与逐属性 `Transition`、
-  冒泡事件、`Name/Find` 元素查找与 `PublishNamedRect`）；`EndFrame` 依次执行样式过渡、`UiLayoutTree` 布局（`UnitValue` = px+%+Grow+Auto+Shrink、Wrap、Grid、Overlay、
-  绝对锚定、内容测量）、滚动偏移、裁剪与命名发布、交互路由（命中/悬停/按压/点击/拖拽/滚轮/键盘/文本/焦点/Tab）与图层化绘制，输出同一份 `UiDrawList`。
-  `PaperTheme` 是语义属性集合（Graphite/Midnight/HighContrast/Light 预设 + Dock/编辑器语义色 + `WithAccent`），无 Token 表；overlay 全部是普通元素
-  （`Backdrop`、`PopupPanel`、`MenuItem`、`Dropdown`、Tooltip，没有弹窗管理器/菜单队列）；内置控件在 `PaperWidgets.cs`，overlay 构件在 `PaperOverlays.cs`，
-  Paper 原生 Dock 工作区 `PaperDockWorkspace` 在 `PaperDock.cs`（分栏、标签页、浮动窗口、五向投放引导）。
-  `LinkEngine.UI.Text`：StbTrueTypeSharp 字形图集 `FontManager`（依赖 Core）；`LinkEngine.UI.OpenGL`：OpenTK 后端
-  `UiRenderer : IUiRenderer, IUiRendererDiagnostics, IUiTextureService`（依赖 Core，消费 `UiDrawList`）。
-  框架配有两个独立的可执行示例工程：`LinkEngine.UI.Paper.Gallery`（组件画廊）：`LinkEngine.UI.Paper.Gallery/GalleryApp.cs`）与
-  `LinkEngine.UI.Paper.Demo`（"Paper Assets" 资产库小应用）：`LinkEngine.UI.Paper.Demo/DemoApp.cs`），整窗只由 `PaperUi` 驱动，共用
-  `ui/Shared/PaperAppHost.cs` 最小 OpenGL 宿主（`GameWindow` + `UiRenderer` + `FontManager` + 直连 `PaperUi` 输入设备 + 自写 PNG 捕获），
-  只依赖 Core/Paper/Text/OpenGL/OpenTK，不依赖 Editor。无窗口测试 `ui/LinkEngine.UI.Paper.Tests`（233 项断言）。
-  整个 UI 套件不引用 `LinkEngine.Core`/`LinkEngine.Rendering`。**编辑器本体完全运行在 Paper 上**，
-  通过 `GlobalUsings`、`UiCompatExtensions`（颜色桥接）与 `EditorPaperTheme`（`EditorStyleConfig` → `PaperTheme`）接线。
-- **Editor**：组合所有模块；`EditorApplication` 是 OpenTK `GameWindow`，负责离屏视口渲染、整窗 Paper UI 绘制、输入分发与面板管理。
+- **UI 套件（`ui/`，解决方案文件夹 UI）**：通用、与引擎/图形后端/窗口解耦的多项目库（详见 `ui/README.md` 与 `ui/LinkEngine.UI.Trellis/README.md`）。
+  `LinkEngine.UI.Foundation`（零项目依赖契约层）：`UiColor`/`UiRect`/`UiEdges`/`UiKey`/`UiMouseButton`/`UiModifiers`/`UiCursor`、`UiFrameBuffer`（后端无关的帧命令缓冲：裁剪/平移/透明度 + 矩形/圆/阴影/线/三角/旋转矩形/纹理/字形原语）、`IUiBackend`（单方法 `Render(UiFrameBuffer, in UiSurface)`）、`IUiTextureService`、`UiPainter`（高层绘制原语 + 状态栈）、`IUiFont`/`IFontProvider`、图标注册表（LE Line 图标数据 `BuiltInIcons`）。
+  `LinkEngine.UI.Trellis`（仅依赖 Foundation）：自研**保留模式** UI 框架——`Widget` 持久对象树 + `UiRuntime.RunFrame(dt)` 固定管线
+  （输入队列 → 拉取 `BindXxx` 绑定 → Tick 动画 → 布局（仅脏时）→ 悬停/Tooltip → 绘制 → 区域发布）。输入事件在布局/绘制之前分发，
+  按压/释放/点击/双击/右键/滚轮/键盘/文本/焦点/Capture 经冒泡派发；`OverlayService`（Dismissable/Modal/Passive/Window，支持锚点/翻转/夹取/
+  显式矩形/遮罩/焦点恢复）在输入阶段即开即关并同帧生效；布局协议 `Measure(BoxConstraints)/Arrange(UiRect)` + `Length = Auto/Px/Percent/Fill`，
+  面板 `StackPanel/WrapPanel/GridPanel/FreePanel/ScrollView/KeyedList/KeyedWrap`；`UiTheme` 语义色 + 预设（Graphite/Midnight/HighContrast/Light）+
+  `WithAccent/InkOn`；`Anim` 缓动/趋近；`TextEdit` 编辑模型；内置控件（Button/IconButton/Checkbox/Slider/ProgressBar/TextField/NumericField/Dropdown/Label）、
+  `MenuPopup` 与 `Dialogs`（Confirm/Alert）。
+  `LinkEngine.UI.Trellis.Workspace`：独立 Dock 模块 `DockWorkspace`（分割树 + 标签井 + 4 px 分割条 + 标签拖出浮动窗口 + 五向停靠引导 + 布局 JSON 序列化；
+  面板内容 Widget 持久复用）。
+  `LinkEngine.UI.Text`：StbTrueTypeSharp 字形图集 `FontManager`（依赖 Foundation）；`LinkEngine.UI.OpenGL`：OpenTK 后端
+  `UiBackend : IUiBackend, IUiBackendDiagnostics, IUiTextureService`（依赖 Foundation，SDF 批渲染消费 `UiFrameBuffer`）。
+  框架配有两个独立可执行示例工程：`LinkEngine.UI.Trellis.Gallery`（组件画廊）与 `LinkEngine.UI.Trellis.Demo`（"Trellis Assets" 资产库小应用），
+  整窗只由 `UiRuntime` 驱动，共用 `ui/Shared/UiAppHost.cs` 最小 OpenGL 宿主（`UiAppWindow`：`GameWindow` + `UiBackend` + `FontManager` + 事件转发 + PNG 捕获），
+  只依赖 Trellis/Workspace/Foundation/Text/OpenGL/OpenTK，不依赖 Editor。无窗口测试 `ui/LinkEngine.UI.Trellis.Tests`（134 项断言）。
+  整个 UI 套件不引用 `LinkEngine.Core`/`LinkEngine.Rendering`。**编辑器本体完全运行在 Trellis 上**，通过 `GlobalUsings` 与
+  `EditorTheme`（`EditorStyleConfig` → `UiTheme`）接线。
+- **Editor**：组合所有模块；`EditorApplication` 是 OpenTK `GameWindow`，负责离屏视口渲染、整窗 Trellis UI 绘制、输入分发与面板管理。
 
 ## 2. 数学与坐标约定
 
@@ -167,11 +166,11 @@ SkinnedMeshRenderer.Bones（场景 Transform 路径）──► SceneRenderExtra
 
 ## 7. 编辑器架构
 
-- **渲染**：`EditorApplication.RenderEditorFramePaper` 先用上一帧记录的视口矩形把 Scene / Game 渲染到离屏纹理（各自的 `RenderPipeline`），再绑定默认帧缓冲整窗绘制 UI（`Paper.SetResolution → BeginFrame(FrameDelta) → BuildPaperFrame → EndFrame() → UiRenderer.Render(Paper.DrawList, uiSurface)`；渲染器同时作为 `IUiTextureService` 供 `Text.FontManager` 上传字形图集）。场景视图的 `editorGridOverlay=true` 会追加 `Gizmos.Grid` pass。整窗（菜单栏 + 播放组 + `PaperDockWorkspace` 面板 + 状态栏 + 菜单 overlay）只由 `PaperUi` 驱动。
-- **输入**：OpenTK 事件与自动化脚本都经 `InputRouter`：写入引擎 `InputState`（玩法，`LinkEngine.Core.Key`），并把 `Key→UiKey` / `MouseButton→UiMouseButton` 转换后转发给 `PaperUi` 自有输入设备（`SetPointerPosition/SetPointerButton/SetPointerWheel/SetKey/AddInputCharacter/SetModifiers`）。
-- **UI 面板**：`EditorApplication.Paper.cs` 负责 Paper 外壳（菜单栏、编辑器菜单 overlay、图标总览、快捷键、启动参数、工作区助手），`Paper/*.cs` 是全部面板（Hierarchy、Scene/Game、Inspector、Project、Console、Rendering、Animator、Animation、Shader Graph、Preferences、Tags and Layers）及共用件（`EditorMenu`、`Eui`、`Canvas`、`CanvasInput`、`PaperDockWorkspace`、`PaperGraphView`、`PaperInspectorWidgets`）。面板用 `UiBuilder` 声明绝对定位元素（坐标相对所在 Dock 内容容器），画布类区域（Scene 视口、节点图、时间轴、曲线图、代码视图）通过 `Draw` 回调向 `PaperUi.DrawList` 绘制并轮询只读 `CanvasInput`；弹窗/菜单/颜色与资产选择器全部是声明式 overlay（`Backdrop` + `PopupPanel` 或普通元素状态）。`Editor.FpsHudRenderer` 记录到 `UiDrawList`，文本只用 `IUiFontProvider`。
-- **编辑操作**：`EditorState` 保存选择（多选 + 历史）、选中资产、播放状态、工具栏、场景相机、渲染设置与 `PaperTheme`；`PaperScenePanel` 实现拾取、Gizmo 拖拽、相机导航与各类 Gizmo 叠加。
-- **风格**：`EditorStyleConfig`（预设/强调色/字号/圆角/密度/四套字体路径）经 `EditorPaperTheme.Create` 映射为 `PaperTheme`；`PaperPreferencesPanel` 修改后立即应用并保存到 `ProjectSettings/EditorStyle.json`。
+- **渲染**：`EditorApplication.RenderEditorFrameTrellis` 先用上一帧记录的视口矩形把 Scene / Game 渲染到离屏纹理（各自的 `RenderPipeline`），再绑定默认帧缓冲整窗绘制 UI（`Ui.SetViewport → Ui.RunFrame(FrameDelta) → UiBackend.Render(Ui.FrameBuffer, uiSurface)`；`UiBackend` 同时作为 `IUiTextureService` 供 `FontManager` 上传字形图集）。场景视图的 `editorGridOverlay=true` 会追加 `Gizmos.Grid` pass。整窗（菜单栏 + 播放组 + `DockWorkspace` 面板 + 状态栏 + 菜单/弹窗 overlay）只由 `UiRuntime` 驱动。
+- **输入**：OpenTK 事件与自动化脚本都经 `InputRouter`：写入引擎 `InputState`（玩法，`LinkEngine.Core.Key`），并把 `Key→UiKey` / `MouseButton→UiMouseButton` 转换后转发给 `UiRuntime` 事件队列（`SetPointerPosition/SetPointerButton/SetPointerWheel/SetKey/AddInputCharacter/SetModifiers`），由运行时在下一帧开头统一派发。
+- **UI 面板**：`EditorApplication.Trellis.cs` 负责外壳（`ShellRoot`：`MenuBarWidget` 菜单栏 + 居中播放组 + `StatusBarWidget` 状态栏、`MenuPopup` 菜单、`Ui.AddShortcut` 快捷键、图标总览 overlay、`DockWorkspace` 面板注册与默认布局），`Trellis/*.cs` 是全部面板（Hierarchy、Scene/Game、Inspector、Project、Console、Rendering、Animator、Animation、Shader Graph、Preferences、Tags and Layers），统一继承 `EditorPanel : FreePanel`（子控件槽位布局；画布类区域由持久 `Widget` 子类自绘并在 `OnPaint` 发布区域；弹窗用 `OverlayOptions` + `PopupPanelBase`；共用件 `EditorWidgets.cs` 提供 `PopupPanelBase`、`GraphViewport`、`EditorDraw`、`SlotWidget`）。`Editor.FpsHudRenderer.Draw(UiPainter, UiRect, FpsHudState)` 在编辑器 Game 视图与独立 Player 中复用。
+- **编辑操作**：`EditorState` 保存选择（多选 + 历史）、选中资产、播放状态、工具栏、场景相机、渲染设置与 `Theme/Workspace`；`SceneViewPanel` 实现拾取、Gizmo 拖拽、相机导航与各类 Gizmo 叠加。
+- **风格**：`EditorStyleConfig`（预设/强调色/字号/圆角/密度/四套字体路径）经 `EditorTheme.Create` 映射为 `UiTheme`；`PreferencesPanel` 修改后立即应用并保存到 `ProjectSettings/EditorStyle.json`。
 
 ## 8. 关键设计决策
 

@@ -2,10 +2,10 @@
   <PropertyGroup>
     <RootNamespace>LinkEngine.UI.Text</RootNamespace>
     <AssemblyName>LinkEngine.UI.Text</AssemblyName>
-    <Description>TrueType font rasterization and glyph-atlas text provider (StbTrueTypeSharp), uploads atlases through IUiTextureService.</Description>
+    <Description>TrueType font rasterization and glyph-atlas text provider (StbTrueTypeSharp); implements the Foundation IFontProvider contract.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\LinkEngine.UI.Core\LinkEngine.UI.Core.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Foundation\LinkEngine.UI.Foundation.csproj" />
     <PackageReference Include="StbTrueTypeSharp" Version="1.26.13" />
   </ItemGroup>
 </Project>

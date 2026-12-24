@@ -1,7 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <RootNamespace>LinkEngine.UI.Core</RootNamespace>
-    <AssemblyName>LinkEngine.UI.Core</AssemblyName>
-    <Description>Backend-agnostic contracts, primitives, draw list, icon data and text contracts for the LinkEngine Paper UI framework.</Description>
-  </PropertyGroup>
-</Project>

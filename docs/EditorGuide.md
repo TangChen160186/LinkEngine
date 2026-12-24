@@ -1,6 +1,6 @@
 # 编辑器使用指南
 
-编辑器是一个纯 OpenGL 4.5 自绘窗口：标题栏（菜单 + 播放控制）、Paper Dock 工作区与状态栏全部由 `LinkEngine.UI.Paper`（`PaperUi`）绘制，3D 视口为离屏 Forward+ 渲染结果。
+编辑器是一个纯 OpenGL 4.5 自绘窗口：标题栏（菜单 + 播放控制）、Trellis Dock 工作区（`LinkEngine.UI.Trellis.Workspace.DockWorkspace`）与状态栏全部由自研保留模式 UI 框架 `LinkEngine.UI.Trellis`（`UiRuntime`）绘制，3D 视口为离屏 Forward+ 渲染结果。
 
 ![Editor](images/editor.png)
 
@@ -75,7 +75,7 @@
 ### 3.2 Scene 视图
 
 - 渲染自编辑器 `SceneViewCamera`；打开场景时自动对齐场景中的 Main Camera（位置、朝向、FOV）。
-- **顶部工具栏（Unity 风格，固定在视口上方的独立行，不在 3D 画面内）**：整行深色工具条横跨 Scene 面板顶部，3D 视口从工具条下方开始铺满剩余区域。左侧依次为：View / Move / Rotate / Scale / Transform 五种工具（对应 `Q / W / E / R / Y`）、Local/Global、Snap 吸附开关（Move 0.25 m · Rotate 15° · Scale 0.1，开启后高亮）、**Snap 增量显示框**（等宽 `0.25 · 15° · 0.1` + 下拉箭头，点击弹出与 Statistics 面板同样式的 `Snap increments` 设置浮窗，可分别编辑 Move (m) / Rotate (°) / Scale 三个增量，改动立即作用于启用 Snap 时的 Gizmo 拖动）、Gizmos 开关（图标/范围/碰撞体/轮廓总开关）、Grid 开关（`Gizmos.Grid` pass）、光照复杂度热力图开关；右侧从左到右为**相机信息**（相机图标 + 等宽 `FOV 55° · x, y, z`，播放时在其左侧显示 `PLAYING / PAUSED` 徽章）与 `Stats` 按钮（柱状图图标 + 文字，开启高亮）用于开关视口内的 Statistics 面板。所有工具与开关都带 **tooltip**（鼠标悬停约 0.35 s 后在指针旁显示说明；Paper 的 `.Tooltip(...)` 对所有元素通用，`Button/IconButton` 直接支持 `tooltip` 参数）。控件通过 `TryGetRect` 可定位：`sc_tool_*`、`sc_space`、`sc_snap`、`sc_snap_settings`、`sc_gizmos`、`sc_grid`、`sc_tiles`、`scene.cam_info`、`sc_stats_toggle`，弹窗内字段 `snap_move` / `snap_rotate` / `snap_scale`，整行为 `sc_toolbar`。
+- **顶部工具栏（Unity 风格，固定在视口上方的独立行，不在 3D 画面内）**：整行深色工具条横跨 Scene 面板顶部，3D 视口从工具条下方开始铺满剩余区域。左侧依次为：View / Move / Rotate / Scale / Transform 五种工具（对应 `Q / W / E / R / Y`）、Local/Global、Snap 吸附开关（Move 0.25 m · Rotate 15° · Scale 0.1，开启后高亮）、**Snap 增量显示框**（等宽 `0.25 · 15° · 0.1` + 下拉箭头，点击弹出与 Statistics 面板同样式的 `Snap increments` 设置浮窗，可分别编辑 Move (m) / Rotate (°) / Scale 三个增量，改动立即作用于启用 Snap 时的 Gizmo 拖动）、Gizmos 开关（图标/范围/碰撞体/轮廓总开关）、Grid 开关（`Gizmos.Grid` pass）、光照复杂度热力图开关；右侧从左到右为**相机信息**（相机图标 + 等宽 `FOV 55° · x, y, z`，播放时在其左侧显示 `PLAYING / PAUSED` 徽章）与 `Stats` 按钮（柱状图图标 + 文字，开启高亮）用于开关视口内的 Statistics 面板。所有工具与开关都带 **tooltip**（鼠标悬停约 0.35 s 后在指针旁显示说明；Trellis 的 `Widget.Tooltip` 对所有控件通用）。控件通过 `TryGetRect` 可定位：`sc_tool_*`、`sc_space`、`sc_snap`、`sc_snap_settings`、`sc_gizmos`、`sc_grid`、`sc_tiles`、`scene.cam_info`、`sc_stats_toggle`，弹窗内字段 `snap_move` / `snap_rotate` / `snap_scale`，整行为 `sc_toolbar`。
 - **Statistics 面板**（默认显示，由工具栏右侧 `Stats` 按钮切换）：固定在视口最左侧（左上角，距视口左/上边 12px）的半透明 Statistics 卡片（类似 Unity Scene 的 Stats 浮窗），显示 FPS（含帧时间 ms）、Screen（渲染分辨率）、Draw calls、Triangles、Opaque / Transparent、Shadow casters、Local lights、GPU ms 以及渲染 pass 链（`Forward+ · Shadow → Depth → Light Cull → Sky → Opaque → Transparent → Tonemap`）。面板覆盖的区域不会触发视口拾取与相机导航。
 - **导航**：按住右键 = 第一人称飞行（`WASD` 移动、`Q/E` 下降/上升、`Shift` 加速，鼠标转向）；`Alt + 左键拖动` 环绕焦点；`中键拖动` 平移；滚轮缩放（朝鼠标方向）；`F` 聚焦选中对象；悬停视口时 `Q/W/E/R/Y` 直接切换工具。
 - **选择（Unity 行为）**：左键点击视口即可拾取对象——先按投影位置命中相机/灯光图标（16px），再以射线遍历所有网格三角形精确命中最近表面（支持蒙皮网格的最终姿态）；`Ctrl`/`Shift` 点击切换加选，点击空白处清空选择。
@@ -219,7 +219,7 @@
 
 编辑器与播放器、自检、回归测试共用同一个可执行程序，规范见 [Automation.md](Automation.md)。
 
-- 截图：`--capture <png> --frames <n>` 隐藏窗口渲染 n 帧后保存整窗截图并退出（`--screenshot` 为别名）；加 `--demo-ui <N>` 可直接跳到第 N 个演示界面状态（1..29；11–16 为 Scene 视图 Gizmo / 选中灯光 / 固定顶部工具栏与 Statistics 面板演示，17 为多选复制粘贴，18 为 Snap 增量设置弹窗，19 为工具栏 hover tooltip，20 为图标族总览，28–29 为 Animation 面板 Dopesheet/Curves）。编辑器本身即由 Paper 框架驱动；框架另附两个独立可执行示例工程 `ui/LinkEngine.UI.Paper.Gallery` 与 `ui/LinkEngine.UI.Paper.Demo`（`dotnet run --project … -- --state <name>`，见 `ui/LinkEngine.UI.Paper/README.md`），不经过编辑器。
+- 截图：`--capture <png> --frames <n>` 隐藏窗口渲染 n 帧后保存整窗截图并退出（`--screenshot` 为别名）；加 `--demo-ui <N>` 可直接跳到第 N 个演示界面状态（1..29；11–16 为 Scene 视图 Gizmo / 选中灯光 / 固定顶部工具栏与 Statistics 面板演示，17 为多选复制粘贴，18 为 Snap 增量设置弹窗，19 为工具栏 hover tooltip，20 为图标族总览，28–29 为 Animation 面板 Dopesheet/Curves）。编辑器本身即由 Trellis 框架驱动；框架另附两个独立可执行示例工程 `ui/LinkEngine.UI.Trellis.Gallery` 与 `ui/LinkEngine.UI.Trellis.Demo`（`dotnet run --project … -- --state <name>`，见 `ui/LinkEngine.UI.Trellis/README.md`），不经过编辑器。
 - 交互回归：`--ui-test`（控件点击/弹窗/输入/拖拽/Scene 视图拾取与 Gizmo）、`--player-test`（第一人称玩法）、`--input-test`（输入状态机），失败打印 `XXX FAIL: <name>` 与 `RESULT: FAIL` 并返回非零退出码。
 - 逻辑自检：`--selftest` 无窗口运行 65 个用例。
 - `--open`、`--open-graph`、`--open-animator`、`--asset`、`--select`、`--play`、`--prefs` 可直接切到目标界面；`--scene` 同时接受场景名（如 `--scene FPSRange`）、相对路径与绝对路径。

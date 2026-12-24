@@ -3,7 +3,7 @@ namespace LinkEngine.Editor;
 /// <summary>
 /// Serializable editor appearance configuration (Preferences panel / ProjectSettings/EditorStyle.json): preset,
 /// accent colour, font size, corner radius, density and the four font file paths. Mapped onto a
-/// <see cref="PaperTheme"/> by <see cref="EditorPaperTheme.Create"/>.
+/// <see cref="UiTheme"/> by <see cref="EditorTheme.Create"/>.
 /// </summary>
 public sealed class EditorStyleConfig
 {

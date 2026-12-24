@@ -56,7 +56,7 @@
 - **Preferences 的 Font Family** 字段目前为只读信息文本，字体文件路径通过 `EditorStyleConfig` 字体路径字段配置。
 - **命令行截图/测试模式**：`--capture` 与 `--*-test` 为自动化验证而设（隐藏窗口、固定 1/60s 步长），会等待固定帧数后退出；不适合作为常规交互使用。
 - **测试覆盖**：UI 回归依赖布局 id（`TryGetRect`），未登记 id 的自绘区域（如曲线画布内部节点）只能通过视口/画布矩形间接定位。
-- **Paper UI 框架边界**：编辑器已完全迁移到 `LinkEngine.UI.Paper`（全部面板、Paper 原生 Dock 工作区、菜单/弹窗 overlay、主题映射 `EditorPaperTheme`），框架自带 233 项无窗口测试，两个独立示例工程 `ui/LinkEngine.UI.Paper.Gallery` / `ui/LinkEngine.UI.Paper.Demo` 整窗只由 `PaperUi` 渲染。框架目前仍缺少：多行文本框、富文本与内联排版、变换（旋转/缩放）后的命中测试、可拖拽滚动条滑块、overlay 自动翻转/夹取的通用约束（由调用方或控件如 Dropdown 自行计算）与 DevTools。示例工程只用 `--state` + `--capture` 截图与库测试验证，没有像编辑器那样的 `UiRobot` 交互回归（编辑器 `--ui-test` 259 项通过 `TryGetRect` 驱动真实 Paper 元素）。
+- **Trellis UI 框架边界**：编辑器已完全迁移到自研保留模式框架 `LinkEngine.UI.Trellis`（全部面板、`DockWorkspace`、菜单/弹窗 overlay、主题映射 `EditorTheme`），框架自带 134 项无窗口测试，两个独立示例工程 `ui/LinkEngine.UI.Trellis.Gallery` / `ui/LinkEngine.UI.Trellis.Demo` 整窗只由 `UiRuntime` 渲染。框架目前仍缺少：多行文本框、富文本与内联排版、变换（旋转/缩放）后的命中测试、可拖拽滚动条滑块、DevTools、无障碍/UIA 桥接与输入法组合输入。示例工程只用 `--state` + `--capture` 截图与库测试验证，没有像编辑器那样的 `UiRobot` 交互回归（编辑器 `--ui-test` 259 项通过 `TryGetRect` 驱动真实 Trellis 控件与自绘区域）。
 
 ## 6. 平台与工程
 

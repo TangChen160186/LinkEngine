@@ -144,7 +144,7 @@ CONVENTIONS (see docs/Automation.md)
   * All tests and demos are per-frame state machines (frameScript(frame)); no sleeps, no wall clock.
   * Input is injected through InputRouter (SetMouse/MouseDown/MouseUp/Scroll/KeyDown/KeyUp) and follows the same
     hit-testing, focus and callback path as real window events.
-  * Paper elements publish their layout rect (id / Name); tests locate them with TryGetRect(id) instead of pixel coordinates.
+  * Trellis widgets and custom-drawn regions publish their layout rect (Name / PublishRegion); tests locate them with TryGetRect(id) instead of pixel coordinates.
   * Every new feature/panel/interaction ships with a regression case in one of the --*-test modules and a --demo-ui N.
 """;
 }

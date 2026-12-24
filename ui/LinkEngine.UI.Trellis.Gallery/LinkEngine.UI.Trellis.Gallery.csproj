@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LinkEngine.UI.Trellis.Gallery</RootNamespace>
+    <AssemblyName>LinkEngine.UI.Trellis.Gallery</AssemblyName>
+    <Description>Standalone component gallery of the Trellis UI framework: controls, state transitions, bindings, keyed lists and overlay menus rendered into the OpenGL backend.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\UiAppHost.cs" Link="UiAppHost.cs" />
+    <ProjectReference Include="..\LinkEngine.UI.Foundation\LinkEngine.UI.Foundation.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Trellis\LinkEngine.UI.Trellis.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Text\LinkEngine.UI.Text.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.OpenGL\LinkEngine.UI.OpenGL.csproj" />
+    <PackageReference Include="OpenTK" Version="4.9.4" />
+  </ItemGroup>
+</Project>

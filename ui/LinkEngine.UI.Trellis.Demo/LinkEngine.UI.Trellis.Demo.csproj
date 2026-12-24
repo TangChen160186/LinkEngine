@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LinkEngine.UI.Trellis.Demo</RootNamespace>
+    <AssemblyName>LinkEngine.UI.Trellis.Demo</AssemblyName>
+    <Description>Standalone "Trellis Assets" sample app: menu bar, search, wrap card grid, inspector, overlays, keyboard shortcuts and theme switching, built only with Trellis widgets.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\UiAppHost.cs" Link="UiAppHost.cs" />
+    <ProjectReference Include="..\LinkEngine.UI.Foundation\LinkEngine.UI.Foundation.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Trellis\LinkEngine.UI.Trellis.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Text\LinkEngine.UI.Text.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.OpenGL\LinkEngine.UI.OpenGL.csproj" />
+    <PackageReference Include="OpenTK" Version="4.9.4" />
+  </ItemGroup>
+</Project>

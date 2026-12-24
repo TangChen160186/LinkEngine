@@ -202,7 +202,7 @@ public static class DemoUi
                 {
                     var st = app.State;
                     st.StyleConfig.Preset = "Light"; st.StyleConfig.AccentHex = "2F7DE1".Insert(0, "#");
-                    st.PaperTheme = EditorPaperTheme.Create(st.StyleConfig);
+                    st.Theme = EditorTheme.Create(st.StyleConfig);
                 });
                 script.At(3, "demo", () => app.OpenFloatingPanel("preferences"));
                 break;
@@ -212,7 +212,7 @@ public static class DemoUi
                     var clip = app.Db.MainAssets.FirstOrDefault(a => a.Type == AssetType.AnimationClip && a.Name == "PropAnim");
                     if (clip != null) app.OpenAsset(new AssetRef(clip.Guid));
                 });
-                script.At(8, "demo", () => app.PaperAnimationPanel.SetPreviewState(0, 1, 1.2f));
+                script.At(8, "demo", () => app.AnimationPanel.SetPreviewState(0, 1, 1.2f));
                 break;
             case 29:
                 script.At(3, "demo", () =>
@@ -220,7 +220,7 @@ public static class DemoUi
                     var clip = app.Db.MainAssets.FirstOrDefault(a => a.Type == AssetType.AnimationClip && a.Name == "PropAnim");
                     if (clip != null) app.OpenAsset(new AssetRef(clip.Guid));
                 });
-                script.At(8, "demo", () => { app.PaperAnimationPanel.SetPreviewState(0, 1, 1.2f); app.PaperAnimationPanel.SetCurvesView(true); });
+                script.At(8, "demo", () => { app.AnimationPanel.SetPreviewState(0, 1, 1.2f); app.AnimationPanel.SetCurvesView(true); });
                 break;
         }
 

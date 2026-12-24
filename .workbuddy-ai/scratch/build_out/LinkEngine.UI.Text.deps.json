@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "LinkEngine.UI.Text/1.0.0": {
+        "dependencies": {
+          "LinkEngine.UI.Foundation": "1.0.0",
+          "StbTrueTypeSharp": "1.26.13"
+        },
+        "runtime": {
+          "LinkEngine.UI.Text.dll": {}
+        }
+      },
+      "StbTrueTypeSharp/1.26.13": {
+        "runtime": {
+          "lib/net8.0/StbTrueTypeSharp.dll": {
+            "assemblyVersion": "1.26.13.0",
+            "fileVersion": "1.26.13.0",
+            "localPath": "StbTrueTypeSharp.dll"
+          }
+        }
+      },
+      "LinkEngine.UI.Foundation/1.0.0": {
+        "runtime": {
+          "LinkEngine.UI.Foundation.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "LinkEngine.UI.Text/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "StbTrueTypeSharp/1.26.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vfl9hIROP2CeDSqPTVxfXrH/ZaFN6o6h0EsoG9aSzErrXUTwp8bZ4NpycVMSKtdmPGBI4eyvTIg1yzGs1jthMw==",
+      "path": "stbtruetypesharp/1.26.13",
+      "hashPath": "stbtruetypesharp.1.26.13.nupkg.sha512"
+    },
+    "LinkEngine.UI.Foundation/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

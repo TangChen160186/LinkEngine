@@ -53,14 +53,14 @@ public static class UiTestSuite
 
         // ---------------------------------------------------------------- hierarchy "+" create menu (Clicked(): press
         // and release on separate frames). These were dead when the active widget was cleared before the release.
-        robot.Click("hier_add", "hierarchy.add-button-opens-create-menu", () => app.Paper.HasBackdrop && RectExists("menuitem.1"), settle: 4);
+        robot.Click("hier_add", "hierarchy.add-button-opens-create-menu", () => app.Ui.HasBlockingOverlay && RectExists("menuitem.1"), settle: 4);
         robot.Click("menuitem.1", "hierarchy.create-menu-cube-creates-object", () => CountInScene("Cube") == 1 && Selected()?.Name == "Cube", settle: 6);
         robot.Do("hierarchy.create-menu-capture-cube", () => createdCube = Selected());
         robot.Check("hierarchy.create-menu-fires-once", () => CountInScene("Cube") == 1);
 
         // Press and release inside a single frame (fast click / slow frame) must also produce exactly one click.
-        robot.QuickClick("hier_add", "hierarchy.quick-click-opens-menu", () => app.Paper.HasBackdrop && RectExists("menuitem.0"), settle: 4);
-        robot.Click("chrome.menubar", "popup.outside-click-closes", () => !app.Paper.HasBackdrop, settle: 4);
+        robot.QuickClick("hier_add", "hierarchy.quick-click-opens-menu", () => app.Ui.HasBlockingOverlay && RectExists("menuitem.0"), settle: 4);
+        robot.Click("chrome.menubar", "popup.outside-click-closes", () => !app.Ui.HasBlockingOverlay, settle: 4);
 
         // ---------------------------------------------------------------- scene panel toolbar toggles
         robot.Click("sc_space", "scene-toolbar.local-space-toggle", () => app.State.LocalSpace);
@@ -73,15 +73,15 @@ public static class UiTestSuite
         robot.Click("insp_active", "inspector.active-checkbox-restores", () => Selected() != null && Selected().ActiveSelf);
 
         // Single click on a text field enters edit mode; Ctrl+A + typing + Enter commits the new name.
-        robot.Click("insp_name", "inspector.name-field-click-enters-edit", () => app.Paper.IsEditing, settle: 3);
+        robot.Click("insp_name", "inspector.name-field-click-enters-edit", () => app.Ui.IsEditing, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("Renamed");
         robot.Check("inspector.name-field-receives-typed-text", () => Selected() != null && Selected().Name == "Renamed", delay: 2);
         robot.KeyTap(Key.Enter);
-        robot.Check("inspector.name-field-commits-on-enter", () => !app.Paper.IsEditing && Selected() != null && Selected().Name == "Renamed", delay: 3);
+        robot.Check("inspector.name-field-commits-on-enter", () => !app.Ui.IsEditing && Selected() != null && Selected().Name == "Renamed", delay: 3);
 
         // Numeric field: a click without drag enters keyboard editing (used to be cleared before the release frame).
-        robot.Click("pos_X", "inspector.numeric-click-enters-edit", () => app.Paper.IsEditing, settle: 3);
+        robot.Click("pos_X", "inspector.numeric-click-enters-edit", () => app.Ui.IsEditing, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("7");
         robot.KeyTap(Key.Enter);
@@ -106,33 +106,33 @@ public static class UiTestSuite
 
         string tagBefore = null; int layerBefore = 0;
         robot.Do("inspector.capture-tag-layer", () => { var g = Selected(); tagBefore = g.Tag; layerBefore = g.Layer; });
-        robot.Click("insp_tag", "inspector.tag-popup-opens", () => app.Paper.HasBackdrop, settle: 4);
+        robot.Click("insp_tag", "inspector.tag-popup-opens", () => app.Ui.HasBlockingOverlay, settle: 4);
         robot.ClickOn("popup.root", r => new Vector2(r.X + 70, r.Y + 44), "inspector.tag-popup-selects-second-tag",
             () => Selected() != null && Selected().Tag == app.State.Tags.Tags[1], settle: 4);
         robot.Do("inspector.restore-tag", () => { if (Selected() != null) { Selected().Tag = tagBefore; app.State.Scene.NotifyHierarchyChanged(); } });
 
-        robot.Click("insp_layer", "inspector.layer-popup-opens", () => app.Paper.HasBackdrop, settle: 4);
+        robot.Click("insp_layer", "inspector.layer-popup-opens", () => app.Ui.HasBlockingOverlay, settle: 4);
         robot.ClickOn("popup.root", r => new Vector2(r.X + 70, r.Y + 45), "inspector.layer-popup-selects-second-layer",
             () => Selected() != null && Selected().Layer == 1, settle: 4);
         robot.Do("inspector.restore-layer", () => { if (Selected() != null) { Selected().Layer = layerBefore; app.State.Scene.NotifyHierarchyChanged(); } });
 
         // Edit > Tags and Layers… opens the registry panel; a tag is added and deleted through it
-        robot.Click("menubar.Edit", "tagsmenu.edit-menu-opens", () => app.Paper.HasBackdrop && RectExists("menuitem.8"), settle: 4);
-        robot.Click("menuitem.8", "tagsmenu.tags-and-layers-opens-panel", () => app.State.PaperWorkspace.IsPanelOpen("tags") && RectExists("window.tags"), settle: 6);
+        robot.Click("menubar.Edit", "tagsmenu.edit-menu-opens", () => app.Ui.HasBlockingOverlay && RectExists("menuitem.8"), settle: 4);
+        robot.Click("menuitem.8", "tagsmenu.tags-and-layers-opens-panel", () => app.State.Workspace.IsPanelOpen("tags") && RectExists("window.tags"), settle: 6);
         robot.Click("tag_new", "tags.new-tag-field-focus", null, settle: 3);
         robot.Type("UiTestTag");
         robot.KeyTap(Key.Enter);
         robot.Check("tags.add-tag-adds-to-registry", () => app.State.Tags.FindTag("UiTestTag") >= 0, delay: 4);
         robot.Click("tag_del_UiTestTag", "tags.delete-tag-removes-from-registry", () => app.State.Tags.FindTag("UiTestTag") < 0, settle: 5);
-        robot.Click("window.tags.close", "tags.close-button-closes-window", () => !app.State.PaperWorkspace.IsPanelOpen("tags"), settle: 6);
+        robot.Click("window.tags.close", "tags.close-button-closes-window", () => !app.State.Workspace.IsPanelOpen("tags"), settle: 6);
 
         // Skinned Mesh Renderer is the mesh object field on an animated model object (Unity-style: models with a skin use
         // Skinned Mesh Renderer, not Mesh Filter + Mesh Renderer): click opens the dropdown, double click locates
         robot.Do("inspector.select-model-object", () => { app.State.SelectSingle(foxScout); app.State.SelectedAsset = AssetRef.None; });
         robot.Wait(24);
         robot.Check("inspector.skinned-renderer-has-mesh-field", () => RectExists("smr_mesh") && RectExists("smr_root") && !RectExists("mf_mesh"));
-        robot.Click("smr_mesh", "inspector.mesh-field-click-opens-dropdown", () => app.Paper.HasBackdrop, settle: 4);
-        robot.Click("chrome.menubar", "inspector.mesh-dropdown-closes-on-outside-click", () => !app.Paper.HasBackdrop, settle: 4);
+        robot.Click("smr_mesh", "inspector.mesh-field-click-opens-dropdown", () => app.Ui.HasBlockingOverlay, settle: 4);
+        robot.Click("chrome.menubar", "inspector.mesh-dropdown-closes-on-outside-click", () => !app.Ui.HasBlockingOverlay, settle: 4);
         const string dbl = "inspector.mesh-field-double-click-locates-asset";
         robot.At(2, dbl, () => { if (app.TryGetRect("smr_mesh", out var r)) app.Input.SetMouse(r.Center); });
         robot.At(2, dbl, () => app.Input.MouseDown(MouseButton.Left));
@@ -167,7 +167,7 @@ public static class UiTestSuite
         // Add Component browser: search "Skinned" and add the Skinned Mesh Renderer component
         robot.Do("inspector.select-simple-object", () => { app.State.SelectSingle(createdCube); app.State.SelectedAsset = AssetRef.None; });
         robot.Scroll("inspector", -6f, 3); // the button sits below the fold of the scroll view
-        robot.Click("add_component", "inspector.add-component-opens-browser", () => app.Paper.HasBackdrop && RectExists("addcomp_search"), settle: 4);
+        robot.Click("add_component", "inspector.add-component-opens-browser", () => app.Ui.HasBlockingOverlay && RectExists("addcomp_search"), settle: 4);
         robot.Click("addcomp_search", "inspector.add-component-search-focus", null, settle: 3);
         robot.Type("Skinned");
         robot.Check("inspector.add-component-search-filters", () => RectExists("addcomp.row.0") && !RectExists("addcomp.row.1"), delay: 4);
@@ -203,55 +203,55 @@ public static class UiTestSuite
             && RectExists("anim_preview") && RectExists("anim_record") && RectExists("anim_first_frame") && RectExists("anim_prev_frame")
             && RectExists("anim_next_frame") && RectExists("anim_last_frame") && RectExists("anim_frame") && RectExists("anim_ruler")
             && RectExists("anim_tab_dopesheet") && RectExists("anim_tab_curves"), delay: 6);
-        robot.Click("anim_add_track", "animation.add-property-popup-opens", () => app.Paper.HasBackdrop && RectExists("at_search") && RectExists("at_pos"), settle: 4);
-        robot.Click("at_search", "animation.add-property-search-focus", () => app.Paper.IsEditing, settle: 3);
+        robot.Click("anim_add_track", "animation.add-property-popup-opens", () => app.Ui.HasBlockingOverlay && RectExists("at_search") && RectExists("at_pos"), settle: 4);
+        robot.Click("at_search", "animation.add-property-search-focus", () => app.Ui.IsEditing, settle: 3);
         robot.Type("rot");
         robot.Check("animation.add-property-search-filters", () => RectExists("at_rot") && !RectExists("at_pos"), delay: 4);
         robot.Chord(Key.LeftControl, Key.A);
         robot.KeyTap(Key.Backspace);
         robot.Check("animation.add-property-search-clears", () => RectExists("at_pos") && RectExists("at_rot"), delay: 4);
-        robot.Click("at_pos", "animation.add-property-creates-track", () => !app.Paper.HasBackdrop && RectExists("trk_row.0") && RectExists("trk_enabled.0") && RectExists("trk_remove.0") && RectExists("key.0.0"), settle: 6);
+        robot.Click("at_pos", "animation.add-property-creates-track", () => !app.Ui.HasBlockingOverlay && RectExists("trk_row.0") && RectExists("trk_enabled.0") && RectExists("trk_remove.0") && RectExists("key.0.0"), settle: 6);
         DoubleClickKey("key.0.0", "animation.key-double-click-opens-editor");
         robot.Check("animation.key-double-click-opens-editor", () => RectExists("key_time") && RectExists("key_vx") && RectExists("anim_del_key2"), delay: 5);
-        robot.Click("key_vx", "animation.key-value-field-edits", () => app.Paper.IsEditing, settle: 3);
+        robot.Click("key_vx", "animation.key-value-field-edits", () => app.Ui.IsEditing, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("3.5");
         robot.KeyTap(Key.Enter);
         robot.Check("animation.key-value-commit-updates-preview", () => MathF.Abs(createdCube.Transform.LocalPosition.X - 3.5f) < 0.01f, delay: 12);
         robot.KeyTap(Key.Escape);
-        robot.Check("animation.key-popup-escape-closes", () => !app.Paper.HasBackdrop, delay: 3);
+        robot.Check("animation.key-popup-escape-closes", () => !app.Ui.HasBlockingOverlay, delay: 3);
         // ruler scrub + frame transport + frame field + preview / play toggles
-        robot.Click("anim_ruler", "animation.ruler-scrub-snaps-to-frame", () => MathF.Abs(app.PaperAnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
-        robot.Click("anim_prev_frame", "animation.previous-frame-steps-back", () => MathF.Abs(app.PaperAnimationPanel.PlayheadTime - 14f / 30f) < 0.02f, settle: 4);
-        robot.Click("anim_next_frame", "animation.next-frame-steps-forward", () => MathF.Abs(app.PaperAnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
-        robot.Click("anim_first_frame", "animation.first-frame-jumps-to-zero", () => app.PaperAnimationPanel.PlayheadTime < 1e-4f, settle: 4);
-        robot.Click("anim_last_frame", "animation.last-frame-jumps-to-end", () => MathF.Abs(app.PaperAnimationPanel.PlayheadTime - 1f) < 0.02f, settle: 4);
-        robot.Click("anim_ruler", "animation.ruler-scrub-back-to-middle", () => MathF.Abs(app.PaperAnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
-        robot.Click("anim_frame", "animation.frame-field-edits", () => app.Paper.IsEditing, settle: 3);
+        robot.Click("anim_ruler", "animation.ruler-scrub-snaps-to-frame", () => MathF.Abs(app.AnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
+        robot.Click("anim_prev_frame", "animation.previous-frame-steps-back", () => MathF.Abs(app.AnimationPanel.PlayheadTime - 14f / 30f) < 0.02f, settle: 4);
+        robot.Click("anim_next_frame", "animation.next-frame-steps-forward", () => MathF.Abs(app.AnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
+        robot.Click("anim_first_frame", "animation.first-frame-jumps-to-zero", () => app.AnimationPanel.PlayheadTime < 1e-4f, settle: 4);
+        robot.Click("anim_last_frame", "animation.last-frame-jumps-to-end", () => MathF.Abs(app.AnimationPanel.PlayheadTime - 1f) < 0.02f, settle: 4);
+        robot.Click("anim_ruler", "animation.ruler-scrub-back-to-middle", () => MathF.Abs(app.AnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
+        robot.Click("anim_frame", "animation.frame-field-edits", () => app.Ui.IsEditing, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("24");
         robot.KeyTap(Key.Enter);
-        robot.Check("animation.frame-field-sets-playhead", () => MathF.Abs(app.PaperAnimationPanel.PlayheadTime - 0.8f) < 0.02f, delay: 5);
-        robot.Click("anim_ruler", "animation.ruler-scrub-reset-middle", () => MathF.Abs(app.PaperAnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
-        robot.Click("anim_preview", "animation.preview-toggle-off", () => !app.PaperAnimationPanel.IsPreviewEnabled, settle: 3);
-        robot.Click("anim_preview", "animation.preview-toggle-on", () => app.PaperAnimationPanel.IsPreviewEnabled, settle: 3);
+        robot.Check("animation.frame-field-sets-playhead", () => MathF.Abs(app.AnimationPanel.PlayheadTime - 0.8f) < 0.02f, delay: 5);
+        robot.Click("anim_ruler", "animation.ruler-scrub-reset-middle", () => MathF.Abs(app.AnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
+        robot.Click("anim_preview", "animation.preview-toggle-off", () => !app.AnimationPanel.IsPreviewEnabled, settle: 3);
+        robot.Click("anim_preview", "animation.preview-toggle-on", () => app.AnimationPanel.IsPreviewEnabled, settle: 3);
         double playT0 = 0;
-        robot.Click("anim_play", "animation.play-button-starts-preview", () => app.PaperAnimationPanel.IsPlayingPreview, settle: 3);
-        robot.Do("animation.play-capture-time", () => { playT0 = app.PaperAnimationPanel.PlayheadTime; });
+        robot.Click("anim_play", "animation.play-button-starts-preview", () => app.AnimationPanel.IsPlayingPreview, settle: 3);
+        robot.Do("animation.play-capture-time", () => { playT0 = app.AnimationPanel.PlayheadTime; });
         robot.Wait(12);
-        robot.Check("animation.play-advances-playhead", () => app.PaperAnimationPanel.PlayheadTime > playT0 + 0.08f, delay: 2);
-        robot.Click("anim_play", "animation.play-button-pauses-preview", () => !app.PaperAnimationPanel.IsPlayingPreview, settle: 3);
-        robot.Click("anim_ruler", "animation.ruler-scrub-before-add", () => MathF.Abs(app.PaperAnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
+        robot.Check("animation.play-advances-playhead", () => app.AnimationPanel.PlayheadTime > playT0 + 0.08f, delay: 2);
+        robot.Click("anim_play", "animation.play-button-pauses-preview", () => !app.AnimationPanel.IsPlayingPreview, settle: 3);
+        robot.Click("anim_ruler", "animation.ruler-scrub-before-add", () => MathF.Abs(app.AnimationPanel.PlayheadTime - 0.5f) < 0.02f, settle: 4);
         // add key at playhead via row-2 diamond button, box select, then group retime
-        robot.Click("anim_add_key", "animation.add-key-at-playhead", () => RectExists("key.0.1") && app.PaperAnimationPanel.SelectedKeyCount == 1, settle: 5);
+        robot.Click("anim_add_key", "animation.add-key-at-playhead", () => RectExists("key.0.1") && app.AnimationPanel.SelectedKeyCount == 1, settle: 5);
         robot.DragPoints(
             () => app.TryGetRect("key.0.1", out var r) ? r.Center + new Vector2(20f, 0f) : (Vector2?)null,
             () => app.TryGetRect("key.0.0", out var r) ? r.Center : (Vector2?)null,
-            "animation.box-select-selects-keys", () => app.PaperAnimationPanel.SelectedKeyCount == 2 && RectExists("key.0.1"), steps: 8, settle: 6);
+            "animation.box-select-selects-keys", () => app.AnimationPanel.SelectedKeyCount == 2 && RectExists("key.0.1"), steps: 8, settle: 6);
         robot.DragPoints(
             () => app.TryGetRect("key.0.1", out var r) ? r.Center : (Vector2?)null,
             () => app.TryGetRect("key.0.1", out var r) ? r.Center + new Vector2(30f, 0f) : (Vector2?)null,
-            "animation.group-drag-retimes-selection", () => RectExists("key.0.1") && app.PaperAnimationPanel.SelectedKeyCount == 2, steps: 6, settle: 4);
+            "animation.group-drag-retimes-selection", () => RectExists("key.0.1") && app.AnimationPanel.SelectedKeyCount == 2, steps: 6, settle: 4);
         robot.Wait(40);
         robot.Check("animation.group-drag-keys-shifted-together", () =>
         {
@@ -266,7 +266,7 @@ public static class UiTestSuite
         }, delay: 3);
         // Record mode: transform edits under the preview target are auto-keyed at the playhead (existing track gets a
         // key at the playhead, a previously un-animated property creates a new track with the old value at frame 0)
-        robot.Click("anim_record", "animation.record-toggle-on", () => app.PaperAnimationPanel.IsRecording, settle: 4);
+        robot.Click("anim_record", "animation.record-toggle-on", () => app.AnimationPanel.IsRecording, settle: 4);
         robot.Do("animation.record-transform-edit", () =>
         {
             createdCube.Transform.LocalPosition = new Vector3(3.5f, 2.25f, 0f);
@@ -279,7 +279,7 @@ public static class UiTestSuite
             var pos = disk.Tracks.FirstOrDefault(t => t.Property == AnimProperties.LocalPosition);
             return pos != null && pos.VectorKeys.Any(k => MathF.Abs(k.Time - 0.5f) < 1e-3f && MathF.Abs(k.Value.Y - 2.25f) < 0.01f);
         }, delay: 30);
-        robot.Click("anim_record", "animation.record-toggle-off", () => !app.PaperAnimationPanel.IsRecording, settle: 4);
+        robot.Click("anim_record", "animation.record-toggle-off", () => !app.AnimationPanel.IsRecording, settle: 4);
         robot.Wait(40);
         robot.Check("animation.record-creates-new-track", () =>
         {
@@ -305,15 +305,15 @@ public static class UiTestSuite
         }, delay: 3);
         robot.Click("trk_remove.1", "animation.property-remove-button-deletes-track", () => !RectExists("trk_row.1") && RectExists("trk_row.0"), settle: 5);
         // clip dropdown menu -> Clip Settings popup (loop / name / target)
-        robot.Click("anim_clip_dropdown", "animation.clip-menu-opens", () => app.Paper.HasBackdrop && RectExists("clipitem.0") && RectExists("clip_settings"), settle: 4);
+        robot.Click("anim_clip_dropdown", "animation.clip-menu-opens", () => app.Ui.HasBlockingOverlay && RectExists("clipitem.0") && RectExists("clip_settings"), settle: 4);
         robot.Click("clip_settings", "animation.clip-settings-opens", () => RectExists("anim_name") && RectExists("anim_duration") && RectExists("anim_loop") && RectExists("anim_fps") && RectExists("anim_target"), settle: 4);
         robot.Click("anim_loop", "animation.loop-checkbox-toggles");
-        robot.Click("anim_name", "animation.clip-name-field-edits", () => app.Paper.IsEditing, settle: 3);
+        robot.Click("anim_name", "animation.clip-name-field-edits", () => app.Ui.IsEditing, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("UiTempClipRenamed");
         robot.KeyTap(Key.Enter);
         robot.KeyTap(Key.Escape);
-        robot.Check("animation.clip-settings-popup-closes", () => !app.Paper.HasBackdrop, delay: 3);
+        robot.Check("animation.clip-settings-popup-closes", () => !app.Ui.HasBlockingOverlay, delay: 3);
         robot.Wait(40);
         robot.Check("animation.clip-settings-autosave", () =>
         {
@@ -325,8 +325,8 @@ public static class UiTestSuite
         }, delay: 4);
         robot.Click("anim_clip_dropdown", "animation.clip-menu-reopens", () => RectExists("clip_settings"), settle: 4);
         robot.Click("clip_settings", "animation.clip-settings-reopens", () => RectExists("anim_target"), settle: 4);
-        robot.Click("anim_target", "animation.preview-target-dropdown-opens", () => app.Paper.HasBackdrop && RectExists("anim_target.item.0"), settle: 4);
-        robot.Click("anim_target.item.0", "animation.preview-target-dropdown-selects", () => !app.Paper.HasBackdrop, settle: 4);
+        robot.Click("anim_target", "animation.preview-target-dropdown-opens", () => app.Ui.HasBlockingOverlay && RectExists("anim_target.item.0"), settle: 4);
+        robot.Click("anim_target.item.0", "animation.preview-target-dropdown-selects", () => !app.Ui.HasBlockingOverlay, settle: 4);
         // double-click row adds a key; double-click key opens editor; Delete Key button removes it
         robot.At(2, "animation.double-click-row-adds-key", () =>
         {
@@ -336,41 +336,41 @@ public static class UiTestSuite
         robot.At(1, "animation.double-click-row-adds-key", () => app.Input.MouseUp(MouseButton.Left));
         robot.At(3, "animation.double-click-row-adds-key", () => app.Input.MouseDown(MouseButton.Left));
         robot.At(1, "animation.double-click-row-adds-key", () => app.Input.MouseUp(MouseButton.Left));
-        robot.Check("animation.double-click-row-adds-key", () => RectExists("key.0.3") && app.PaperAnimationPanel.SelectedKeyCount == 1, delay: 5);
+        robot.Check("animation.double-click-row-adds-key", () => RectExists("key.0.3") && app.AnimationPanel.SelectedKeyCount == 1, delay: 5);
         DoubleClickKey("key.0.1", "animation.key-popup-opens-for-delete");
         robot.Check("animation.key-popup-opens-for-delete", () => RectExists("key_time") && RectExists("anim_del_key2"), delay: 5);
-        robot.Click("anim_del_key2", "animation.key-popup-delete-removes-key", () => !app.Paper.HasBackdrop && !RectExists("key.0.3") && app.PaperAnimationPanel.SelectedKeyCount == 0, settle: 5);
+        robot.Click("anim_del_key2", "animation.key-popup-delete-removes-key", () => !app.Ui.HasBlockingOverlay && !RectExists("key.0.3") && app.AnimationPanel.SelectedKeyCount == 0, settle: 5);
         // bottom tabs: Curves view shows the curve chart, Dopesheet returns to keys
-        robot.Click("anim_tab_curves", "animation.curves-tab-shows-curves", () => app.PaperAnimationPanel.IsCurvesView && RectExists("anim_curves") && RectExists("anim_sheet"), settle: 4);
-        robot.Click("anim_tab_dopesheet", "animation.dopesheet-tab-restores-keys", () => !app.PaperAnimationPanel.IsCurvesView && RectExists("key.0.0"), settle: 4);
+        robot.Click("anim_tab_curves", "animation.curves-tab-shows-curves", () => app.AnimationPanel.IsCurvesView && RectExists("anim_curves") && RectExists("anim_sheet"), settle: 4);
+        robot.Click("anim_tab_dopesheet", "animation.dopesheet-tab-restores-keys", () => !app.AnimationPanel.IsCurvesView && RectExists("key.0.0"), settle: 4);
         // ---- floating panel: custom-drawn sheet controls must stay interactive at layer 1 (not just docked at layer 0)
-        robot.RightClick("tab.animation", "animation.tab-context-menu-opens", () => app.Paper.HasBackdrop && RectExists("dock.menu.float"), settle: 4);
+        robot.RightClick("tab.animation", "animation.tab-context-menu-opens", () => app.Ui.HasBlockingOverlay && RectExists("dock.menu.float"), settle: 4);
         robot.Click("dock.menu.float", "animation.panel-floats-in-window", () => RectExists("window.animation") && !RectExists("tab.animation"), settle: 6);
-        robot.Click("key.0.0", "animation.floating-key-click-selects", () => app.PaperAnimationPanel.SelectedKeyCount == 1 && app.PaperAnimationPanel.SelectedTrackIndex == 0, settle: 5);
-        robot.Click("trk_row.0", "animation.floating-property-row-click-works", () => app.PaperAnimationPanel.SelectedKeyCount == 0, settle: 5);
-        robot.ClickOn("anim_ruler", r => new Vector2(r.X + 10f, r.Center.Y), "animation.floating-ruler-scrub-works", () => app.PaperAnimationPanel.PlayheadTime < 0.12f, settle: 4);
+        robot.Click("key.0.0", "animation.floating-key-click-selects", () => app.AnimationPanel.SelectedKeyCount == 1 && app.AnimationPanel.SelectedTrackIndex == 0, settle: 5);
+        robot.Click("trk_row.0", "animation.floating-property-row-click-works", () => app.AnimationPanel.SelectedKeyCount == 0, settle: 5);
+        robot.ClickOn("anim_ruler", r => new Vector2(r.X + 10f, r.Center.Y), "animation.floating-ruler-scrub-works", () => app.AnimationPanel.PlayheadTime < 0.12f, settle: 4);
         robot.Click("window.animation.dock", "animation.floating-panel-docks-back", () => RectExists("tab.animation") && !RectExists("window.animation"), settle: 6);
         robot.Do("animation.cleanup-temp-clip", () =>
         {
             if (!tempClip.IsEmpty) app.Db.DeleteAsset(tempClip.Guid);
-            if (app.State.PaperWorkspace.IsPanelOpen("animation")) app.State.PaperWorkspace.ClosePanel("animation");
+            if (app.State.Workspace.IsPanelOpen("animation")) app.State.Workspace.ClosePanel("animation");
             app.State.SelectedAsset = AssetRef.None; app.State.SelectSingle(createdCube);
         });
 
         // ---------------------------------------------------------------- dropdown popup (opened from a press edge)
-        robot.Click("rs_quality", "dropdown.opens-from-press", () => app.Paper.HasBackdrop && RectExists("rs_quality.item.0"), settle: 4);
-        robot.Click("rs_quality.item.0", "dropdown.item-selection-applies", () => app.State.RenderSettings.Quality == LinkEngine.Rendering.RenderQualityPreset.Low && !app.Paper.HasBackdrop, settle: 6);
+        robot.Click("rs_quality", "dropdown.opens-from-press", () => app.Ui.HasBlockingOverlay && RectExists("rs_quality.item.0"), settle: 4);
+        robot.Click("rs_quality.item.0", "dropdown.item-selection-applies", () => app.State.RenderSettings.Quality == LinkEngine.Rendering.RenderQualityPreset.Low && !app.Ui.HasBlockingOverlay, settle: 6);
         robot.Click("rs_quality", "dropdown.reopens");
         robot.Click("rs_quality.item.2", "dropdown.preset-restored", () => app.State.RenderSettings.Quality == LinkEngine.Rendering.RenderQualityPreset.High, settle: 6);
 
         // ---------------------------------------------------------------- menu bar + menu item callback
         robot.Click("menubar.Edit", "menubar.edit-menu-opens", () =>
-            app.Paper.HasBackdrop && RectExists("menuitem.0") && RectExists("menuitem.1") && RectExists("menuitem.2") && RectExists("menuitem.6") && RectExists("menuitem.7"), settle: 4);
-        robot.Click("menuitem.6", "menubar.select-none-clears-selection", () => app.State.Selection.Count == 0 && !app.Paper.HasBackdrop, settle: 5);
+            app.Ui.HasBlockingOverlay && RectExists("menuitem.0") && RectExists("menuitem.1") && RectExists("menuitem.2") && RectExists("menuitem.6") && RectExists("menuitem.7"), settle: 4);
+        robot.Click("menuitem.6", "menubar.select-none-clears-selection", () => app.State.Selection.Count == 0 && !app.Ui.HasBlockingOverlay, settle: 5);
 
         // Dismissing a popup with an outside click.
-        robot.Click("menubar.File", "menubar.file-menu-opens", () => app.Paper.HasBackdrop, settle: 4);
-        robot.Click("chrome.menubar", "menubar.outside-click-closes-popup", () => !app.Paper.HasBackdrop, settle: 4);
+        robot.Click("menubar.File", "menubar.file-menu-opens", () => app.Ui.HasBlockingOverlay, settle: 4);
+        robot.Click("chrome.menubar", "menubar.outside-click-closes-popup", () => !app.Ui.HasBlockingOverlay, settle: 4);
 
         // ---------------------------------------------------------------- dock tabs
         robot.Click("tab.game", "dock.game-tab-activates", () => app.State.GameViewActiveTab && RectExists("viewport.game"), settle: 4);
@@ -439,11 +439,11 @@ public static class UiTestSuite
         // Unity rename flow: clicking the already-selected row again opens inline rename
         robot.Click("hier.row.1", "hierarchy.click-selects-for-rename", () => Selected() == foxScout, settle: 3);
         robot.Wait(24); // leave the double-click window (> 0.35 s of engine time)
-        robot.Click("hier.row.1", "hierarchy.click-again-enters-inline-rename", () => app.Paper.IsEditing, settle: 3);
+        robot.Click("hier.row.1", "hierarchy.click-again-enters-inline-rename", () => app.Ui.IsEditing, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("Fox_Alpha");
         robot.KeyTap(Key.Enter);
-        robot.Check("hierarchy.inline-rename-commits", () => foxScout.Name == "Fox_Alpha" && !app.Paper.IsEditing, delay: 3);
+        robot.Check("hierarchy.inline-rename-commits", () => foxScout.Name == "Fox_Alpha" && !app.Ui.IsEditing, delay: 3);
 
         // drag & drop: dropping on the top edge of a row inserts before it (reorder siblings at the scene root)
         robot.DragTo("hier.row.2", r => r.Center, "hier.row.1", r => new Vector2(r.X + 70, r.Y + r.H * 0.12f),
@@ -480,7 +480,7 @@ public static class UiTestSuite
         // creating under a specific object is done from its right-click context menu ("Create ... Child")
         robot.Click("hier.row.1", "hierarchy.select-env-before-root-create", () => Selected() == env, settle: 3);
         robot.Wait(24);
-        robot.Click("hier_add", "hierarchy.plus-menu-with-selection-opens", () => app.Paper.HasBackdrop && RectExists("menuitem.1"), settle: 3);
+        robot.Click("hier_add", "hierarchy.plus-menu-with-selection-opens", () => app.Ui.HasBlockingOverlay && RectExists("menuitem.1"), settle: 3);
         robot.Click("menuitem.1", "hierarchy.plus-menu-creates-at-root-with-selection", null, settle: 6);
         robot.Do("hierarchy.plus-menu-cube-capture", () => rootCube = Selected());
         robot.Check("hierarchy.plus-menu-creates-at-root-with-selection", () => rootCube != null && rootCube.Parent == null && scene.RootObjects[^1] == rootCube);
@@ -488,7 +488,7 @@ public static class UiTestSuite
         // right-click an object -> "Create Cube Child" parents the new cube under it (parent expands, child is selected)
         robot.Wait(24);
         robot.RightClick("hier.row.1", "hierarchy.context-menu-opens-on-row", () =>
-            app.Paper.HasBackdrop && RectExists("menuitem.0") && RectExists("menuitem.1") && RectExists("menuitem.2") && RectExists("menuitem.7"), settle: 4);
+            app.Ui.HasBlockingOverlay && RectExists("menuitem.0") && RectExists("menuitem.1") && RectExists("menuitem.2") && RectExists("menuitem.7"), settle: 4);
         robot.Click("menuitem.7", "hierarchy.context-create-cube-child", null, settle: 6);
         robot.Do("hierarchy.context-cube-capture", () => childCube = Selected());
         robot.Check("hierarchy.context-create-cube-child", () => childCube != null && childCube.Parent == env && env.Children[^1] == childCube && childCube.LocalPosition.Length() < 0.001f);
@@ -497,7 +497,7 @@ public static class UiTestSuite
 
         // right-click an object -> "Create Empty Child"
         robot.Wait(24);
-        robot.RightClick("hier.row.2", "hierarchy.context-menu-opens-on-child", () => app.Paper.HasBackdrop && RectExists("menuitem.6"), settle: 4);
+        robot.RightClick("hier.row.2", "hierarchy.context-menu-opens-on-child", () => app.Ui.HasBlockingOverlay && RectExists("menuitem.6"), settle: 4);
         robot.Click("menuitem.6", "hierarchy.context-create-empty-child", null, settle: 6);
         robot.Do("hierarchy.context-empty-capture", () => childEmpty = Selected());
         robot.Check("hierarchy.context-create-empty-child", () => childEmpty != null && childEmpty.Name == "GameObject" && childEmpty.Parent == env.Children[0]);
@@ -778,16 +778,16 @@ public static class UiTestSuite
                    MathF.Abs(app.State.MoveSnap - 0.25f) < 1e-4f && MathF.Abs(app.State.RotateSnap - 15f) < 1e-4f && MathF.Abs(app.State.ScaleSnap - 0.1f) < 1e-4f;
         }, delay: 2);
         robot.Click("sc_snap_settings", "scene.snap-settings-click-opens-popup", () =>
-            app.Paper.HasBackdrop && app.TryGetRect("popup.root", out var pr) &&
+            app.Ui.HasBlockingOverlay && app.TryGetRect("popup.root", out var pr) &&
             app.TryGetRect("snap_move", out var sm) && pr.Contains(sm.Center) &&
             app.TryGetRect("snap_rotate", out var sro) && pr.Contains(sro.Center) &&
             app.TryGetRect("snap_scale", out var ssc) && pr.Contains(ssc.Center), settle: 4);
-        robot.Click("snap_move", "scene.snap-move-field-click-enters-edit", () => app.Paper.IsEditing && app.Paper.HasBackdrop, settle: 3);
+        robot.Click("snap_move", "scene.snap-move-field-click-enters-edit", () => app.Ui.IsEditing && app.Ui.HasBlockingOverlay, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("0.35");
         robot.KeyTap(Key.Enter);
-        robot.Check("scene.snap-move-field-commits-new-increment", () => !app.Paper.IsEditing && MathF.Abs(app.State.MoveSnap - 0.35f) < 1e-4f && app.Paper.HasBackdrop, delay: 4);
-        robot.Click("sc_tool_Move", "scene.snap-settings-popup-closes-on-outside-click", () => !app.Paper.HasBackdrop && app.State.Tool == TransformTool.Move, settle: 4);
+        robot.Check("scene.snap-move-field-commits-new-increment", () => !app.Ui.IsEditing && MathF.Abs(app.State.MoveSnap - 0.35f) < 1e-4f && app.Ui.HasBlockingOverlay, delay: 4);
+        robot.Click("sc_tool_Move", "scene.snap-settings-popup-closes-on-outside-click", () => !app.Ui.HasBlockingOverlay && app.State.Tool == TransformTool.Move, settle: 4);
 
         // the edited increment is what the Move gizmo now snaps to (0.35 m instead of 0.25 m)
         robot.Click("sc_snap", "scene.snap-custom-toggle-on", () => app.State.SnapEnabled, settle: 3);
@@ -800,28 +800,28 @@ public static class UiTestSuite
         robot.Click("sc_snap", "scene.snap-custom-toggle-off", () => !app.State.SnapEnabled, settle: 3);
 
         // restore the default increment through the same popup
-        robot.Click("sc_snap_settings", "scene.snap-settings-reopen-popup", () => app.Paper.HasBackdrop && RectExists("snap_move"), settle: 4);
-        robot.Click("snap_move", "scene.snap-move-field-reedit", () => app.Paper.IsEditing, settle: 3);
+        robot.Click("sc_snap_settings", "scene.snap-settings-reopen-popup", () => app.Ui.HasBlockingOverlay && RectExists("snap_move"), settle: 4);
+        robot.Click("snap_move", "scene.snap-move-field-reedit", () => app.Ui.IsEditing, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("0.25");
         robot.KeyTap(Key.Enter);
-        robot.Check("scene.snap-move-field-restores-default", () => !app.Paper.IsEditing && MathF.Abs(app.State.MoveSnap - 0.25f) < 1e-4f, delay: 4);
-        robot.Click("sc_tool_Move", "scene.snap-settings-popup-closed", () => !app.Paper.HasBackdrop, settle: 4);
+        robot.Check("scene.snap-move-field-restores-default", () => !app.Ui.IsEditing && MathF.Abs(app.State.MoveSnap - 0.25f) < 1e-4f, delay: 4);
+        robot.Click("sc_tool_Move", "scene.snap-settings-popup-closed", () => !app.Ui.HasBlockingOverlay, settle: 4);
 
         // ---------------------------------------------------------------- tooltips (hover delay, framework-wide)
         robot.Do("tooltip.park-pointer-over-move-tool", () => { if (app.TryGetRect("sc_tool_Move", out var mr)) app.Input.SetMouse(mr.Center); });
-        robot.Check("tooltip.not-shown-before-delay", () => !RectExists("tooltip") && app.Paper.TooltipText.Length == 0, delay: 4);
+        robot.Check("tooltip.not-shown-before-delay", () => !RectExists("tooltip") && app.Ui.TooltipText.Length == 0, delay: 4);
         robot.Check("tooltip.shown-after-hover-delay", () =>
             RectExists("tooltip") && app.TryGetRect("tooltip", out var tr) && tr.W > 24f && tr.H > 12f &&
-            app.Paper.TooltipText.Contains("Move tool"), delay: 28);
+            app.Ui.TooltipText.Contains("Move tool"), delay: 28);
         robot.Do("tooltip.move-away-from-controls", () => { if (app.TryGetRect("viewport.scene", out var tvp)) app.Input.SetMouse(new Vector2(tvp.X + tvp.W * 0.45f, tvp.Y + tvp.H * 0.78f)); });
-        robot.Check("tooltip.hides-when-pointer-leaves", () => !RectExists("tooltip") && app.Paper.TooltipText.Length == 0, delay: 4);
+        robot.Check("tooltip.hides-when-pointer-leaves", () => !RectExists("tooltip") && app.Ui.TooltipText.Length == 0, delay: 4);
         robot.Do("tooltip.park-pointer-over-snap-settings", () => { if (app.TryGetRect("sc_snap_settings", out var sr)) app.Input.SetMouse(sr.Center); });
-        robot.Check("tooltip.snap-settings-shows-current-increments", () => RectExists("tooltip") && app.Paper.TooltipText.Contains("Snap increments") && app.Paper.TooltipText.Contains("0.25"), delay: 28);
+        robot.Check("tooltip.snap-settings-shows-current-increments", () => RectExists("tooltip") && app.Ui.TooltipText.Contains("Snap increments") && app.Ui.TooltipText.Contains("0.25"), delay: 28);
         robot.Do("tooltip.park-pointer-over-camera-info", () => { if (app.TryGetRect("scene.cam_info", out var cr)) app.Input.SetMouse(cr.Center); });
-        robot.Check("tooltip.camera-info-shows-camera-help", () => RectExists("tooltip") && app.Paper.TooltipText.Contains("Scene camera"), delay: 28);
+        robot.Check("tooltip.camera-info-shows-camera-help", () => RectExists("tooltip") && app.Ui.TooltipText.Contains("Scene camera"), delay: 28);
         robot.Do("tooltip.park-pointer-over-stats-button", () => { if (app.TryGetRect("sc_stats_toggle", out var br)) app.Input.SetMouse(br.Center); });
-        robot.Check("tooltip.button-shows-stats-description", () => RectExists("tooltip") && app.Paper.TooltipText.Contains("Statistics panel"), delay: 28);
+        robot.Check("tooltip.button-shows-stats-description", () => RectExists("tooltip") && app.Ui.TooltipText.Contains("Statistics panel"), delay: 28);
         robot.Do("tooltip.park-pointer-away", () => { if (app.TryGetRect("viewport.scene", out var tvp)) app.Input.SetMouse(new Vector2(tvp.X + tvp.W * 0.45f, tvp.Y + tvp.H * 0.78f)); });
 
         // ---------------------------------------------------------------- Scene multi-selection: Ctrl+click adds objects to the selection
@@ -934,10 +934,10 @@ public static class UiTestSuite
         // Edit menu entries: Cut / Copy / Paste / Duplicate / Delete / Select All / Select None / Preferences
         robot.Do("editmenu.setup", () => { app.State.SelectSingle(rootCube); app.State.SelectedAsset = AssetRef.None; MouseOverHierarchy(); });
         robot.Click("menubar.Edit", "edit-menu.shows-edit-and-clipboard-items", () =>
-            app.Paper.HasBackdrop && RectExists("menuitem.0") && RectExists("menuitem.1") && RectExists("menuitem.2") && RectExists("menuitem.3") &&
+            app.Ui.HasBlockingOverlay && RectExists("menuitem.0") && RectExists("menuitem.1") && RectExists("menuitem.2") && RectExists("menuitem.3") &&
             RectExists("menuitem.4") && RectExists("menuitem.6") && RectExists("menuitem.7"), settle: 4);
-        robot.Click("menuitem.1", "edit-menu.copy-item-copies-selection", () => app.ClipboardObjectCount == 1 && !app.Paper.HasBackdrop, settle: 4);
-        robot.Click("menubar.Edit", "edit-menu.reopens-for-paste", () => app.Paper.HasBackdrop && RectExists("menuitem.2"), settle: 4);
+        robot.Click("menuitem.1", "edit-menu.copy-item-copies-selection", () => app.ClipboardObjectCount == 1 && !app.Ui.HasBlockingOverlay, settle: 4);
+        robot.Click("menubar.Edit", "edit-menu.reopens-for-paste", () => app.Ui.HasBlockingOverlay && RectExists("menuitem.2"), settle: 4);
         robot.Click("menuitem.2", "edit-menu.paste-item-creates-child-of-selected", () =>
             app.State.Selection.Count == 1 && app.State.SelectedObject != null && app.State.SelectedObject != rootCube &&
             app.State.SelectedObject.Parent == rootCube, settle: 5);
@@ -956,21 +956,21 @@ public static class UiTestSuite
         // ---------------------------------------------------------------- preferences floating window (Edit menu entry;
         // the toolbar gear was removed). The page is laid out on a left category rail + scrollable page and every
         // control applies immediately (presets, accent swatches, hex field, reset, fonts page).
-        robot.Click("menubar.Edit", "preferences.edit-menu-opens", () => app.Paper.HasBackdrop && RectExists("menuitem.7"), settle: 4);
-        robot.Click("menuitem.7", "preferences.menu-opens-floating-window", () => app.State.PaperWorkspace.IsPanelOpen("preferences") && RectExists("window.preferences"), settle: 6);
+        robot.Click("menubar.Edit", "preferences.edit-menu-opens", () => app.Ui.HasBlockingOverlay && RectExists("menuitem.7"), settle: 4);
+        robot.Click("menuitem.7", "preferences.menu-opens-floating-window", () => app.State.Workspace.IsPanelOpen("preferences") && RectExists("window.preferences"), settle: 6);
         robot.Check("preferences.style-page-has-controls", () =>
             RectExists("prefs_page_style") && RectExists("prefs_page_fonts") && RectExists("pref_preset_Graphite") && RectExists("pref_preset_Light") &&
             RectExists("pref_preset_HighContrast") && RectExists("pref_accent_0") && RectExists("pref_hex") && RectExists("pref_fs") && RectExists("pref_reset") &&
             RectExists("pref_prev_text") && RectExists("pref_prev_check") && RectExists("pref_prev_slider"), delay: 2);
         robot.Click("pref_preset_Light", "preferences.preset-light-applies-palette-and-accent",
-            () => app.State.PaperTheme.IsLight && app.State.StyleConfig.Preset == "Light" && app.State.StyleConfig.AccentHex.Equals("#2F7DE1", StringComparison.OrdinalIgnoreCase), settle: 5);
+            () => app.State.Theme.IsLight && app.State.StyleConfig.Preset == "Light" && app.State.StyleConfig.AccentHex.Equals("#2F7DE1", StringComparison.OrdinalIgnoreCase), settle: 5);
         robot.Click("pref_preset_HighContrast", "preferences.preset-high-contrast-applies",
-            () => !app.State.PaperTheme.IsLight && app.State.StyleConfig.Preset == "HighContrast" && app.State.StyleConfig.AccentHex.Equals("#FFC83D", StringComparison.OrdinalIgnoreCase) &&
-                  app.State.PaperTheme.WindowBg.ToHex().Equals(PaperTheme.Preset("HighContrast").WindowBg.ToHex(), StringComparison.OrdinalIgnoreCase), settle: 5);
+            () => !app.State.Theme.IsLight && app.State.StyleConfig.Preset == "HighContrast" && app.State.StyleConfig.AccentHex.Equals("#FFC83D", StringComparison.OrdinalIgnoreCase) &&
+                  app.State.Theme.WindowBg.ToHex().Equals(UiTheme.Preset("HighContrast").WindowBg.ToHex(), StringComparison.OrdinalIgnoreCase), settle: 5);
         robot.Click("pref_preset_Graphite", "preferences.preset-graphite-restores",
-            () => !app.State.PaperTheme.IsLight && app.State.StyleConfig.Preset == "Graphite" && app.State.StyleConfig.AccentHex.Equals("#4C9AFF", StringComparison.OrdinalIgnoreCase), settle: 5);
+            () => !app.State.Theme.IsLight && app.State.StyleConfig.Preset == "Graphite" && app.State.StyleConfig.AccentHex.Equals("#4C9AFF", StringComparison.OrdinalIgnoreCase), settle: 5);
         robot.Click("pref_accent_1", "preferences.accent-swatch-applies",
-            () => app.State.StyleConfig.AccentHex.Equals("#6C8CFF", StringComparison.OrdinalIgnoreCase) && app.State.PaperTheme.Accent.ToHex().Equals("6C8CFF", StringComparison.OrdinalIgnoreCase), settle: 4);
+            () => app.State.StyleConfig.AccentHex.Equals("#6C8CFF", StringComparison.OrdinalIgnoreCase) && app.State.Theme.Accent.ToHex().TrimStart('#').Equals("6C8CFF", StringComparison.OrdinalIgnoreCase), settle: 4);
         robot.Click("pref_hex", "preferences.hex-field-focus", null, settle: 3);
         robot.Chord(Key.LeftControl, Key.A);
         robot.Type("#43C59E");
@@ -1006,7 +1006,7 @@ public static class UiTestSuite
         robot.Check("preferences.font-field-commits-path", () => app.State.StyleConfig.MonoFont == "C:\\nope\\missing.ttf", delay: 4);
         robot.Click("pref_font_mono_reset", "preferences.font-reset-restores-default", () => app.State.StyleConfig.MonoFont == defaultMono, settle: 5);
         robot.Click("prefs_page_style", "preferences.back-to-style-page", () => RectExists("pref_preset_Light") && !RectExists("pref_font_regular"), settle: 5);
-        robot.Click("window.preferences.close", "preferences.close-button-closes-window", () => !app.State.PaperWorkspace.IsPanelOpen("preferences"), settle: 6);
+        robot.Click("window.preferences.close", "preferences.close-button-closes-window", () => !app.State.Workspace.IsPanelOpen("preferences"), settle: 6);
 
         // ---------------------------------------------------------------- play / stop group on the title row
         robot.Click("tb_play", "playmode.play-button-starts-play", () => app.State.PlayState == PlayState.Playing, settle: 6);
@@ -1018,7 +1018,7 @@ public static class UiTestSuite
         // 1) drag the Inspector tab out onto the status bar: the panel becomes a floating window
         robot.Wait(24);
         robot.DragTo("tab.inspector", r => r.Center, "chrome.statusbar", r => new Vector2(r.X + r.W * 0.5f, r.Center.Y),
-            "dock.detach-tab-by-dragging-out-leaves-floating", () => app.State.PaperWorkspace.IsPanelOpen("inspector") && RectExists("window.inspector") && !RectExists("tab.inspector"), steps: 8, settle: 5);
+            "dock.detach-tab-by-dragging-out-leaves-floating", () => app.State.Workspace.IsPanelOpen("inspector") && RectExists("window.inspector") && !RectExists("tab.inspector"), steps: 8, settle: 5);
 
         // 2) drag the floating window over the Scene panel: the VS-style 5-way guide appears; drop on its right button
         float centerW0 = 0f; bool guideSeen = false; Vector2 guideRight = default;
@@ -1040,11 +1040,11 @@ public static class UiTestSuite
         robot.Check("dock.drag-over-leaf-shows-five-way-guide", () => guideSeen, delay: 1);
         robot.At(1, "dock.drop-on-guide-right-docks-panel", () => { if (guideSeen) app.Input.SetMouse(guideRight); });
         robot.At(3, "dock.drop-on-guide-right-docks-panel", () => app.Input.MouseUp(MouseButton.Left));
-        robot.Check("dock.drop-on-guide-right-docks-panel", () => app.State.PaperWorkspace.IsPanelOpen("inspector") && RectExists("tab.inspector") && !RectExists("window.inspector") && Width("dock.center") < centerW0 * 0.8f, delay: 6);
+        robot.Check("dock.drop-on-guide-right-docks-panel", () => app.State.Workspace.IsPanelOpen("inspector") && RectExists("tab.inspector") && !RectExists("window.inspector") && Width("dock.center") < centerW0 * 0.8f, delay: 6);
 
         // 3) tab context menu: "Float in New Window" detaches a panel without dragging
         robot.Wait(24);
-        robot.RightClick("tab.rendering", "dock.tab-context-menu-opens", () => app.Paper.HasBackdrop && RectExists("dock.menu.float"), settle: 4);
+        robot.RightClick("tab.rendering", "dock.tab-context-menu-opens", () => app.Ui.HasBlockingOverlay && RectExists("dock.menu.float"), settle: 4);
         robot.Click("dock.menu.float", "dock.context-menu-float-creates-window", () => RectExists("window.rendering") && !RectExists("tab.rendering"), settle: 6);
 
         // 4) dragging a floating window over a panel and releasing away from the guide keeps it floating

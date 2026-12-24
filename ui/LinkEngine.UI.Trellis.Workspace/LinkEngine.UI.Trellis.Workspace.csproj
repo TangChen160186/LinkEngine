@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LinkEngine.UI.Trellis.Workspace</RootNamespace>
+    <AssemblyName>LinkEngine.UI.Trellis.Workspace</AssemblyName>
+    <Description>Dockable workspace module for Trellis: split tree with tabbed leaves, tab tear-off floating windows, five-way drop guide and splitters — built only on public Trellis services.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.UI.Foundation\LinkEngine.UI.Foundation.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Trellis\LinkEngine.UI.Trellis.csproj" />
+  </ItemGroup>
+</Project>

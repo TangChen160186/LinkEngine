@@ -15,7 +15,11 @@
           "LinkEngine.Rendering": "1.0.0",
           "LinkEngine.Runtime": "1.0.0",
           "LinkEngine.Scene": "1.0.0",
-          "LinkEngine.UI": "1.0.0",
+          "LinkEngine.UI.Foundation": "1.0.0",
+          "LinkEngine.UI.OpenGL": "1.0.0",
+          "LinkEngine.UI.Text": "1.0.0",
+          "LinkEngine.UI.Trellis": "1.0.0",
+          "LinkEngine.UI.Trellis.Workspace": "1.0.0",
           "OpenTK": "4.9.4"
         },
         "runtime": {
@@ -308,14 +312,56 @@
           }
         }
       },
-      "LinkEngine.UI/1.0.0": {
+      "LinkEngine.UI.Foundation/1.0.0": {
+        "runtime": {
+          "LinkEngine.UI.Foundation.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "LinkEngine.UI.OpenGL/1.0.0": {
         "dependencies": {
-          "LinkEngine.Core": "1.0.0",
-          "LinkEngine.Rendering": "1.0.0",
+          "LinkEngine.UI.Foundation": "1.0.0",
+          "OpenTK": "4.9.4"
+        },
+        "runtime": {
+          "LinkEngine.UI.OpenGL.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "LinkEngine.UI.Text/1.0.0": {
+        "dependencies": {
+          "LinkEngine.UI.Foundation": "1.0.0",
           "StbTrueTypeSharp": "1.26.13"
         },
         "runtime": {
-          "LinkEngine.UI.dll": {
+          "LinkEngine.UI.Text.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "LinkEngine.UI.Trellis/1.0.0": {
+        "dependencies": {
+          "LinkEngine.UI.Foundation": "1.0.0"
+        },
+        "runtime": {
+          "LinkEngine.UI.Trellis.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "LinkEngine.UI.Trellis.Workspace/1.0.0": {
+        "dependencies": {
+          "LinkEngine.UI.Foundation": "1.0.0",
+          "LinkEngine.UI.Trellis": "1.0.0"
+        },
+        "runtime": {
+          "LinkEngine.UI.Trellis.Workspace.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -476,7 +522,27 @@
       "serviceable": false,
       "sha512": ""
     },
-    "LinkEngine.UI/1.0.0": {
+    "LinkEngine.UI.Foundation/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LinkEngine.UI.OpenGL/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LinkEngine.UI.Text/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LinkEngine.UI.Trellis/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LinkEngine.UI.Trellis.Workspace/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

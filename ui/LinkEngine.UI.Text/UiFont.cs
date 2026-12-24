@@ -1,5 +1,5 @@
 using System.Runtime.InteropServices;
-using LinkEngine.UI.Core;
+using LinkEngine.UI.Foundation;
 using StbTrueTypeSharp;
 
 namespace LinkEngine.UI.Text;
@@ -31,8 +31,8 @@ public sealed class FontFace
 }
 
 /// <summary>
-/// Rasterizes glyphs on demand into a single-channel atlas texture. Atlas allocation/upload goes through the generic
-/// <see cref="IUiTextureService"/>, so the text layer has no graphics-API dependency. Metrics are logical pixels.
+/// Rasterizes glyphs on demand into a single-channel atlas texture uploaded through <see cref="IUiTextureService"/>.
+/// Metrics are logical pixels.
 /// </summary>
 public sealed class UiFont : IUiFont, IDisposable
 {
@@ -92,10 +92,9 @@ public sealed class UiFont : IUiFont, IDisposable
             if (bmp == null || w <= 0 || h <= 0) return g;
             g.HasBitmap = true;
             if (_penX + w + 2 > AtlasSize) { _penX = 0; _penY += _rowHeight + 2; _rowHeight = 0; }
-            if (_penY + h + 2 > AtlasSize) { g.HasBitmap = false; return g; } // atlas full: keep advance, draw nothing
+            if (_penY + h + 2 > AtlasSize) { g.HasBitmap = false; return g; }
             int ax = _penX, ay = _penY;
             _penX += w + 2; _rowHeight = Math.Max(_rowHeight, h);
-            // stb returns tightly packed rows with stride w; stage a contiguous copy before uploading to the atlas.
             if (_uploadScratch.Length < w * h) _uploadScratch = new byte[w * h];
             for (int y = 0; y < h; y++)
             {
@@ -143,7 +142,7 @@ public sealed class UiFont : IUiFont, IDisposable
 }
 
 /// <summary>Creates and caches fonts for the regular, bold, mono and mono-bold families at logical sizes.</summary>
-public sealed class FontManager : IUiFontProvider, IDisposable
+public sealed class FontManager : IFontProvider, IDisposable
 {
     private readonly IUiTextureService _textures;
     private FontFace _regular, _bold, _mono, _monoBold;
@@ -190,7 +189,10 @@ public sealed class FontManager : IUiFontProvider, IDisposable
         _cache.Clear();
     }
 
-    public IUiFont Get(float logicalSize, bool bold = false, bool mono = false)
+    public IUiFont Get(float logicalSize, bool bold = false, bool mono = false) => GetFont(logicalSize, bold, mono);
+
+    /// <summary>Typed access for callers that need the concrete UiFont.</summary>
+    public UiFont GetFont(float logicalSize, bool bold = false, bool mono = false)
     {
         var face = mono ? (bold ? _monoBold : _mono) : (bold ? _bold : _regular);
         if (face == null || !face.Valid) face = _regular;

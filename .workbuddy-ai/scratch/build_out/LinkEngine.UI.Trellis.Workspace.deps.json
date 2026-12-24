@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "LinkEngine.UI.Trellis.Workspace/1.0.0": {
+        "dependencies": {
+          "LinkEngine.UI.Foundation": "1.0.0",
+          "LinkEngine.UI.Trellis": "1.0.0"
+        },
+        "runtime": {
+          "LinkEngine.UI.Trellis.Workspace.dll": {}
+        }
+      },
+      "LinkEngine.UI.Foundation/1.0.0": {
+        "runtime": {
+          "LinkEngine.UI.Foundation.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "LinkEngine.UI.Trellis/1.0.0": {
+        "dependencies": {
+          "LinkEngine.UI.Foundation": "1.0.0"
+        },
+        "runtime": {
+          "LinkEngine.UI.Trellis.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "LinkEngine.UI.Trellis.Workspace/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LinkEngine.UI.Foundation/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LinkEngine.UI.Trellis/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,14 +1,14 @@
 using System.Numerics;
 using LinkEngine.Core;
-using LinkEngine.UI.Core;
-using LinkEngine.UI.Paper;
+using LinkEngine.UI.Foundation;
+using LinkEngine.UI.Trellis;
 
 namespace LinkEngine.Editor.Automation;
 
 /// <summary>
 /// Input state-machine regression (--input-test), headless. Simulates frames explicitly (advance, latch, promote) so the
 /// edge semantics the whole UI and gameplay rely on stay pinned: press/release edges latched between frames, promoted
-/// exactly once, same-frame press+release, delta accumulation, wheel reset, PaperUi device edges and double-click timing.
+/// exactly once, same-frame press+release, delta accumulation, wheel reset, Trellis runtime input edges and double-click timing.
 /// </summary>
 public static class InputTestSuite
 {
@@ -18,20 +18,19 @@ public static class InputTestSuite
         public float Ascent => 11f;
         public float Descent => 3f;
         public float LineHeight => 16f;
-        public float Size => 14f;
         public int AtlasTexture => 0;
         public UiGlyph GetGlyph(int codepoint) => new();
         public float GetKerning(int a, int b) => 0f;
         public float Measure(string text, int start = 0, int count = -1) => (text?.Length ?? 0) * 8f;
     }
 
-    private sealed class StubFontProvider : IUiFontProvider
+    private sealed class StubFontProvider : IFontProvider
     {
         public void SetPixelRatio(float ratio) { }
         public IUiFont Get(float logicalSize, bool bold = false, bool mono = false) => new StubFont();
     }
 
-    private static PaperUi NewPaperUi() => new(new StubFontProvider(), PaperTheme.Dark(), new UiIconRegistry());
+    private static UiRuntime NewUi() => new(new StubFontProvider(), UiTheme.Graphite(), new UiIconRegistry());
 
     public static int Run(bool verbose)
     {
@@ -100,46 +99,40 @@ public static class InputTestSuite
         InputState.Reset();
         report.Check("reset-clears-state", !InputState.IsKeyDown(Key.A) && InputState.MousePosition == Vector2.Zero && !InputState.MouseCaptured);
 
-        // ------------------------------------------------------------------ PaperUi input device edges
+        // ------------------------------------------------------------------ Trellis runtime input edges
         EngineTime.Reset();
-        var ui = NewPaperUi();
-        ui.SetResolution(800, 600, 1f);
+        var ui = NewUi();
+        ui.SetViewport(800, 600, 1f);
 
         ui.SetPointerPosition(100, 100);
         ui.SetPointerButton(UiMouseButton.Left, true);
-        ui.BeginFrame(0f);
+        ui.RunFrame(0f);
         report.Check("ui-press-edge-mid-click", ui.LeftPressed && ui.LeftDown && !ui.LeftReleased);
-        ui.EndFrame();
-        ui.BeginFrame(0f);
+        ui.RunFrame(0f);
         report.Check("ui-press-edge-lasts-one-frame", !ui.LeftPressed && ui.LeftDown);
-        ui.EndFrame();
         ui.SetPointerButton(UiMouseButton.Left, false);
-        ui.BeginFrame(0f);
+        ui.RunFrame(0f);
         report.Check("ui-release-edge-mid-click", ui.LeftReleased && !ui.LeftPressed && !ui.LeftDown);
-        ui.EndFrame();
-        ui.BeginFrame(0f);
+        ui.RunFrame(0f);
         report.Check("ui-release-edge-lasts-one-frame", !ui.LeftReleased);
-        ui.EndFrame();
 
         // A real click whose press and release land between two frames: both edges must be visible in one frame.
         ui.SetPointerPosition(200, 200);
         ui.SetPointerButton(UiMouseButton.Left, true); ui.SetPointerButton(UiMouseButton.Left, false);
-        ui.BeginFrame(0f);
+        ui.RunFrame(0f);
         report.Check("ui-same-frame-press-release", ui.LeftPressed && ui.LeftReleased && !ui.LeftDown);
-        ui.EndFrame();
-        ui.BeginFrame(0f);
+        ui.RunFrame(0f);
         report.Check("ui-same-frame-edges-clear", !ui.LeftPressed && !ui.LeftReleased);
-        ui.EndFrame();
 
         // Double click detection is driven by the framework's own frame clock + cursor proximity, never by the wall clock.
-        EngineTime.Reset();
-        ui = NewPaperUi();
-        ui.SetResolution(800, 600, 1f);
+        ui = NewUi();
+        ui.SetViewport(800, 600, 1f);
+        ui.RunFrame(0f); // first frame publishes layout before any hit test
         ui.SetPointerPosition(300, 300);
         ui.SetPointerButton(UiMouseButton.Left, true); ui.SetPointerButton(UiMouseButton.Left, false);
-        ui.BeginFrame(1f / 60f); report.Check("ui-first-click-is-not-double", !ui.DoubleClick); ui.EndFrame();
+        ui.RunFrame(1f / 60f); report.Check("ui-first-click-is-not-double", !ui.DoubleClick);
         ui.SetPointerButton(UiMouseButton.Left, true); ui.SetPointerButton(UiMouseButton.Left, false);
-        ui.BeginFrame(1f / 60f); report.Check("ui-second-click-within-window-is-double", ui.DoubleClick); ui.EndFrame();
+        ui.RunFrame(1f / 60f); report.Check("ui-second-click-within-window-is-double", ui.DoubleClick);
 
         // ------------------------------------------------------------------ end
         bool ok = report.Finish();

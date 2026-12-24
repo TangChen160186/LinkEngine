@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>LinkEngine.UI.Trellis.Tests</RootNamespace>
+    <AssemblyName>LinkEngine.UI.Trellis.Tests</AssemblyName>
+    <Description>Headless tests for the Trellis UI framework and the Workspace dock module (no window, stub fonts, manual frames).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LinkEngine.UI.Foundation\LinkEngine.UI.Foundation.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Trellis\LinkEngine.UI.Trellis.csproj" />
+    <ProjectReference Include="..\LinkEngine.UI.Trellis.Workspace\LinkEngine.UI.Trellis.Workspace.csproj" />
+  </ItemGroup>
+</Project>
